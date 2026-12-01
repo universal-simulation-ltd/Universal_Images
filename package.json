@@ -12,7 +12,7 @@
     "build:desktop": "tsc -b && vite build --mode desktop",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "credits": "node ../scripts/gen-credits.mjs . --repo https://github.com/universal-simulation-ltd/Universal_Images",
+    "credits": "node ../scripts/gen-credits.mjs . --repo https://github.com/universal-simulation-ltd/Universal_Images --page ../../UNI_SIM_Website/public/images-app.html",
     "test": "node scripts/run-unit-tests.mjs",
     "test:mobile-ui": "node scripts/mobileUi.test.mjs",
     "test:menu-close": "node scripts/menuClose.test.mjs",
