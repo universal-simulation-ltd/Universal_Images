@@ -1,11 +1,10 @@
 import { useState } from 'react'
-import { AdvancedMenu, MENU, useCloseAppMenu, useFileDrop, type AboutAppConfig } from '@unisim/sdk'
+import { AdvancedMenuItem, MENU, useCloseAppMenu, useFileDrop, type AboutAppConfig } from '@unisim/sdk'
 // Generated — `npm run credits` after any dependency change. Never edit it by
 // hand: it is read off the installed tree, so a hand-kept list drifts from the
 // lockfile the first time anyone upgrades anything, and a credits list naming a
 // package we removed is worse than no list at all.
 import credits from '../../generated/credits.json'
-import { KNOWLEDGE_BASE } from '../../knowledge'
 import { useImageStore } from '../../stores/imageStore'
 import { useThemeStore } from '../../stores/themeStore'
 
@@ -30,10 +29,9 @@ import { useThemeStore } from '../../stores/themeStore'
 // is reached from the menu too.
 //
 // Grouped (James, 2026-10-04): File ▸ Add more images / Make a collage, then
-// Clear all images, then Advanced ▸ Metadata / Knowledge base. Advanced is the
-// SDK's own <AdvancedMenu>, drawn HERE rather than by the navbar's
-// `knowledgeBase` prop, because that is the only way to put Metadata in it —
-// so App.tsx no longer passes `knowledgeBase` (two Advanced sections otherwise).
+// Clear all images. Advanced ▸ Metadata and the knowledge base moved into Tune
+// this app with SDK 0.308.0 (James, 2026-12-16): `MetadataRow` below is the
+// navbar's `advanced`, and App.tsx passes `knowledgeBase`.
 //
 // There is no Appearance section here any more. Since SDK 0.143 the colour
 // scheme is a Global preference with a per-app override in the SDK's own App
@@ -103,9 +101,6 @@ export const ABOUT: AboutAppConfig = {
 
 export default function AppMenu() {
   const images = useImageStore((s) => s.images)
-  const selectedId = useImageStore((s) => s.selectedId)
-  const metadataMap = useImageStore((s) => s.metadata)
-  const setMetadataOpen = useImageStore((s) => s.setMetadataOpen)
   const setCollageOpen = useImageStore((s) => s.setCollageOpen)
   const addFiles = useImageStore((s) => s.addFiles)
   const clearAll = useImageStore((s) => s.clearAll)
@@ -117,13 +112,9 @@ export default function AppMenu() {
   // about Metadata). A no-op outside a menu, so it is safe to call blind.
   const closeMenu = useCloseAppMenu()
   const p = PALETTE[theme]
-  // Collapsed by default, like the SDK's Advanced beside it.
+  // Collapsed by default.
   const [fileOpen, setFileOpen] = useState(false)
   const hasImages = images.length > 0
-  // Unlike the badge above the preview, this entry stays visible whether or not
-  // metadata was found — "is there anything in this photo?" is a question worth
-  // being able to ask, and a clean answer is a useful one.
-  const selectedMeta = selectedId ? metadataMap[selectedId] ?? null : null
 
   // A menu row, not a drop target — only the input and `open()` are used. The
   // SDK owns the mechanics so this picker behaves like every other one in the
@@ -179,25 +170,35 @@ export default function AppMenu() {
         />
       )}
 
-      <AdvancedMenu knowledgeBase={KNOWLEDGE_BASE} theme={theme}>
-        {hasImages && selectedId && (
-          <MenuRow
-            icon="🏷"
-            indent
-            palette={p}
-            tint={p.tints.meta}
-            onClick={() => { closeMenu(); setMetadataOpen(true) }}
-            label="Metadata"
-            sub={selectedMeta
-              ? 'See where and when this photo was taken — then scrub it'
-              : 'Check what this photo reveals about you'}
-            trailing={selectedMeta && selectedMeta.identifyingCount > 0
-              ? <span style={{ flexShrink: 0, color: p.warn }} title="Can identify you" aria-hidden>⚠</span>
-              : null}
-          />
-        )}
-      </AdvancedMenu>
     </>
+  )
+}
+
+/**
+ * Metadata, in Tune this app ▸ Advanced (the navbar's `advanced`, SDK 0.308.0).
+ * App.tsx passes it only with an image selected. A row closes Tune itself (the
+ * SDK's), so the Metadata panel opens on the page.
+ */
+// Unlike the badge above the preview, this entry stays whether or not metadata
+// was found: "is there anything in this photo?" is a question worth being able
+// to ask, and a clean answer is a useful one.
+export function MetadataRow() {
+  const selectedId = useImageStore((s) => s.selectedId)
+  const metadataMap = useImageStore((s) => s.metadata)
+  const setMetadataOpen = useImageStore((s) => s.setMetadataOpen)
+  const theme = useThemeStore((s) => s.effective)
+  const selectedMeta = selectedId ? metadataMap[selectedId] ?? null : null
+  const identifying = !!selectedMeta && selectedMeta.identifyingCount > 0
+  return (
+    <AdvancedMenuItem
+      theme={theme}
+      icon={<span aria-hidden title={identifying ? 'Can identify you' : undefined}>{identifying ? '⚠' : '🏷'}</span>}
+      label="Metadata"
+      info={selectedMeta
+        ? 'See where and when this photo was taken, then scrub it'
+        : 'Check what this photo reveals about you'}
+      onSelect={() => setMetadataOpen(true)}
+    />
   )
 }
 
@@ -266,8 +267,8 @@ function MenuRow({
   )
 }
 
-// A collapsible section header, drawn to match the SDK's <AdvancedMenu> header
-// (same rule above, same chevron) so File and Advanced read as a pair.
+// A collapsible section header (the SDK's old <AdvancedMenu> header: same rule
+// above, same chevron).
 function SectionHeader({
   label,
   open,

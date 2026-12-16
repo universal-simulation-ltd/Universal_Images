@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DropAnywhere, UniversalAppsNavBar, UpdateNotice, useFileDrop } from '@unisim/sdk'
-import AppMenu, { ABOUT } from './components/Header/AppMenu'
+import AppMenu, { ABOUT, MetadataRow } from './components/Header/AppMenu'
+import { KNOWLEDGE_BASE } from './knowledge'
 import ProductLogo from './components/Header/ProductLogo'
 import LandingPage from './components/Landing/LandingPage'
 import ImageGrid from './components/Grid/ImageGrid'
@@ -22,6 +23,7 @@ const REPO_URL = 'https://github.com/universal-simulation-ltd/Universal_Images'
 export default function App() {
   const images = useImageStore((s) => s.images)
   const loading = useImageStore((s) => s.loading)
+  const selectedId = useImageStore((s) => s.selectedId)
   const addFiles = useImageStore((s) => s.addFiles)
   const metadataOpen = useImageStore((s) => s.metadataOpen)
   const setMetadataOpen = useImageStore((s) => s.setMetadataOpen)
@@ -111,10 +113,12 @@ export default function App() {
         productHomeHref={import.meta.env.BASE_URL}
         onHome={hasImages ? clearAll : undefined}
         centre={hasImages ? <EditShortcuts /> : undefined}
-        // Actions ▸ Advanced ▸ Knowledge base is drawn by AppMenu itself (its
-        // own <AdvancedMenu>, which also holds Metadata) — so no
-        // `knowledgeBase` here, or the menu would get a second Advanced.
         actions={<AppMenu />}
+        // Tune this app ▸ Advanced ▸ Metadata (with an image selected) and the
+        // knowledge base at Tune's foot (SDK 0.308.0; they were Actions ▸
+        // Advanced).
+        advanced={hasImages && selectedId ? <MetadataRow /> : undefined}
+        knowledgeBase={KNOWLEDGE_BASE}
         about={ABOUT}
         theme={theme}
         themeStore={useThemeStore}
