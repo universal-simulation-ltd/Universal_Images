@@ -63,13 +63,28 @@ ok(
   'and called once, at the top of AppMenu',
 )
 
-for (const [row, setter] of [['Metadata', 'setMetadataOpen'], ['Make a collage…', 'setCollageOpen']]) {
-  ok(
-    new RegExp(`onClick=\\{\\(\\) => \\{ closeMenu\\(\\); ${setter}\\(true\\) \\}\\}`).test(menu),
-    `${row} closes the menu, then opens its screen`,
-    `${setter}(true) on its own leaves the dropdown on top of the dialog`,
-  )
-}
+ok(
+  /onClick=\{\(\) => \{ closeMenu\(\); setCollageOpen\(true\) \}\}/.test(menu),
+  'Make a collage… closes the menu, then opens its screen',
+  'setCollageOpen(true) on its own leaves the dropdown on top of the dialog',
+)
+
+// Metadata moved into Tune this app ▸ Advanced (SDK 0.308, 2026-12-16). There
+// the SDK wraps the app's rows in an <AppMenuProvider close={onClose}>, which
+// closes Tune when a [role="menuitem"] row is tapped, and <AdvancedMenuItem>
+// renders exactly that. So the row must be an AdvancedMenuItem, must not carry
+// data-keep-menu-open, and App.tsx must pass it in through `advanced`.
+const app = read('src/App.tsx')
+const metaRow = menu.slice(menu.indexOf('export function MetadataRow'))
+ok(
+  /<AdvancedMenuItem[\s\S]*?onSelect=\{\(\) => setMetadataOpen\(true\)\}/.test(metaRow) && !/data-keep-menu-open/.test(metaRow.slice(0, metaRow.indexOf('\n}\n'))),
+  'Metadata is an SDK Advanced row, which closes Tune before its screen opens',
+  'a hand-made row here would not be a menuitem, and Tune would stay over the Metadata dialog',
+)
+ok(
+  /advanced[\s\S]{0,200}<MetadataRow/.test(app),
+  'App.tsx hands Metadata to Tune this app ▸ Advanced',
+)
 
 // The negative control, and a real constraint — see the header.
 ok(
