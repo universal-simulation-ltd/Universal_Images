@@ -7,7 +7,11 @@
 // everywhere, including the outside edge; "Fit photos" gives each photo a space
 // of its OWN shape (so nothing is cropped) with the long edge where it belongs;
 // the drag arithmetic keeps a photo covering its space at both extremes.
+//
+// Also here: the names and the skipping behind "Download all as .zip"
+// (`batchExport.ts`), the app's other several-images-into-one-file path.
 import assert from 'node:assert/strict'
+import { encodeBatch, uniqueFilename } from '../src/lib/batchExport.ts'
 import { LAYOUTS, coverPlacement, hitSlot, layoutById, layoutCollage } from '../src/lib/collage.ts'
 
 const near = (a, b, msg) => assert.ok(Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(b)) + 0.51, `${msg}: ${a} ≠ ${b}`)
@@ -85,4 +89,33 @@ t('hit testing finds the space under a point and nothing in a gap', () => {
   assert.equal(hitSlot(g, 500, 500), -1)
 })
 
-console.log(`${n} collage tests passed`)
+t('batch export: every file gets a name of its own, whatever the case', () => {
+  const taken = new Set()
+  const names = ['a_8x6.jpg', 'a_8x6.jpg', 'A_8x6.JPG', 'b_8x6.jpg', 'a_8x6.jpg'].map((x) => uniqueFilename(x, taken))
+  assert.deepEqual(names, ['a_8x6.jpg', 'a_8x6 (2).jpg', 'A_8x6 (3).JPG', 'b_8x6.jpg', 'a_8x6 (4).jpg'])
+})
+
+t('batch export: a numbered name that is already taken is stepped over', () => {
+  const taken = new Set()
+  const names = ['a (2).jpg', 'a.jpg', 'a.jpg'].map((x) => uniqueFilename(x, taken))
+  assert.deepEqual(names, ['a (2).jpg', 'a.jpg', 'a (3).jpg'])
+})
+
+{
+  const warn = console.warn
+  console.warn = () => {}
+  const images = [{ name: 'a.jpg', id: 1 }, { name: 'bad.jpg', id: 2 }, { name: 'a.jpg', id: 3 }]
+  const { files, skipped } = await encodeBatch(images, async (image) => {
+    if (image.name === 'bad.jpg') throw new Error('Could not decode')
+    return { name: image.name, blob: new Blob([String(image.id)]) }
+  })
+  console.warn = warn
+  const contents = await Promise.all(files.map((f) => f.blob.text()))
+  t('batch export: one image that fails is named, and the others are all kept', () => {
+    assert.deepEqual(skipped, ['bad.jpg'])
+    assert.deepEqual(files.map((f) => f.name), ['a.jpg', 'a (2).jpg'])
+    assert.deepEqual(contents, ['1', '3'])
+  })
+}
+
+console.log(`${n} tests passed`)

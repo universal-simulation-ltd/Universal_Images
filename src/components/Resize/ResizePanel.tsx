@@ -14,9 +14,11 @@ import {
   openingLadder
 } from '../../lib/imageResize'
 import { downloadBlob } from '../../lib/download'
+import { encodeBatch } from '../../lib/batchExport'
 import { groupedPresets } from '../../lib/socialPresets'
 import { PHONE } from '../../native/shell'
 import { DownloadIcon, Key, web } from '../Key'
+import BatchSkippedNotice from './BatchSkippedNotice'
 
 // The panel's full-width action rows are the suite's key buttons (SDK 0.216,
 // BRANDING.md → Buttons): a secondary with its emoji in the key, or a soft one
@@ -118,6 +120,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
 
   const [exporting, setExporting] = useState(false)
   const [batchExporting, setBatchExporting] = useState(false)
+  // The images the last "Download all" could not save.
+  const [batchSkipped, setBatchSkipped] = useState<string[]>([])
   const [lastResult, setLastResult] = useState<{ bytes: number; width: number; height: number } | null>(null)
   const [socialOpen, setSocialOpen] = useState(false)
   const [autocropOpen, setAutocropOpen] = useState(false)
@@ -382,10 +386,10 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
   async function exportAll() {
     if (batchExporting || !target) return
     setBatchExporting(true)
+    setBatchSkipped([])
     try {
       const { default: JSZip } = await import('jszip')
-      const zip = new JSZip()
-      for (const img of images) {
+      const { files, skipped } = await encodeBatch(images, async (img) => {
         const { image, objectUrl } = await loadImage(img.file)
         try {
           let w = target.width
@@ -412,11 +416,15 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
           const fillForImage = img.id === selected!.id ? bgFill : null
           // Each picture's own redaction boxes — never only the selected one's.
           const blob = await processAndEncode(image, cropForImage, w, h, target.format, target.quality, target.allowTransparency, fillForImage, redactionsFor(img.id))
-          zip.file(formatFilename(img.name, w, h, target.format), blob)
+          return { name: formatFilename(img.name, w, h, target.format), blob }
         } finally {
           URL.revokeObjectURL(objectUrl)
         }
-      }
+      })
+      setBatchSkipped(skipped)
+      if (files.length === 0) return
+      const zip = new JSZip()
+      for (const f of files) zip.file(f.name, f.blob)
       const zipBlob = await zip.generateAsync({ type: 'blob' })
       const stamp = new Date().toISOString().slice(0, 10)
       downloadBlob(zipBlob, `universal-images_${stamp}.zip`)
@@ -1501,6 +1509,9 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                 </div>
               )}
             </div>
+            {batchSkipped.length > 0 && (
+              <BatchSkippedNotice names={batchSkipped} onDismiss={() => setBatchSkipped([])} />
+            )}
             <p className="text-[11px] text-slate-400 flex items-center gap-1.5">
               <span aria-hidden="true">🔒</span>
               EXIF and location metadata are stripped on export.

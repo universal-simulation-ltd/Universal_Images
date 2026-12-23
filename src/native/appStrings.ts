@@ -2,7 +2,8 @@ import type { Dict } from './strings'
 
 // Universal Images's own words in the phone chrome: the rows of its ⋯ sheet
 // (the website's Actions menu), the line About opens with, and the image
-// grid's swipes, hold to select and Undo.
+// grid's swipes, hold to select and Undo. `batch_skipped` and its `dismiss` are
+// the notice under Download, on the website too.
 export const APP_STRINGS: Dict = {
   en: {
     what_it_does: 'Resizes, crops, converts and shrinks photos right here on your phone, and shows what a photo reveals about you before you share it. Nothing is uploaded.',
@@ -24,6 +25,8 @@ export const APP_STRINGS: Dict = {
     select_done: 'Done',
     noun_one: 'image',
     noun_other: 'images',
+    batch_skipped: 'Couldn’t save:',
+    dismiss: 'Dismiss',
   },
   fr: {
     what_it_does: 'Redimensionne, recadre, convertit et allège vos photos directement sur votre téléphone, et montre ce qu’une photo révèle sur vous avant de la partager. Rien n’est envoyé.',
@@ -45,6 +48,8 @@ export const APP_STRINGS: Dict = {
     select_done: 'OK',
     noun_one: 'image',
     noun_other: 'images',
+    batch_skipped: 'Impossible d’enregistrer :',
+    dismiss: 'Fermer',
   },
   es: {
     what_it_does: 'Cambia el tamaño, recorta, convierte y reduce fotos aquí mismo en tu teléfono, y te muestra lo que una foto revela de ti antes de compartirla. No se sube nada.',
@@ -66,6 +71,8 @@ export const APP_STRINGS: Dict = {
     select_done: 'Listo',
     noun_one: 'imagen',
     noun_other: 'imágenes',
+    batch_skipped: 'No se ha podido guardar:',
+    dismiss: 'Cerrar',
   },
   it: {
     what_it_does: 'Ridimensiona, ritaglia, converte e alleggerisce le foto direttamente sul tuo telefono, e mostra cosa rivela di te una foto prima di condividerla. Non viene caricato nulla.',
@@ -87,6 +94,8 @@ export const APP_STRINGS: Dict = {
     select_done: 'Fine',
     noun_one: 'immagine',
     noun_other: 'immagini',
+    batch_skipped: 'Impossibile salvare:',
+    dismiss: 'Chiudi',
   },
   de: {
     what_it_does: 'Skaliert, beschneidet, konvertiert und verkleinert Fotos direkt auf Ihrem Handy und zeigt, was ein Foto über Sie verrät, bevor Sie es teilen. Nichts wird hochgeladen.',
@@ -108,6 +117,8 @@ export const APP_STRINGS: Dict = {
     select_done: 'Fertig',
     noun_one: 'Bild',
     noun_other: 'Bilder',
+    batch_skipped: 'Speichern nicht möglich:',
+    dismiss: 'Schließen',
   },
   'pt-BR': {
     what_it_does: 'Redimensiona, recorta, converte e reduz fotos aqui mesmo no seu celular, e mostra o que uma foto revela sobre você antes de compartilhar. Nada é enviado.',
@@ -129,6 +140,8 @@ export const APP_STRINGS: Dict = {
     select_done: 'Concluído',
     noun_one: 'imagem',
     noun_other: 'imagens',
+    batch_skipped: 'Não foi possível salvar:',
+    dismiss: 'Fechar',
   },
   'pt-PT': {
     what_it_does: 'Redimensiona, recorta, converte e reduz fotografias aqui mesmo no seu telemóvel, e mostra o que uma fotografia revela sobre si antes de a partilhar. Nada é carregado.',
@@ -150,6 +163,8 @@ export const APP_STRINGS: Dict = {
     select_done: 'Concluído',
     noun_one: 'imagem',
     noun_other: 'imagens',
+    batch_skipped: 'Não foi possível guardar:',
+    dismiss: 'Fechar',
   },
   tr: {
     what_it_does: 'Fotoğrafları doğrudan telefonunuzda yeniden boyutlandırır, kırpar, dönüştürür ve küçültür; paylaşmadan önce bir fotoğrafın sizin hakkınızda neyi açığa çıkardığını gösterir. Hiçbir şey yüklenmez.',
@@ -171,5 +186,7 @@ export const APP_STRINGS: Dict = {
     select_done: 'Bitti',
     noun_one: 'görsel',
     noun_other: 'görsel',
+    batch_skipped: 'Kaydedilemedi:',
+    dismiss: 'Kapat',
   },
 }
