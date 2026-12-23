@@ -138,9 +138,9 @@ Le recadrage fonctionne de la même façon : seule la partie située à l'intér
 
 L'export par lot applique les réglages de format et de taille choisis à toutes les images que vous avez ajoutées, et les télécharge ensemble dans un seul fichier ZIP.
 
-## Supprimer l'arrière-plan
+## Retirer l'arrière-plan
 
-Supprimer l'arrière-plan utilise un modèle d'IA qui sépare le sujet de son arrière-plan. Le modèle s'exécute sur votre appareil. La première fois que vous l'utilisez, l'application peut avoir besoin de télécharger le modèle, qui est volumineux et que votre appareil conserve ensuite pour que les utilisations suivantes soient plus rapides. Ce téléchargement porte sur le modèle lui-même, identique pour tout le monde ; votre image n'est envoyée nulle part.
+Retirer l'arrière-plan utilise un modèle d'IA qui sépare le sujet de son arrière-plan. Le modèle s'exécute sur votre appareil. La première fois que vous l'utilisez, l'application peut avoir besoin de télécharger le modèle, qui est volumineux et que votre appareil conserve ensuite pour que les utilisations suivantes soient plus rapides. Ce téléchargement porte sur le modèle lui-même, identique pour tout le monde ; votre image n'est envoyée nulle part.
 
 Il fonctionne le mieux avec un sujet bien net sur un arrière-plan distinct. Les cheveux fins, le verre et les scènes chargées peuvent le tromper : vérifiez donc les contours avant d'utiliser le résultat.
 
@@ -150,11 +150,11 @@ Flouter les visages utilise un petit modèle de détection des visages, qui s'ex
 
 La détection automatique est une aide, pas une garantie. Elle peut manquer des visages petits, lointains, de profil ou partiellement cachés. Examinez toujours le résultat avant de le partager, et choisissez une intensité élevée : un léger flou ou de gros pixels peu marqués peuvent laisser un visage reconnaissable.
 
-## Masquer avec des rectangles
+## Masquer avec des caches
 
-Caviarder dessine des rectangles pleins sur l'image : faites glisser pour masquer quelque chose, ou touchez pour poser un rectangle, puis déplacez-le ou redimensionnez-le. Utile pour un nom, une plaque d'immatriculation, un écran ou un visage que la détection a manqué. Choisissez la couleur dans la section « Redact areas ».
+Masquer dessine des caches opaques sur l'image : faites glisser pour couvrir quelque chose, ou touchez pour poser un cache, puis déplacez-le ou redimensionnez-le. Utile pour un nom, une plaque d'immatriculation, un écran ou un visage que la détection a manqué. Choisissez la couleur des caches dans la section « Masquer des zones ».
 
-Pendant la modification, les rectangles restent au-dessus et peuvent encore être déplacés ; votre original n'est pas modifié. L'image que vous téléchargez ou placez dans un collage les contient peints dans ses pixels : rien de ce qu'ils couvrent ne peut être récupéré à partir de ce fichier. Un fichier de sauvegarde Universal Images est différent : il conserve l'original avec des rectangles encore déplaçables. Ne partagez donc que l'image téléchargée.
+Pendant la modification, les caches restent au-dessus et peuvent encore être déplacés ; votre original n'est pas modifié. L'image que vous téléchargez ou placez dans un collage les contient peints dans ses pixels : rien de ce qu'ils couvrent ne peut être récupéré à partir de ce fichier. Un fichier de sauvegarde Universal Images est différent : il conserve l'original avec des caches encore déplaçables. Ne partagez donc que l'image téléchargée.
 
 ## Les collages
 
@@ -186,14 +186,14 @@ Universal Images peut afficher les métadonnées d'une photo, en mettant en évi
 
 Cette carte est dessinée à partir des contours des pays fournis avec l'application : l'afficher n'apprend donc à personne où la photo a été prise. Si vous voulez plus de détails, un bouton permet de zoomer jusqu'au département ou à la région et à la ville la plus proche. Appuyer dessus charge un fichier de limites pour ce seul pays. Dans la version web de l'application, cela signifie le télécharger depuis le site web d'Universal Images. La requête indique le pays mais ne contient aucune coordonnée, et elle n'a lieu que lorsque vous appuyez sur le bouton. L'application ne recherche jamais d'adresse postale.
 
-## Supprimer les métadonnées
+## Effacer les métadonnées
 
 Il existe deux moyens d'obtenir une copie nettoyée :
 
-- **Supprimer les métadonnées**, dans le panneau des métadonnées, retire les métadonnées des fichiers JPEG, PNG et WebP sans recompresser l'image : la qualité reste intacte. Les informations de couleur nécessaires pour afficher correctement l'image sont conservées.
+- **Effacer les métadonnées**, dans le panneau des métadonnées, retire les métadonnées des fichiers JPEG, PNG et WebP sans recompresser l'image : la qualité reste intacte. Les informations de couleur nécessaires pour afficher correctement l'image sont conservées.
 - **Tout export** depuis l'application est une image nouvellement créée. Redimensionner, convertir, recadrer ou simplement télécharger via l'application produit un fichier qui ne contient pas les données EXIF de l'original, y compris sa localisation.
 
-Une exception à connaître : la sauvegarde Enregistrer sur l'ordinateur conserve volontairement votre image d'origine pour que vous puissiez continuer à la retoucher plus tard. Si l'original contenait des données de localisation, la sauvegarde aussi. Supprimez d'abord les métadonnées si c'est important pour vous.`,
+Une exception à connaître : la sauvegarde Enregistrer sur l'ordinateur conserve volontairement votre image d'origine pour que vous puissiez continuer à la retoucher plus tard. Si l'original contenait des données de localisation, la sauvegarde aussi. Effacez d'abord les métadonnées si c'est important pour vous.`,
   },
   {
     id: 'what-leaves-your-device',

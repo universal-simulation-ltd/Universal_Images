@@ -140,19 +140,19 @@ L'esportazione in blocco applica il formato e le dimensioni scelte a tutte le im
 
 ## Rimozione dello sfondo
 
-Rimuovi sfondo usa un modello di IA che separa il soggetto dallo sfondo. Il modello funziona sul tuo dispositivo. La prima volta che lo usi, l'app potrebbe dover scaricare il modello, che è di grandi dimensioni e viene poi conservato dal tuo dispositivo, così gli utilizzi successivi sono più rapidi. Quello che viene scaricato è il modello stesso, identico per tutti; la tua immagine non viene inviata da nessuna parte.
+Rimuovi lo sfondo usa un modello di IA che separa il soggetto dallo sfondo. Il modello funziona sul tuo dispositivo. La prima volta che lo usi, l'app potrebbe dover scaricare il modello, che è di grandi dimensioni e viene poi conservato dal tuo dispositivo, così gli utilizzi successivi sono più rapidi. Quello che viene scaricato è il modello stesso, identico per tutti; la tua immagine non viene inviata da nessuna parte.
 
 Funziona meglio con un soggetto chiaro su uno sfondo ben distinto. Capelli sottili, vetro e scene affollate possono confonderlo, quindi controlla i bordi prima di usare il risultato.
 
 ## Sfocare i volti
 
-Sfoca volti usa un piccolo modello di rilevamento dei volti, anch'esso in funzione sul tuo dispositivo, per trovare i volti e poi sfocarli o pixelarli. Puoi attivare o disattivare i singoli volti e regolarne l'intensità.
+Sfoca i volti usa un piccolo modello di rilevamento dei volti, anch'esso in funzione sul tuo dispositivo, per trovare i volti e poi sfocarli o pixelarli. Puoi attivare o disattivare i singoli volti e regolarne l'intensità.
 
 Il rilevamento automatico è un aiuto, non una garanzia. Può non trovare volti piccoli, lontani, girati o parzialmente nascosti. Controlla sempre il risultato prima di condividerlo e usa un'impostazione forte: una sfocatura leggera o pixel grandi e morbidi possono lasciare un volto riconoscibile.
 
 ## Coprire con dei riquadri
 
-Oscura disegna riquadri pieni sull'immagine: trascina per coprire qualcosa, oppure tocca per lasciare un riquadro e poi spostalo o ridimensionalo. Serve per un nome, una targa, uno schermo o un volto che il rilevamento non ha trovato. Scegli il colore nella sezione «Redact areas».
+Oscura disegna riquadri pieni sull'immagine: trascina per coprire qualcosa, oppure tocca per lasciare un riquadro e poi spostalo o ridimensionalo. Serve per un nome, una targa, uno schermo o un volto che il rilevamento non ha trovato. Scegli il colore del riquadro nella sezione «Oscura aree».
 
 Mentre modifichi, i riquadri stanno sopra e si possono ancora spostare; l'originale non cambia. L'immagine che scarichi o metti in un collage li ha dipinti nei suoi pixel, quindi da quel file non si può recuperare nulla di ciò che coprono. Un file di backup di Universal Images è diverso: conserva l'originale con i riquadri ancora spostabili, quindi condividi solo l'immagine scaricata.
 
@@ -190,7 +190,7 @@ La mappa è disegnata a partire dai contorni dei Paesi inclusi nell'app, quindi 
 
 Ci sono due modi per ottenere una copia pulita:
 
-- **Rimuovi metadati** nel pannello dei metadati elimina i metadati dai file JPEG, PNG e WebP senza ricomprimere l'immagine, quindi la qualità resta intatta. Le informazioni sul colore necessarie per visualizzare correttamente l'immagine vengono conservate.
+- **Rimuovi i metadati** nel pannello dei metadati elimina i metadati dai file JPEG, PNG e WebP senza ricomprimere l'immagine, quindi la qualità resta intatta. Le informazioni sul colore necessarie per visualizzare correttamente l'immagine vengono conservate.
 - **Qualsiasi esportazione** dall'app è un'immagine creata da zero. Ridimensionando, convertendo, ritagliando o semplicemente scaricando tramite l'app ottieni un file che non contiene i dati EXIF dell'originale, compresa la posizione.
 
 Un'eccezione da conoscere: il backup Salva sul computer conserva di proposito la tua immagine originale, così puoi continuare a modificarla in seguito. Se l'originale conteneva dati sulla posizione, li contiene anche il backup. Se per te è importante, rimuovi prima i metadati.`,

@@ -19,6 +19,8 @@ import { groupedPresets } from '../../lib/socialPresets'
 import { PHONE } from '../../native/shell'
 import { DownloadIcon, Key, web } from '../Key'
 import BatchSkippedNotice from './BatchSkippedNotice'
+import { useT, type MessageKey, type Translator } from '../../i18n'
+import { errorText } from '../../lib/appError'
 
 // The panel's full-width action rows are the suite's key buttons (SDK 0.216,
 // BRANDING.md → Buttons): a secondary with its emoji in the key, or a soft one
@@ -44,18 +46,41 @@ const FORMAT_LABEL: Record<OutputFormat, string> = {
 
 // Preset background-fill swatches. `value: null` = keep transparent. The custom
 // "+" swatch (a native colour picker) covers everything else.
-const BG_SWATCHES: { value: string | null; label: string; swatchClass: string }[] = [
-  { value: null, label: 'Transparent', swatchClass: 'checker-bg' },
-  { value: '#000000', label: 'Black', swatchClass: 'bg-black' },
-  { value: '#ffffff', label: 'White', swatchClass: 'bg-white' },
-  { value: '#ea580c', label: 'Orange', swatchClass: 'bg-orange-600' }
+const BG_SWATCHES: { value: string | null; label: MessageKey; swatchClass: string }[] = [
+  { value: null, label: 'common.transparent', swatchClass: 'checker-bg' },
+  { value: '#000000', label: 'common.black', swatchClass: 'bg-black' },
+  { value: '#ffffff', label: 'common.white', swatchClass: 'bg-white' },
+  { value: '#ea580c', label: 'common.orange', swatchClass: 'bg-orange-600' }
 ]
+
+// Named here, not in the lib files the values come from: those stay plain data.
+const REDACT_NAMES: Record<string, MessageKey> = {
+  '#000000': 'common.black',
+  '#ffffff': 'common.white',
+  '#64748b': 'common.grey',
+  '#ea580c': 'common.orange'
+}
+const SOCIAL_NAMES: Record<string, MessageKey> = {
+  'ig-square': 'social.square_post',
+  'ig-portrait': 'social.portrait_post',
+  'ig-story': 'social.story',
+  'x-post': 'social.post_image',
+  'x-header': 'social.header',
+  'li-post': 'social.post_image',
+  'li-banner': 'social.profile_banner',
+  'yt-thumb': 'social.thumbnail',
+  'yt-banner': 'social.channel_banner',
+  'fb-post': 'social.post_image',
+  'fb-cover': 'social.cover_photo'
+}
 
 interface ResizePanelProps {
   onShowGrid?: () => void
 }
 
 export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
+  const t = useT()
+  const socialName = (id: string, label: string) => (SOCIAL_NAMES[id] ? t(SOCIAL_NAMES[id]) : label)
   const foldId = useId()
   const images = useImageStore((s) => s.images)
   const selectedId = useImageStore((s) => s.selectedId)
@@ -282,10 +307,10 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
             onClick={onShowGrid}
             className={web(`${buttonClass('primary')} md:hidden`, 'md:hidden inline-flex items-center gap-2 px-4 py-2.5 bg-orange-700 hover:bg-orange-800 text-white rounded-lg text-sm font-medium transition-colors shadow-sm')}
           >
-            Open an image
+            {t('panel.open_image')}
           </button>
         )}
-        Select an image to resize.
+        {t('panel.select_image')}
       </div>
     )
   }
@@ -346,7 +371,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
     try {
       await removeBackground()
     } catch (err) {
-      setBgError((err as Error)?.message || 'Background removal failed. Please try again.')
+      setBgError(errorText(err, t('background.failed')))
     }
   }
 
@@ -359,7 +384,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
     try {
       await detectFaces()
     } catch (err) {
-      setFaceError((err as Error)?.message || 'Face detection failed. Please try again.')
+      setFaceError(errorText(err, t('faces.failed')))
     }
   }
 
@@ -377,7 +402,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
       }
     } catch (err) {
       console.error(err)
-      phoneAlert(`Export failed: ${(err as Error).message}`)
+      phoneAlert(t('output.failed', { message: (err as Error).message }))
     } finally {
       setExporting(false)
     }
@@ -430,7 +455,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
       downloadBlob(zipBlob, `universal-images_${stamp}.zip`)
     } catch (err) {
       console.error(err)
-      phoneAlert(`Batch export failed: ${(err as Error).message}`)
+      phoneAlert(t('output.batch_failed', { message: (err as Error).message }))
     } finally {
       setBatchExporting(false)
     }
@@ -468,12 +493,15 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
   // with no EXIF shouldn't grow a badge that says "nothing here".
   const selectedMeta = selected ? metadataMap[selected.id] ?? null : null
 
+  // The picture's own size and weight, in the row above the preview.
+  const sourceInfoClass = `hidden shrink-0 ${crop ? 'sm:@min-[36rem]:inline' : socialCrop ? 'sm:@min-[42rem]:inline' : 'sm:inline'}`
+
   const social = groupedPresets()
   const activeSocialLabel = (() => {
     if (!socialCrop) return null
     for (const g of social) {
       const hit = g.items.find((p) => p.width === target.width && p.height === target.height)
-      if (hit) return `${g.group} · ${hit.label}`
+      if (hit) return `${g.group} · ${socialName(hit.id, hit.label)}`
     }
     return null
   })()
@@ -483,7 +511,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
   // rendered at the foot of this panel.
   const exportMenuItems = (
     <>
-                  <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">Format</p>
+                  <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">{t('common.format')}</p>
                   <div className="px-3">
                     {/* AVIF only appears where the browser can actually encode it. */}
                     {/* WebP only where it can be encoded too — not Safari. */}
@@ -513,15 +541,15 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     </div>
                     {avifOk && target.format === 'image/avif' && (
                       <p className="mt-2 text-[10px] text-slate-400 leading-snug">
-                        AVIF gives the smallest files, but isn't supported everywhere for viewing yet.
+                        {t('output.avif_note')}
                       </p>
                     )}
                     {target.format === 'image/png' && (
                       <div className="mt-3 flex items-center justify-between gap-3">
                         <div>
-                          <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300">Allow transparency</div>
+                          <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300">{t('output.transparency')}</div>
                           <p className="text-[10px] text-slate-400 leading-snug">
-                            Off fills the background white behind the image.
+                            {t('output.transparency_hint')}
                           </p>
                         </div>
                         <button
@@ -546,8 +574,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     {showQuality && (
                       <div className="mt-3">
                         <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1 dark:text-slate-400">
-                          <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-400">Quality</span>
-                          <span className="tabular-nums">{Math.round(target.quality * 100)}%</span>
+                          <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-400">{t('output.quality')}</span>
+                          <span className="tabular-nums">{t.pct(Math.round(target.quality * 100))}</span>
                         </div>
                         <input
                           type="range"
@@ -555,11 +583,11 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                           max={100}
                           value={Math.round(target.quality * 100)}
                           onChange={(e) => setTarget({ quality: Number(e.target.value) / 100 })}
-                          aria-label="Quality"
+                          aria-label={t('output.quality')}
                           className="w-full accent-orange-600"
                         />
                         <p className="mt-1 text-[10px] text-slate-400 leading-snug">
-                          The preview reflects the chosen quality.
+                          {t('output.quality_hint')}
                         </p>
                       </div>
                     )}
@@ -581,7 +609,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                       <svg viewBox="0 0 20 20" className="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="M10 3v10m0 0l-3.5-3.5M10 13l3.5-3.5M4 16h12" />
                       </svg>
-                      {batchExporting ? `Zipping ${images.length}…` : `Download all as .zip (${images.length})`}
+                      {batchExporting ? t('output.zipping', { n: t.num(images.length) }) : t('output.download_all', { n: t.num(images.length) })}
                     </button>
                   )}
                   <button
@@ -596,7 +624,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     <svg viewBox="0 0 20 20" className="w-4 h-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M16 17H4a1.5 1.5 0 0 1-1.5-1.5v-11A1.5 1.5 0 0 1 4 3h8l4 4v8.5A1.5 1.5 0 0 1 16 17z M14 17v-6H6v6 M6 3v4h6" />
                     </svg>
-                    Back up to edit later
+                    {t('output.back_up')}
                   </button>
     </>
   )
@@ -608,8 +636,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
           and let the column scroll — otherwise flexbox shrinks it and the
           fixed-height preview overflows on top of the controls below.
           min-h-0 is still needed for the lg grid layout. */}
-      <div className="flex flex-col bg-slate-100 shrink-0 lg:shrink lg:min-h-0 dark:bg-slate-950">
-        <div className="px-3 py-2 border-b border-slate-200 bg-white flex items-center gap-2 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+      <div className="flex flex-col bg-slate-100 shrink-0 lg:shrink lg:min-h-0 lg:min-w-0 dark:bg-slate-950">
+        <div className="px-3 py-2 border-b border-slate-200 bg-white @container flex items-center gap-2 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
           {/* The phone app: tap to open the image list. The website at phone
               width reaches it from the "All images (N)" dock at the foot
               instead (App.tsx), so this row is the file's own. */}
@@ -617,7 +645,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
             <button
               type="button"
               onClick={onShowGrid}
-              title="All images"
+              title={t('app.all_images')}
               className="md:hidden shrink-0 inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 border border-slate-200 hover:border-slate-300 hover:bg-slate-50 rounded-md px-2 py-1 text-[11px] font-medium tabular-nums transition-colors dark:text-slate-300 dark:hover:text-white dark:border-slate-700 dark:hover:border-slate-600 dark:hover:bg-slate-800"
             >
               <svg viewBox="0 0 12 12" className="w-3 h-3" fill="currentColor" aria-hidden="true">
@@ -643,25 +671,32 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                 if (e.key === 'Enter') { e.preventDefault(); commitRename() }
                 else if (e.key === 'Escape') { e.preventDefault(); setRenaming(false) }
               }}
-              aria-label="File name"
-              className="min-w-0 flex-1 max-w-[22rem] font-medium text-slate-800 bg-white border border-orange-400 rounded px-1.5 py-0.5 text-xs outline-none ring-1 ring-orange-500/30 dark:text-slate-100 dark:bg-slate-950"
+              aria-label={t('panel.file_name')}
+              className="min-w-0 grow shrink-0 basis-12 sm:basis-[6.5rem] max-w-[22rem] font-medium text-slate-800 bg-white border border-orange-400 rounded px-1.5 py-0.5 text-xs outline-none ring-1 ring-orange-500/30 dark:text-slate-100 dark:bg-slate-950"
             />
           ) : (
             <button
               type="button"
               onClick={startRename}
-              title="Rename — this becomes the name of the file you download"
-              className="min-w-0 inline-flex items-center gap-1 font-medium text-slate-700 truncate rounded px-1 -mx-1 py-0.5 hover:bg-slate-100 hover:text-slate-900 group/name transition-colors dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
+              title={t('panel.rename_tip')}
+              className="min-w-0 grow shrink-0 basis-12 sm:basis-[6.5rem] max-w-max inline-flex items-center gap-1 font-medium text-slate-700 truncate rounded px-1 -mx-1 py-0.5 hover:bg-slate-100 hover:text-slate-900 group/name transition-colors dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <span className="truncate">{selected.name}</span>
               <span aria-hidden="true" className="shrink-0 text-slate-400 opacity-0 group-hover/name:opacity-100 transition-opacity">✎</span>
             </button>
           )}
-          <span className="hidden sm:inline shrink-0">·</span>
-          <span className="hidden sm:inline shrink-0">{selected.width} × {selected.height} px</span>
-          <span className="hidden sm:inline shrink-0">·</span>
-          <span className="hidden sm:inline shrink-0">{formatBytes(selected.bytes)}</span>
-          <span className="ml-auto flex items-center gap-1.5 shrink-0">
+          <span className={sourceInfoClass}>·</span>
+          <span className={sourceInfoClass}>{selected.width} × {selected.height} px</span>
+          <span className={sourceInfoClass}>·</span>
+          <span className={sourceInfoClass}>{formatBytes(selected.bytes)}</span>
+          {/* The row can run out of width: a longer language, a crop, a narrow
+              column. The name always keeps its basis (or its whole self, if
+              shorter); below that the metadata warning is cut, and with a crop
+              in a narrow column the size and weight go (the list of images has
+              them). On a phone it is the badge's word, then the social size.
+              One line always: the row growing would move the picture
+              under a crop being drawn. */}
+          <span className="ml-auto flex items-center gap-1.5 min-w-0">
             {/* Metadata badge — only when this photo actually carries any. It's
                 the one thing in the bar the user may want to act on before
                 sharing, so it sits in the main view rather than only in the
@@ -670,23 +705,23 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
               <button
                 type="button"
                 onClick={() => setMetadataOpen(true)}
-                title="See what this photo reveals about you"
-                className="inline-flex items-center gap-1 text-amber-800 bg-amber-50 ring-1 ring-amber-200 hover:bg-amber-100 hover:ring-amber-300 dark:text-amber-200 dark:bg-amber-950/40 dark:ring-amber-800/60 dark:hover:bg-amber-900/40 dark:hover:ring-amber-700 rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors"
+                title={t('panel.metadata_tip')}
+                className="min-w-8 shrink-[9999] inline-flex items-center gap-1 whitespace-nowrap text-amber-800 bg-amber-50 ring-1 ring-amber-200 hover:bg-amber-100 hover:ring-amber-300 dark:text-amber-200 dark:bg-amber-950/40 dark:ring-amber-800/60 dark:hover:bg-amber-900/40 dark:hover:ring-amber-700 rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors"
               >
                 <span aria-hidden="true">🏷</span>
-                <span>Metadata</span>
+                <span className="min-w-0 truncate sm:shrink-0">{t('common.metadata')}</span>
                 {selectedMeta.identifyingCount > 0 && (
-                  <span className="hidden sm:inline font-normal">· can identify you</span>
+                  <span className="hidden sm:inline min-w-0 truncate font-normal">{t('panel.metadata_warn')}</span>
                 )}
               </button>
             )}
             {crop && (
-              <ValueChip size="sm" label="Crop" className="tabular-nums">
+              <ValueChip size="sm" label={t('common.crop')} className="shrink-0 tabular-nums">
                 {Math.round(crop.width)} × {Math.round(crop.height)}
               </ValueChip>
             )}
             {!crop && socialCrop && activeSocialLabel && (
-              <Chip size="sm" icon={<span>📐</span>}>{activeSocialLabel}</Chip>
+              <Chip size="sm" icon={<span>📐</span>} className="min-w-0"><span className="truncate">{activeSocialLabel}</span></Chip>
             )}
           </span>
         </div>
@@ -716,13 +751,13 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
               the top of the column. Custom width/height is a collapsed disclosure. */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Size</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{t('common.size')}</h2>
               <button
                 type="button"
                 onClick={resetTargetToSelected}
                 className="text-[11px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
               >
-                Reset
+                {t('common.reset')}
               </button>
             </div>
             <div className="grid grid-cols-3 gap-2">
@@ -761,7 +796,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
               aria-controls={`${foldId}-custom-size`}
               className="mt-2 w-full flex items-center justify-between gap-2 py-1 group"
             >
-              <span className="text-[11px] font-medium text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">Custom size (px)</span>
+              <span className="text-[11px] font-medium text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">{t('panel.custom_size')}</span>
               <span
                 aria-hidden="true"
                 className={['text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300 text-xs transition-transform', customSizeOpen ? 'rotate-90' : ''].join(' ')}
@@ -775,7 +810,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   <button
                     type="button"
                     onClick={() => setTarget({ aspectLocked: !target.aspectLocked })}
-                    title={target.aspectLocked ? 'Unlink aspect ratio' : 'Link aspect ratio'}
+                    title={target.aspectLocked ? t('panel.unlink_tip') : t('panel.link_tip')}
                     className={[
                       'inline-flex items-center gap-1 text-xs px-2 py-1 rounded ring-1 transition-colors',
                       target.aspectLocked
@@ -785,12 +820,12 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     aria-pressed={target.aspectLocked}
                   >
                     <span aria-hidden="true">{target.aspectLocked ? '🔗' : '🔓'}</span>
-                    <span>{target.aspectLocked ? 'Linked' : 'Unlinked'}</span>
+                    <span>{target.aspectLocked ? t('panel.linked') : t('panel.unlinked')}</span>
                   </button>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <label className="block">
-                    <span className="block text-[11px] text-slate-500 mb-1 dark:text-slate-400">Width</span>
+                    <span className="block text-[11px] text-slate-500 mb-1 dark:text-slate-400">{t('common.width')}</span>
                     <input
                       type="number"
                       min={1}
@@ -800,7 +835,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     />
                   </label>
                   <label className="block">
-                    <span className="block text-[11px] text-slate-500 mb-1 dark:text-slate-400">Height</span>
+                    <span className="block text-[11px] text-slate-500 mb-1 dark:text-slate-400">{t('common.height')}</span>
                     <input
                       type="number"
                       min={1}
@@ -811,7 +846,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   </label>
                 </div>
                 <div className="mt-2 text-[11px] text-slate-400">
-                  Source aspect {aspect.toFixed(3)} · scaling to {(target.width / selected.width * 100).toFixed(0)}%
+                  {t('panel.aspect', { ratio: t.dec(aspect, 3), pct: t.pct(Math.round(target.width / selected.width * 100)) })}
                 </div>
               </div>
             )}
@@ -826,7 +861,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
               aria-controls={`${foldId}-crop`}
               className="w-full flex items-center justify-between gap-2 py-1 group"
             >
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">Crop</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">{t('common.crop')}</span>
               <span className="flex items-center gap-1.5">
                 {crop && (
                   <Chip size="sm" className="tabular-nums">
@@ -853,8 +888,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     <svg viewBox="0 0 16 16" className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true">
                       <path d="m4 4 8 8M12 4l-8 8" />
                     </svg>
-                    <span className="flex-1 text-left">Remove crop</span>
-                    <span className="text-[10px] uppercase tracking-wide text-orange-500">Esc</span>
+                    <span className="flex-1 text-left">{t('crop.remove')}</span>
+                    <span className="text-[10px] uppercase tracking-wide text-orange-500">{t('crop.esc')}</span>
                   </button>
                 ) : (
                   <button
@@ -863,8 +898,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     className={web(ACTION_ROW, PHONE_ROW)}
                   >
                     <Key>✂</Key>
-                    <span className="flex-1 text-left">Manual crop</span>
-                    <span className="text-[10px] uppercase tracking-wide text-slate-400">or drag</span>
+                    <span className="flex-1 text-left">{t('crop.manual')}</span>
+                    <span className="text-[10px] uppercase tracking-wide text-slate-400">{t('crop.or_drag')}</span>
                   </button>
                 )}
 
@@ -877,7 +912,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   className={web(`${ACTION_ROW} mt-2`, `mt-2 ${PHONE_ROW}`)}
                 >
                   <Key>🪄</Key>
-                  <span className="flex-1 text-left">Autocrop</span>
+                  <span className="flex-1 text-left">{t('crop.auto')}</span>
                   <span
                     aria-hidden="true"
                     className={['text-slate-400 text-xs transition-transform', autocropOpen ? 'rotate-90' : ''].join(' ')}
@@ -889,14 +924,14 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   <div id={`${foldId}-autocrop`} className="mt-2 rounded-lg border border-slate-200 bg-slate-50/60 dark:border-slate-700 dark:bg-slate-800/40 p-2.5">
                     <p className="text-[11px] text-slate-500 leading-snug dark:text-slate-400 mb-2">
                       {crop
-                        ? 'Find the subject in the whole image and crop to it, replacing your crop.'
-                        : 'Trim the blank border around your image.'}
+                        ? t('crop.auto_replace')
+                        : t('crop.auto_trim')}
                     </p>
                     <div className="grid grid-cols-3 gap-2">
                       {([
-                        { mode: 'max' as const, label: 'Max', hint: 'Tightest' },
-                        { mode: 'square' as const, label: '1:1', hint: 'Square' },
-                        { mode: 'ratio' as const, label: 'Keep ratio', hint: 'Same shape' }
+                        { mode: 'max' as const, label: t('crop.auto_max'), hint: t('crop.auto_max_hint') },
+                        { mode: 'square' as const, label: '1:1', hint: t('crop.auto_square_hint') },
+                        { mode: 'ratio' as const, label: t('crop.auto_ratio'), hint: t('crop.auto_ratio_hint') }
                       ]).map(({ mode, label, hint }) => (
                         <button
                           key={mode}
@@ -911,7 +946,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                       ))}
                     </div>
                     {autoCropping ? (
-                      <p className="mt-2 text-[11px] text-orange-700 dark:text-orange-400">Scanning for whitespace…</p>
+                      <p className="mt-2 text-[11px] text-orange-700 dark:text-orange-400">{t('crop.auto_scanning')}</p>
                     ) : autoCropNote ? (
                       // Autocrop left the crop as it was — say so, or a no-op
                       // reads as a broken button.
@@ -921,8 +956,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                 )}
 
                 <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
-                  Drag on the image to draw a crop, then drag inside to move it or pull
-                  a handle to resize. Autocrop trims the blank border automatically.
+                  {t('crop.hint')}
                 </p>
               </div>
             )}
@@ -937,10 +971,10 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
               aria-controls={`${foldId}-background`}
               className="w-full flex items-center justify-between gap-2 py-1 group"
             >
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">Background</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">{t('background.title')}</span>
               <span className="flex items-center gap-1.5">
                 {bgRemoved && (
-                  <Chip size="sm">Removed</Chip>
+                  <Chip size="sm">{t('background.removed')}</Chip>
                 )}
                 <span
                   aria-hidden="true"
@@ -960,8 +994,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     className={web(ACTION_ROW_ON, 'w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-orange-300 bg-orange-50 text-sm text-orange-700 dark:border-orange-500/40 dark:bg-orange-500/10 dark:text-orange-300 dark:hover:bg-orange-500/20 hover:bg-orange-100 disabled:opacity-60 transition-colors')}
                   >
                     <span aria-hidden="true">↩</span>
-                    <span className="flex-1 text-left">Restore background</span>
-                    <span className="text-[10px] uppercase tracking-wide text-orange-500">Undo</span>
+                    <span className="flex-1 text-left">{t('background.restore')}</span>
+                    <span className="text-[10px] uppercase tracking-wide text-orange-500">{t('common.undo')}</span>
                   </button>
                 ) : (
                   <button
@@ -971,8 +1005,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     className={web(`${ACTION_ROW} disabled:cursor-wait`, PHONE_ROW_WAIT)}
                   >
                     <Key>🪄</Key>
-                    <span className="flex-1 text-left">{removingBg ? 'Removing background…' : 'Remove background'}</span>
-                    {!removingBg && <span className="text-[10px] uppercase tracking-wide text-slate-400">AI</span>}
+                    <span className="flex-1 text-left">{removingBg ? t('background.removing') : t('background.remove')}</span>
+                    {!removingBg && <span className="text-[10px] uppercase tracking-wide text-slate-400">{t('background.ai')}</span>}
                   </button>
                 )}
 
@@ -986,10 +1020,10 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     </div>
                     <p className="mt-1.5 text-[11px] text-slate-500 leading-snug dark:text-slate-400">
                       {bgProgress > 0 && bgProgress < 1
-                        ? `Downloading model — ${Math.round(bgProgress * 100)}%`
-                        : 'Working on your device…'}
+                        ? t('background.downloading', { pct: t.pct(Math.round(bgProgress * 100)) })
+                        : t('background.working')}
                       <br />
-                      First use downloads a one-time model (~40 MB), then it's cached.
+                      {t('background.first_use')}
                     </p>
                   </div>
                 )}
@@ -1001,18 +1035,18 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                 {!removingBg && !bgError && (
                   <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
                     {bgRemoved
-                      ? 'Cut-out ready — export as PNG to keep the transparency.'
-                      : 'One-click cut-out. Runs entirely on your device — your image is never uploaded.'}
+                      ? t('background.ready')
+                      : t('background.hint')}
                   </p>
                 )}
 
                 {/* Background fill — replace a transparent background with a colour */}
                 <div className="mt-3">
                   <div className="flex items-center gap-1.5 mb-1.5">
-                    <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300">Fill background</span>
+                    <span className="text-[11px] font-medium text-slate-600 dark:text-slate-300">{t('background.fill')}</span>
                     {!hasAlpha && (
                       <span
-                        title="Requires a transparent background — remove the background first"
+                        title={t('background.fill_needs')}
                         className="inline-flex items-center justify-center w-4 h-4 rounded-full bg-slate-200 text-slate-500 dark:bg-slate-700 dark:text-slate-300 text-[9px] font-semibold cursor-help select-none"
                       >
                         i
@@ -1028,8 +1062,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                           type="button"
                           disabled={!hasAlpha}
                           onClick={() => setBgFill(sw.value)}
-                          title={sw.label}
-                          aria-label={sw.label}
+                          title={t(sw.label)}
+                          aria-label={t(sw.label)}
                           aria-pressed={active}
                           className={[
                             'w-7 h-7 rounded-full ring-1 ring-slate-300 transition-all',
@@ -1047,8 +1081,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                           type="button"
                           disabled={!hasAlpha}
                           onClick={() => customColorRef.current?.click()}
-                          title="Custom colour"
-                          aria-label="Custom background colour"
+                          title={t('common.custom_colour')}
+                          aria-label={t('background.custom')}
                           aria-pressed={isCustom}
                           style={isCustom ? { backgroundColor: bgFill! } : undefined}
                           className={[
@@ -1074,8 +1108,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   </div>
                   <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
                     {hasAlpha
-                      ? 'Replace the transparent background with a colour.'
-                      : 'Remove the background first to replace it with a colour.'}
+                      ? t('background.fill_hint')
+                      : t('background.fill_hint_locked')}
                   </p>
                 </div>
               </div>
@@ -1092,10 +1126,10 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
               aria-controls={`${foldId}-redact`}
               className="w-full flex items-center justify-between gap-2 py-1 group"
             >
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">Redact areas</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">{t('redact.title')}</span>
               <span className="flex items-center gap-1.5">
                 {redactBoxes.length > 0 && (
-                  <ValueChip size="sm" label={redactBoxes.length}>{redactBoxes.length === 1 ? 'box' : 'boxes'}</ValueChip>
+                  <ValueChip size="sm" label={t.num(redactBoxes.length)}>{t.plural('redact.box_word', redactBoxes.length)}</ValueChip>
                 )}
                 <span
                   aria-hidden="true"
@@ -1119,23 +1153,24 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   ].join(' '))}
                 >
                   {redacting ? <span aria-hidden="true">⬛</span> : <Key>⬛</Key>}
-                  <span className="flex-1 text-left">{redacting ? 'Done drawing boxes' : 'Draw boxes on the picture'}</span>
+                  <span className="flex-1 text-left">{redacting ? t('redact.drawing') : t('redact.draw')}</span>
                 </button>
 
                 <div>
                   <div className="text-[11px] font-medium text-slate-600 mb-1.5 dark:text-slate-300">
-                    Box colour{selectedRedactId && <span className="text-slate-400"> — changes the selected box too</span>}
+                    {t('redact.colour')}{selectedRedactId && <span className="text-slate-400">{t('redact.colour_selected')}</span>}
                   </div>
                   <div className="flex items-center gap-2">
                     {REDACT_SWATCHES.map((sw) => {
+                      const name = REDACT_NAMES[sw.value] ? t(REDACT_NAMES[sw.value]) : sw.label
                       const active = redactFill.toLowerCase() === sw.value
                       return (
                         <button
                           key={sw.value}
                           type="button"
                           onClick={() => setRedactFill(sw.value)}
-                          title={sw.label}
-                          aria-label={`${sw.label} boxes`}
+                          title={name}
+                          aria-label={t('redact.colour_boxes', { colour: name })}
                           aria-pressed={active}
                           style={{ backgroundColor: sw.value }}
                           className={[
@@ -1151,8 +1186,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                         <button
                           type="button"
                           onClick={() => redactColorRef.current?.click()}
-                          title="Custom colour"
-                          aria-label="Custom box colour"
+                          title={t('common.custom_colour')}
+                          aria-label={t('redact.custom')}
                           aria-pressed={isCustom}
                           style={isCustom ? { backgroundColor: redactFill } : undefined}
                           className={[
@@ -1182,12 +1217,12 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     onClick={clearRedactBoxes}
                     className="text-[11px] font-medium text-orange-700 hover:text-orange-900 dark:text-orange-400 dark:hover:text-orange-300"
                   >
-                    Remove all {redactBoxes.length} {redactBoxes.length === 1 ? 'box' : 'boxes'}
+                    {t.plural('redact.remove_all', redactBoxes.length)}
                   </button>
                 )}
 
                 <p className="text-[11px] text-slate-400 leading-snug">
-                  Cover names, number plates or anything else with a solid box. Boxes stay movable while you edit; the picture you download has them painted in for good.
+                  {t('redact.hint')}
                 </p>
               </div>
             )}
@@ -1202,10 +1237,10 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
               aria-controls={`${foldId}-faces`}
               className="w-full flex items-center justify-between gap-2 py-1 group"
             >
-              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">Redact faces</span>
+              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">{t('faces.title')}</span>
               <span className="flex items-center gap-1.5">
                 {faceBlurred && enabledFaceCount > 0 && (
-                  <ValueChip size="sm" label={enabledFaceCount}>blurred</ValueChip>
+                  <ValueChip size="sm" label={t.num(enabledFaceCount)}>{t('faces.blurred')}</ValueChip>
                 )}
                 <span
                   aria-hidden="true"
@@ -1225,20 +1260,20 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     className={web(`${ACTION_ROW} disabled:cursor-wait`, PHONE_ROW_WAIT)}
                   >
                     <Key>🙈</Key>
-                    <span className="flex-1 text-left">{detectingFaces ? 'Detecting faces…' : 'Detect & blur faces'}</span>
-                    {!detectingFaces && <span className="text-[10px] uppercase tracking-wide text-slate-400">AI</span>}
+                    <span className="flex-1 text-left">{detectingFaces ? t('faces.detecting') : t('faces.detect')}</span>
+                    {!detectingFaces && <span className="text-[10px] uppercase tracking-wide text-slate-400">{t('background.ai')}</span>}
                   </button>
                 ) : faceBoxes.length === 0 ? (
                   // Nothing in frame (Boxes D · frame, empty) on the website.
                   <div className={web('u-box u-box--frame u-box--empty px-3 py-4', 'rounded-lg border border-slate-200 bg-slate-50/60 dark:border-slate-700 dark:bg-slate-800/40 p-3')}>
-                    <p className="text-[11px] text-slate-500 leading-snug dark:text-slate-400">No faces detected in this image.</p>
+                    <p className="text-[11px] text-slate-500 leading-snug dark:text-slate-400">{t('faces.none')}</p>
                     <button
                       type="button"
                       onClick={onDetectFaces}
                       disabled={detectingFaces}
                       className="mt-2 text-[11px] font-medium text-orange-700 hover:text-orange-900 dark:text-orange-400 dark:hover:text-orange-300 disabled:opacity-60"
                     >
-                      {detectingFaces ? 'Scanning…' : 'Scan again'}
+                      {detectingFaces ? t('faces.scanning') : t('faces.scan_again')}
                     </button>
                   </div>
                 ) : (
@@ -1251,8 +1286,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                         className={web(ACTION_ROW_ON, PHONE_ROW_ON)}
                       >
                         <span aria-hidden="true">↩</span>
-                        <span className="flex-1 text-left">Remove blur</span>
-                        <span className="text-[10px] uppercase tracking-wide text-orange-500">Undo</span>
+                        <span className="flex-1 text-left">{t('faces.remove_blur')}</span>
+                        <span className="text-[10px] uppercase tracking-wide text-orange-500">{t('common.undo')}</span>
                       </button>
                     ) : (
                       <button
@@ -1261,7 +1296,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                         className={web(ACTION_ROW, PHONE_ROW)}
                       >
                         <Key>🙈</Key>
-                        <span className="flex-1 text-left">Blur {faceBoxes.length} {faceBoxes.length === 1 ? 'face' : 'faces'}</span>
+                        <span className="flex-1 text-left">{t.plural('faces.blur', faceBoxes.length)}</span>
                       </button>
                     )}
 
@@ -1282,7 +1317,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                                 : 'border-slate-200 text-slate-600 hover:border-orange-400 dark:border-slate-600 dark:text-slate-300 dark:hover:border-orange-500'
                             ].join(' '))}
                           >
-                            {style}
+                            {style === 'blur' ? t('faces.style_blur') : t('faces.style_pixelate')}
                           </button>
                         )
                       })}
@@ -1291,8 +1326,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     {/* Strength */}
                     <div>
                       <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1 dark:text-slate-400">
-                        <span>Strength</span>
-                        <span className="tabular-nums">{faceBlurStrength}%</span>
+                        <span>{t('faces.strength')}</span>
+                        <span className="tabular-nums">{t.pct(faceBlurStrength)}</span>
                       </div>
                       <input
                         type="range"
@@ -1300,8 +1335,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                         max={100}
                         value={faceBlurStrength}
                         onChange={(e) => setFaceBlurStrength(Number(e.target.value))}
-                        aria-label="Face blur strength"
-                        aria-valuetext={`${faceBlurStrength}%`}
+                        aria-label={t('faces.strength_aria')}
+                        aria-valuetext={t.pct(faceBlurStrength)}
                         className="w-full accent-orange-600"
                       />
                     </div>
@@ -1309,7 +1344,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     {/* Per-face toggles */}
                     <div>
                       <div className="text-[11px] font-medium text-slate-600 mb-1.5 dark:text-slate-300">
-                        Faces <span className="text-slate-400">— tap to keep one visible</span>
+                        {t('faces.list')}<span className="text-slate-400">{t('faces.list_hint')}</span>
                       </div>
                       <div className="flex flex-wrap gap-1.5">
                         {faceBoxes.map((f, i) => (
@@ -1319,9 +1354,9 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                             selected={f.enabled}
                             icon={<span>👁</span>}
                             onClick={() => setFaceEnabled(f.id, !f.enabled)}
-                            title={f.enabled ? 'Blurred — tap to keep visible' : 'Visible — tap to blur'}
+                            title={f.enabled ? t('faces.on_tip') : t('faces.off_tip')}
                           >
-                            Face {i + 1}
+                            {t('faces.face_n', { n: t.num(i + 1) })}
                           </ChipToggle>
                         ))}
                       </div>
@@ -1336,8 +1371,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                 {!faceError && (
                   <p className="mt-2 text-[11px] text-slate-400 leading-snug">
                     {detectingFaces
-                      ? 'First use downloads a one-time face model (~2 MB), then it’s cached.'
-                      : 'Detects and blurs faces entirely on your device — your image is never uploaded.'}
+                      ? t('faces.first_use')
+                      : t('faces.hint')}
                   </p>
                 )}
               </div>
@@ -1353,11 +1388,11 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
               className="w-full flex items-center justify-between gap-2 py-1 group"
             >
               <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">
-                Social Media Sizes
+                {t('social.title')}
               </span>
               <span className="flex items-center gap-1.5">
                 {socialCrop && (
-                  <Chip size="sm">Active</Chip>
+                  <Chip size="sm">{t('social.active')}</Chip>
                 )}
                 <span
                   aria-hidden="true"
@@ -1378,12 +1413,13 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     onClick={clearSocialCrop}
                     className={web(`${buttonClass('soft', 'sm')} w-full justify-start`, 'w-full text-left text-[11px] text-orange-700 hover:text-orange-900 bg-orange-50 hover:bg-orange-100 rounded-md px-2 py-1.5 ring-1 ring-orange-200 dark:text-orange-300 dark:hover:text-orange-200 dark:bg-orange-500/10 dark:hover:bg-orange-500/20 dark:ring-orange-500/30 transition-colors')}
                   >
-                    Clear social crop · go back to free sizing
+                    {t('social.clear')}
                   </button>
                 )}
                 {social.map((g) => (
                   <div key={g.group}>
-                    <div className="text-[10px] uppercase tracking-wide text-slate-400 mb-1">{g.group}</div>
+                    {/* A brand name: in English, or Turkish capitals make it LİNKEDIN. */}
+                    <div lang="en" className="text-[10px] uppercase tracking-wide text-slate-400 mb-1">{g.group}</div>
                     <div className="flex flex-wrap gap-1.5">
                       {g.items.map((p) => {
                         const isActive = !!socialCrop && target.width === p.width && target.height === p.height
@@ -1400,7 +1436,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                                 : 'border-slate-200 text-slate-600 hover:border-orange-400 hover:bg-orange-50/40 dark:border-slate-700 dark:text-slate-300 dark:hover:border-orange-500 dark:hover:bg-orange-500/10'
                             ].join(' ')}
                           >
-                            {p.label}
+                            {socialName(p.id, p.label)}
                           </button>
                         )
                       })}
@@ -1408,7 +1444,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   </div>
                 ))}
                 <p className="text-[11px] text-slate-400 leading-snug">
-                  Picking a size shows a crop frame on the preview — drag it to reframe so your image isn't squished.
+                  {t('social.hint')}
                 </p>
               </div>
             )}
@@ -1431,30 +1467,30 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
             ].join(' ')}
           >
             <div className="flex items-center justify-between gap-2">
-              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Export</h2>
+              <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">{t('output.title')}</h2>
               {convertMode && (
-                <Chip size="sm">Convert</Chip>
+                <Chip size="sm">{t('output.convert')}</Chip>
               )}
             </div>
             {/* The figure the export will produce: a record carrying a value,
                 so the suite's Key box on the website (BRANDING.md → Boxes, C),
                 its tab saying what it is. The phone keeps its own (Key.tsx). */}
             <div className={web('u-box u-box--key mt-4 bg-slate-50 px-3 pb-2 pt-4 text-[11px] text-slate-600 leading-relaxed dark:bg-slate-800/60 dark:text-slate-300', 'rounded-md bg-slate-50 ring-1 ring-slate-200 px-3 py-2 text-[11px] text-slate-600 leading-relaxed dark:bg-slate-800/60 dark:ring-slate-700 dark:text-slate-300')}>
-              {!PHONE && <span className="u-box__key">Estimated output</span>}
+              {!PHONE && <span className="u-box__key">{t('output.estimated')}</span>}
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 dark:text-slate-400">{PHONE ? 'Estimated output' : 'Size'}</span>
+                <span className="text-slate-500 dark:text-slate-400">{PHONE ? t('output.estimated') : t('common.size')}</span>
                 <span className="font-medium tabular-nums text-slate-800 dark:text-slate-100">
                   {estimate.state === 'ready' && !openingNext
                     ? formatBytes(estimate.bytes)
                     : estimate.state === 'computing' || openingNext
                       ? '…'
-                      : '—'}
+                      : '-'}
                 </span>
               </div>
               <div className="mt-0.5 flex items-center justify-between text-slate-400">
                 <span>{target.width}×{target.height} {target.format.replace('image/', '').toUpperCase()}</span>
                 {estimate.state === 'ready' && !openingNext && (
-                  <span>{sizeChange(estimate.bytes, selected.bytes)}</span>
+                  <span>{sizeChange(t, estimate.bytes, selected.bytes)}</span>
                 )}
               </div>
             </div>
@@ -1468,15 +1504,15 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   className={web(`${buttonClass('primary')} flex-1 justify-start rounded-r-none disabled:cursor-wait`, 'flex-1 h-10 rounded-l-lg bg-orange-700 hover:bg-orange-800 text-white font-medium shadow-sm disabled:opacity-60 disabled:cursor-wait transition-colors')}
                 >
                   <Key phone={null}><DownloadIcon /></Key>
-                  {exporting ? 'Exporting…' : `Download ${FORMAT_LABEL[target.format]}`}
+                  {exporting ? t('output.exporting') : t('output.download', { format: FORMAT_LABEL[target.format] })}
                 </button>
                 <button
                   type="button"
                   onClick={toggleExportMenu}
                   aria-haspopup="menu"
                   aria-expanded={exportMenuOpen}
-                  aria-label="More export options"
-                  title="Format, quality and backup"
+                  aria-label={t('output.more')}
+                  title={t('output.more_tip')}
                   // The split's caret: the same primary, joined on (one outline).
                   className={web(`${buttonClass('primary')} shrink-0 w-11 px-0 -ml-px rounded-l-none`, 'shrink-0 inline-flex h-10 w-11 items-center justify-center rounded-r-lg border-l border-orange-800/40 bg-orange-700 hover:bg-orange-800 text-white shadow-sm transition-colors')}
                 >
@@ -1514,16 +1550,17 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
             )}
             <p className="text-[11px] text-slate-400 flex items-center gap-1.5">
               <span aria-hidden="true">🔒</span>
-              EXIF and location metadata are stripped on export.
+              {t('output.stripped')}
             </p>
             {lastResult && (
               <div className={web('u-box u-box--key mt-4 text-[11px] text-slate-500 bg-slate-50 px-3 pb-2 pt-4 leading-relaxed dark:text-slate-400 dark:bg-slate-800/60', 'text-[11px] text-slate-500 bg-slate-50 rounded-md px-3 py-2 leading-relaxed dark:text-slate-400 dark:bg-slate-800/60')}>
                 {/* The last download's result (Boxes C · key, neutral). */}
-                {!PHONE && <span className="u-box__key">Last download</span>}
-                Saved <span className="font-medium text-slate-700 dark:text-slate-200">{lastResult.width}×{lastResult.height}</span>
-                {' · '}
-                <span className="font-medium text-slate-700 dark:text-slate-200">{formatBytes(lastResult.bytes)}</span>
-                {' '}({sizeChange(lastResult.bytes, selected.bytes)})
+                {!PHONE && <span className="u-box__key">{t('output.last')}</span>}
+                {t.rich('output.saved', {
+                  size: <span className="font-medium text-slate-700 dark:text-slate-200">{lastResult.width}×{lastResult.height}</span>,
+                  bytes: <span className="font-medium text-slate-700 dark:text-slate-200">{formatBytes(lastResult.bytes)}</span>,
+                  change: sizeChange(t, lastResult.bytes, selected.bytes)
+                })}
               </div>
             )}
           </div>
@@ -1531,7 +1568,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
       </div>
 
       {exportMenuOpen && PHONE && (
-        <BottomSheet label="Export options" onClose={closeExportMenu}>
+        <BottomSheet label={t('output.options')} onClose={closeExportMenu}>
           <div className="rounded-2xl border border-slate-200 bg-white py-3 dark:border-slate-700 dark:bg-slate-800">
             {exportMenuItems}
           </div>
@@ -1748,6 +1785,7 @@ function PreviewArea({
   onSelectRedact,
   onRedactDone
 }: PreviewAreaProps) {
+  const t = useT()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 })
   // Whether the active crop has been accepted. While a crop is being edited
@@ -1861,9 +1899,9 @@ function PreviewArea({
                   'text-[11px] font-medium tabular-nums px-2 py-1 rounded-md',
                   pct >= 100 ? 'bg-orange-700 text-white' : 'bg-slate-900/85 text-white'
                 ].join(' ')}
-                title={pct >= 100 ? 'Showing at actual pixel size' : 'Scaled to fit the preview area'}
+                title={pct >= 100 ? t('panel.actual_tip') : t('panel.scaled_tip')}
               >
-                {pct >= 100 ? '1:1' : `${pct}%`}
+                {pct >= 100 ? '1:1' : t.pct(pct)}
               </span>
             </div>
           )}
@@ -1908,9 +1946,9 @@ function PreviewArea({
 }
 
 /** "40% smaller", or "25% bigger" — never "-25% smaller". */
-function sizeChange(after: number, before: number): string {
+function sizeChange(t: Translator, after: number, before: number): string {
   const pct = Math.round((1 - after / before) * 100)
-  if (pct > 0) return `${pct}% smaller`
-  if (pct < 0) return `${-pct}% bigger`
-  return 'about the same size'
+  if (pct > 0) return t('output.smaller', { pct: t.pct(pct) })
+  if (pct < 0) return t('output.bigger', { pct: t.pct(-pct) })
+  return t('output.same')
 }

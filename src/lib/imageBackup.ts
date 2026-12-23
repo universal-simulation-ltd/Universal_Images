@@ -2,6 +2,8 @@ import { useImageStore } from '../stores/imageStore'
 import { saveBlob } from '@unisim/media/save'
 import type { OutputFormat, RedactBox, ResizeTarget, SourceCrop } from '../types/image'
 import { loadImage } from './imageResize'
+import { getT } from '../i18n/runtime'
+import { AppError } from './appError'
 
 // "Save to desktop" backup for Universal Images — the editable copy, beside the
 // free on-device resize+download (the online "Hosted by UNI·SIM" tier went
@@ -67,8 +69,13 @@ export function canBackup(): boolean {
 export async function buildBackup(): Promise<{ blob: Blob; fileName: string }> {
   const { images, selectedId, target, crop, socialCrop, redactBoxes } = useImageStore.getState()
   const selected = images.find((i) => i.id === selectedId)
-  if (!selected) throw new Error('No image is selected.')
-  const buf = await selected.file.arrayBuffer()
+  if (!selected) throw new AppError(getT()('backup.no_image'))
+  let buf: ArrayBuffer
+  try {
+    buf = await selected.file.arrayBuffer()
+  } catch {
+    throw new AppError(getT()('errors.unreadable', { name: selected.name }))
+  }
   const payload: BackupFile = {
     app: MAGIC,
     version: VERSION,
@@ -99,22 +106,22 @@ export async function importBackup(file: File): Promise<void> {
   try {
     json = JSON.parse(await file.text())
   } catch {
-    throw new Error("That file isn't a Universal Images backup (it isn't valid JSON).")
+    throw new AppError(getT()('backup.not_json'))
   }
 
   const data = json as Partial<BackupFile>
   if (!data || data.app !== MAGIC || typeof data.image !== 'string') {
-    throw new Error("That file isn't a Universal Images backup.")
+    throw new AppError(getT()('backup.not_ours'))
   }
   if (typeof data.version === 'number' && data.version > VERSION) {
-    throw new Error('This backup was made by a newer version of Universal Images — update the app to open it.')
+    throw new AppError(getT()('backup.newer'))
   }
 
   let bytes: Uint8Array
   try {
     bytes = base64ToBytes(data.image)
   } catch {
-    throw new Error('This backup is damaged: the picture inside it can’t be read.')
+    throw new AppError(getT()('backup.unreadable'))
   }
   const restored = new File([bytes as unknown as BlobPart], safeFileName(data.fileName), {
     type: typeof data.fileType === 'string' && data.fileType.startsWith('image/') ? data.fileType : 'image/png',
@@ -127,7 +134,7 @@ export async function importBackup(file: File): Promise<void> {
     const { objectUrl } = await loadImage(restored)
     URL.revokeObjectURL(objectUrl)
   } catch {
-    throw new Error('This backup is damaged: the picture inside it can’t be opened.')
+    throw new AppError(getT()('backup.unopenable'))
   }
 
   // Replace the workspace with the restored image, then apply the saved

@@ -146,7 +146,7 @@ export default defineConfig(({ mode }) => {
         manifest: {
           name: 'Universal Images',
           short_name: 'UniImg',
-          description: 'Drag, drop and resize images — works offline',
+          description: 'Drag, drop and resize images: works offline',
           theme_color: '#0f172a',
           background_color: '#f8fafc',
           display: 'standalone',

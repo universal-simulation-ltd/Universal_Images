@@ -6,6 +6,7 @@ import { useImageStore } from '../../stores/imageStore'
 import ImageIllustration from './ImageIllustration'
 import { CONTAINER } from '../../lib/layout'
 import { useThemeStore } from '../../stores/themeStore'
+import { useT, type MessageKey } from '../../i18n'
 // The third column of the closing grid. These are not features, they are the
 // answer to "what does it cost me when it isn't money", so each one names the
 // thing it is refusing — a struck-through cloud, eye and megaphone — rather than
@@ -17,9 +18,9 @@ import { useThemeStore } from '../../stores/themeStore'
 // in the same shape, deliberately. Change one and change the other; they are the
 // suite making one promise, and two apps disagreeing about it would be worse
 // than the duplication.
-const PROMISES: { claim: string; paths: string[] }[] = [
+const PROMISES: { claim: MessageKey; paths: string[] }[] = [
   {
-    claim: 'No forced uploads',
+    claim: 'landing.no_uploads',
     paths: [
       'M5.78 5.78A7 7 0 0 0 9 19h8.5a4.5 4.5 0 0 0 1.3-.19',
       'M21.53 16.5A4.5 4.5 0 0 0 17.5 10h-1.79A7 7 0 0 0 10 5.07',
@@ -27,7 +28,7 @@ const PROMISES: { claim: string; paths: string[] }[] = [
     ]
   },
   {
-    claim: 'No data scraping',
+    claim: 'landing.no_scraping',
     paths: [
       'M9.88 9.88a3 3 0 1 0 4.24 4.24',
       'M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68',
@@ -36,7 +37,7 @@ const PROMISES: { claim: string; paths: string[] }[] = [
     ]
   },
   {
-    claim: 'No advertising',
+    claim: 'landing.no_ads',
     paths: [
       'M9.26 9.26 3 11v3l14.14 3.14',
       'M21 15.34V6l-7.31 2.03',
@@ -48,6 +49,7 @@ const PROMISES: { claim: string; paths: string[] }[] = [
 
 
 export default function LandingPage() {
+  const t = useT()
   // Set when the user arrives via "Convert" — the next picked files open the
   // editor with the Format & quality section expanded + highlighted.
   const convertIntentRef = useRef(false)
@@ -74,7 +76,7 @@ export default function LandingPage() {
     },
     accept: 'image/*,.heic,.heif,.svg',
     pageWide: true,
-    label: 'Drop images here, or click to browse',
+    label: t('landing.drop_label'),
   })
 
   function openPicker(convert: boolean) {
@@ -105,7 +107,7 @@ export default function LandingPage() {
     try {
       const url = `${import.meta.env.BASE_URL}Example_Image.jpg`
       const res = await fetch(url)
-      if (!res.ok) throw new Error(`Failed to load example image (${res.status})`)
+      if (!res.ok) throw new Error(t('landing.example_status', { status: res.status }))
       const blob = await res.blob()
       const file = new File([blob], 'Example_Image.jpg', {
         type: blob.type || 'image/jpeg'
@@ -113,7 +115,7 @@ export default function LandingPage() {
       await addFiles([file])
     } catch (err) {
       console.error(err)
-      phoneAlert(`Couldn't load the example image: ${(err as Error).message}`)
+      phoneAlert(t('landing.example_failed', { message: (err as Error).message }))
     } finally {
       setLoadingExample(false)
     }
@@ -132,14 +134,16 @@ export default function LandingPage() {
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-slate-900 dark:text-slate-100">
                 Universal Images,
                 <br />
-                That <span className="text-orange-600 dark:text-orange-500">just work</span>.
+                {t.rich('landing.headline', {
+                  em: <span className="text-orange-600 dark:text-orange-500">{t('landing.headline_em')}</span>,
+                })}
               </h1>
               {/* What it does and where it happens, in the first line read —
                   the headline is the suite's promise shape and says neither.
                   "On your device" is the PrivacyNote's claim in short: that
                   note sits under the card, below the fold on most screens. */}
               <p className="mt-3 text-slate-600 max-w-md dark:text-slate-300">
-                Resize, crop, convert and shrink photos right here on your device. Drop one or many.
+                {t('landing.lead')}
               </p>
 
               {/* The front door is where images come in, with nothing in
@@ -193,7 +197,7 @@ export default function LandingPage() {
                         <path d="M21 15.5 16 11l-8 8" />
                       </svg>
                       <span className="text-[15px] font-bold text-slate-900 dark:text-slate-100">
-                        {picker.over ? 'Drop to open' : 'Drop images here'}
+                        {picker.over ? t('landing.drop_open') : t('landing.drop_here')}
                       </span>
                       {/* What it takes, on the circle itself — Compress and the
                           Converter both say so here, and until now this one
@@ -201,7 +205,7 @@ export default function LandingPage() {
                       <span className="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
                         JPEG · PNG · WebP · HEIC · GIF
                       </span>
-                      <span className="mt-1 text-[11px] text-slate-400">or click to browse</span>
+                      <span className="mt-1 text-[11px] text-slate-400">{t('landing.click_to_browse')}</span>
                     </DropRing>
                   </div>
                   <input {...picker.inputProps} className="hidden" />
@@ -221,12 +225,12 @@ export default function LandingPage() {
                   className={web(`${buttonClass()} mt-5 w-full disabled:cursor-wait`, 'mt-5 w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-slate-300 hover:border-orange-400 hover:bg-orange-50/40 text-sm font-medium text-slate-700 dark:border-slate-700 dark:text-slate-200 dark:hover:border-orange-500 dark:hover:bg-orange-500/10 disabled:opacity-60 disabled:cursor-wait transition-colors')}
                 >
                   <span aria-hidden="true">🧪</span>
-                  {loadingExample ? 'Loading example…' : 'Try with example image'}
+                  {loadingExample ? t('landing.loading_example') : t('landing.try_example')}
                 </button>
 
                 <div className="mt-4 flex items-center gap-3 text-xs text-slate-500 dark:text-slate-400">
                   <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
-                  <span>or</span>
+                  <span>{t('landing.or')}</span>
                   <span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" aria-hidden="true" />
                 </div>
 
@@ -238,7 +242,7 @@ export default function LandingPage() {
                   <span aria-hidden="true">🔄</span>
                   {/* Suite buttons don't wrap: on a phone the tail ran past the
                       button's edge, so below `sm` it says just the action. */}
-                  Convert &amp; compress<span className="hidden sm:inline">&nbsp;— change format or quality</span>
+                  <span>{t('landing.convert')}<span className="hidden sm:inline">{t('landing.convert_tail')}</span></span>
                 </button>
 
                 {/* Universal PDF's closing grid, in the same shape (2026-08-29).
@@ -276,17 +280,17 @@ export default function LandingPage() {
                     the DOM order below IS the column order. */}
                 <div className="mt-5 grid gap-x-3 gap-y-2 text-xs text-slate-600 dark:text-slate-300 @min-[36rem]:grid-cols-[repeat(3,auto)] @min-[36rem]:justify-between">
                 <ul className="grid gap-x-3 gap-y-2 @min-[24rem]:grid-cols-[repeat(2,auto)] @min-[24rem]:grid-rows-3 @min-[24rem]:grid-flow-col @min-[24rem]:justify-between @min-[36rem]:col-span-2 @min-[36rem]:grid-cols-subgrid">
-                  {[
-                    'Edit images for free',
-                    'Resize images for free',
-                    'Convert images for free',
-                    'Remove background (AI) for free',
-                    'Redact (AI) image faces for free',
-                    'Strips image metadata for free'
-                  ].map((claim) => (
+                  {([
+                    'landing.free_edit',
+                    'landing.free_resize',
+                    'landing.free_convert',
+                    'landing.free_background',
+                    'landing.free_faces',
+                    'landing.free_metadata'
+                  ] as const).map((claim) => (
                     <li key={claim} className="flex items-center gap-2 pl-2 @min-[36rem]:pl-4">
                       <span className="text-orange-700 dark:text-orange-400" aria-hidden="true">✓</span>
-                      {claim}
+                      {t(claim)}
                     </li>
                   ))}
                 </ul>
@@ -305,7 +309,7 @@ export default function LandingPage() {
                       >
                         {paths.map((d) => <path key={d} d={d} />)}
                       </svg>
-                      {claim}
+                      {t(claim)}
                     </li>
                   ))}
                 </ul>
@@ -332,8 +336,8 @@ export default function LandingPage() {
           is, and this says why, in the margin where the pointer actually is. */}
       <DropAnywhere
         show={picker.pageOver}
-        title="Drop to open"
-        hint="JPEG, PNG, WebP, HEIC, GIF — anywhere on this page will do"
+        title={t('landing.drop_open')}
+        hint={t('landing.drop_hint', { types: 'JPEG, PNG, WebP, HEIC, GIF' })}
         icon={<span aria-hidden="true">🖼</span>}
       />
     </div>

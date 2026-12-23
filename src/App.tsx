@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { DropAnywhere, UniversalAppsNavBar, UpdateNotice, useFileDrop } from '@unisim/sdk'
 import AppMenu, { ABOUT, MetadataRow } from './components/Header/AppMenu'
+import { useT } from './i18n'
 import { KNOWLEDGE_BASE } from './knowledge'
 import ProductLogo from './components/Header/ProductLogo'
 import LandingPage from './components/Landing/LandingPage'
@@ -21,6 +22,7 @@ import { ImagesPhoneBar, ImagesPhoneLayers } from './native/PhoneApp'
 const REPO_URL = 'https://github.com/universal-simulation-ltd/Universal_Images'
 
 export default function App() {
+  const t = useT()
   const images = useImageStore((s) => s.images)
   const loading = useImageStore((s) => s.loading)
   const selectedId = useImageStore((s) => s.selectedId)
@@ -102,7 +104,12 @@ export default function App() {
       {PHONE ? <ImagesPhoneBar /> : <UniversalAppsNavBar
         // Signed in, the bar says whose it is: "Bradley’s Images" ("James’ Images",
         // "My Images" with no name), and Tune this app gets the account area (James, 2026-11-10 rollout).
-        personalTitle={(name) => (name ? `${/s$/i.test(name.trim()) ? `${name}’` : `${name}’s`} Images` : 'My Images')}
+        // In the app's language; only English says “’s”, and a name ending in s takes the apostrophe alone.
+        personalTitle={(name) => {
+          if (!name) return t('app.personal_title_mine')
+          const title = t('app.personal_title', { name })
+          return /s$/i.test(name.trim()) ? title.replace(`${name}’s`, `${name}’`) : title
+        }}
         // The account box is Tune this app ▸ Your Universal ID (Call me, App name — "Your …" or the
         // product's own name — email, the hub, Sign out), as BlackBook and PDF; no greeting in the bar
         // (James, 2026-10-30: "make this style the global rule"). Under `noAccounts` (main.tsx) nothing
@@ -137,7 +144,7 @@ export default function App() {
       <main className={`flex-1 min-h-0 flex relative ${PHONE ? 'pb-[env(safe-area-inset-bottom)]' : ''}`}>
         {loading && !hasImages ? (
           <div className="flex-1 flex items-center justify-center text-slate-500 dark:text-slate-400">
-            Decoding images…
+            {t('app.decoding')}
           </div>
         ) : hasImages ? (
           <>
@@ -180,7 +187,7 @@ export default function App() {
           from 768px, where the list is the sidebar; the phone app keeps its
           own button. */}
       {hasImages && !PHONE && (
-        <div className="u-tabs u-tabs--dock md:hidden" role="group" aria-label="Images">
+        <div className="u-tabs u-tabs--dock md:hidden" role="group" aria-label={t('app.dock')}>
           <button
             type="button"
             className="u-tab"
@@ -193,7 +200,7 @@ export default function App() {
               <rect x="0.5" y="7" width="4.5" height="4.5" rx="0.75" />
               <rect x="7" y="7" width="4.5" height="4.5" rx="0.75" />
             </svg>
-            <span className="tabular-nums">All images ({images.length})</span>
+            <span className="tabular-nums">{t('app.all_images_count', { n: t.num(images.length) })}</span>
           </button>
         </div>
       )}
@@ -203,20 +210,26 @@ export default function App() {
         <footer className="border-t border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
           <div className={`${CONTAINER} py-4 flex flex-col sm:flex-row items-center gap-3 sm:gap-4 text-xs text-slate-500 dark:text-slate-400`}>
             <span>
-              With{' '}
-              <span aria-hidden="true" className="text-orange-600">&hearts;</span>
-              <span className="sr-only">love</span>{' '}
-              from{' '}
-              <a href="https://www.unisim.co.uk" target="_blank" rel="noreferrer" className="text-slate-700 hover:text-orange-700 underline-offset-2 hover:underline dark:text-slate-200 dark:hover:text-orange-400">
-                UNISIM.co.uk
-              </a>
+              {t.rich('app.footer', {
+                heart: (
+                  <>
+                    <span aria-hidden="true" className="text-orange-600">&hearts;</span>
+                    <span className="sr-only">{t('app.footer_love')}</span>
+                  </>
+                ),
+                link: (
+                  <a href="https://www.unisim.co.uk" target="_blank" rel="noreferrer" className="text-slate-700 hover:text-orange-700 underline-offset-2 hover:underline dark:text-slate-200 dark:hover:text-orange-400">
+                    UNISIM.co.uk
+                  </a>
+                ),
+              })}
             </span>
             <a
               href={REPO_URL}
               target="_blank"
               rel="noreferrer"
-              aria-label="Universal Images on GitHub"
-              title="View source on GitHub"
+              aria-label={t('app.github_aria')}
+              title={t('app.github_title')}
               className="sm:ml-auto inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white transition-colors"
             >
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5" aria-hidden="true">
@@ -233,7 +246,7 @@ export default function App() {
           Video and Signatures show. */}
       <DropAnywhere
         show={showDropHint}
-        title="Drop to add"
+        title={t('app.drop_title')}
         hint="JPEG, PNG, WebP, HEIC, GIF"
         icon={<span aria-hidden="true">🖼</span>}
       />

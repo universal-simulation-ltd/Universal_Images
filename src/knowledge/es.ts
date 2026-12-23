@@ -138,9 +138,9 @@ El recorte funciona de la misma manera: solo se dibuja en la nueva imagen la par
 
 La exportación por lotes aplica el formato y el tamaño elegidos a todas las imágenes que haya añadido y las descarga juntas en un solo archivo ZIP.
 
-## Eliminar el fondo
+## Quitar el fondo
 
-Eliminar fondo usa un modelo de IA que separa el sujeto de su fondo. El modelo se ejecuta en su dispositivo. La primera vez que lo use, es posible que la aplicación tenga que descargar el modelo, que es grande y que después se queda guardado en su dispositivo para que los usos posteriores sean más rápidos. Esa descarga es el propio modelo, el mismo para todo el mundo; su imagen no se envía a ningún sitio.
+Quitar el fondo usa un modelo de IA que separa el sujeto de su fondo. El modelo se ejecuta en su dispositivo. La primera vez que lo use, es posible que la aplicación tenga que descargar el modelo, que es grande y que después se queda guardado en su dispositivo para que los usos posteriores sean más rápidos. Esa descarga es el propio modelo, el mismo para todo el mundo; su imagen no se envía a ningún sitio.
 
 Funciona mejor con un sujeto claro sobre un fondo bien diferenciado. El pelo fino, el cristal y las escenas recargadas pueden confundirlo, así que revise los bordes antes de usar el resultado.
 
@@ -152,7 +152,7 @@ La detección automática es una ayuda, no una garantía. Puede pasar por alto c
 
 ## Tapar con recuadros
 
-Ocultar dibuja recuadros sólidos sobre la imagen: arrastre para tapar algo, o toque para colocar un recuadro y después muévalo o cambie su tamaño. Sirve para un nombre, una matrícula, una pantalla o una cara que la detección no encontró. Elija el color en la sección «Redact areas».
+Tapar dibuja recuadros opacos sobre la imagen: arrastre para tapar algo, o toque para colocar un recuadro y después muévalo o cambie su tamaño. Sirve para un nombre, una matrícula, una pantalla o una cara que la detección no encontró. Elija el color del recuadro en la sección «Tapar zonas».
 
 Mientras edita, los recuadros quedan por encima y aún se pueden mover; el original no cambia. La imagen que descarga o pone en un collage los lleva pintados en sus píxeles, así que nada de lo que hay debajo se puede recuperar de ese archivo. Un archivo de copia de seguridad de Universal Images es distinto: conserva el original con los recuadros todavía movibles, así que comparta solo la imagen descargada.
 
@@ -162,7 +162,7 @@ La herramienta de collage coloca varias fotos una al lado de otra, apiladas o en
 
 ## Trabajar sin conexión
 
-Redimensionar, recortar, convertir y leer metadatos funcionan sin ninguna conexión. Eliminar el fondo y difuminar caras solo necesitan conexión para la primera descarga de sus modelos.`,
+Redimensionar, recortar, convertir y leer metadatos funcionan sin ninguna conexión. Quitar el fondo y difuminar caras solo necesitan conexión para la primera descarga de sus modelos.`,
   },
   {
     id: 'photo-metadata-and-location',
@@ -186,14 +186,14 @@ Universal Images puede mostrarle los metadatos de una foto y resaltar las partes
 
 Ese mapa se dibuja a partir de contornos de países que vienen con la aplicación, así que mostrarlo no le dice a nadie dónde se hizo la foto. Si quiere más detalle, hay un botón para acercarse a la provincia o región y a la localidad más cercana. Al pulsarlo se carga un archivo de límites de ese país concreto. En la versión web de la aplicación, eso significa descargarlo del sitio web de Universal Images. La solicitud indica el país, pero no incluye ninguna coordenada, y solo se produce cuando pulsa el botón. La aplicación nunca busca una dirección postal.
 
-## Eliminar los metadatos
+## Borrar los metadatos
 
 Hay dos formas de obtener una copia limpia:
 
-- **Eliminar metadatos**, en el panel de metadatos, elimina los metadatos de los archivos JPEG, PNG y WebP sin volver a comprimir la imagen, así que la calidad no se ve afectada. Se conserva la información de color necesaria para mostrar la imagen correctamente.
+- **Borrar los metadatos**, en el panel de metadatos, borra los metadatos de los archivos JPEG, PNG y WebP sin volver a comprimir la imagen, así que la calidad no se ve afectada. Se conserva la información de color necesaria para mostrar la imagen correctamente.
 - **Cualquier exportación** desde la aplicación es una imagen creada de nuevo. Redimensionar, convertir, recortar o simplemente descargar a través de la aplicación produce un archivo que no lleva los datos EXIF del original, incluida su ubicación.
 
-Hay una excepción que conviene conocer: la copia de seguridad de Guardar en el escritorio conserva a propósito su imagen original para que pueda seguir editándola más adelante. Si el original tenía datos de ubicación, la copia de seguridad también los tiene. Elimine antes los metadatos si eso le importa.`,
+Hay una excepción que conviene conocer: la copia de seguridad de Guardar en el ordenador conserva a propósito su imagen original para que pueda seguir editándola más adelante. Si el original tenía datos de ubicación, la copia de seguridad también los tiene. Borre antes los metadatos si eso le importa.`,
   },
   {
     id: 'what-leaves-your-device',
@@ -204,8 +204,8 @@ Hay una excepción que conviene conocer: la copia de seguridad de Guardar en el 
 
 ## Se queda en su dispositivo
 
-- **Sus imágenes.** Abrir, recortar, redimensionar, convertir, eliminar metadatos, crear collages, eliminar fondos y difuminar caras se hace todo en su dispositivo. Sus imágenes no se suben para procesarlas.
-- **Descargas y copias de seguridad.** Descargar guarda el resultado en su dispositivo. Guardar en el escritorio crea un archivo de copia de seguridad que conserva usted mismo.
+- **Sus imágenes.** Abrir, recortar, redimensionar, convertir, borrar metadatos, crear collages, quitar fondos y difuminar caras se hace todo en su dispositivo. Sus imágenes no se suben para procesarlas.
+- **Descargas y copias de seguridad.** Descargar guarda el resultado en su dispositivo. Guardar en el ordenador crea un archivo de copia de seguridad que conserva usted mismo.
 
 ## Descargas que no son subidas
 

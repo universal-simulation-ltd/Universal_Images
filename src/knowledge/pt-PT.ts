@@ -140,7 +140,7 @@ A exportação em lote aplica as definições de formato e tamanho escolhidas a 
 
 ## Remoção de fundo
 
-Remover fundo usa um modelo de IA que separa o motivo do fundo. O modelo é executado no seu dispositivo. Da primeira vez que o usar, a aplicação poderá ter de transferir o modelo, que é grande e fica depois guardado no seu dispositivo para que as utilizações seguintes sejam mais rápidas. Essa transferência é apenas o próprio modelo, igual para toda a gente; a sua imagem não é enviada para lado nenhum.
+Remover o fundo usa um modelo de IA que separa o motivo do fundo. O modelo é executado no seu dispositivo. Da primeira vez que o usar, a aplicação poderá ter de transferir o modelo, que é grande e fica depois guardado no seu dispositivo para que as utilizações seguintes sejam mais rápidas. Essa transferência é apenas o próprio modelo, igual para toda a gente; a sua imagem não é enviada para lado nenhum.
 
 Funciona melhor com um motivo bem definido sobre um fundo distinto. Cabelo fino, vidro e cenas carregadas podem confundi-lo, por isso verifique os contornos antes de usar o resultado.
 
@@ -150,11 +150,11 @@ Desfocar rostos usa um pequeno modelo de deteção de rostos, também executado 
 
 A deteção automática é uma ajuda, não uma garantia. Pode falhar rostos pequenos, distantes, virados de lado ou parcialmente escondidos. Reveja sempre o resultado antes de partilhar e use uma intensidade forte: uma desfocagem ligeira ou píxeis grandes e suaves podem deixar um rosto reconhecível.
 
-## Tapar com retângulos
+## Tapar com caixas
 
-Ocultar desenha retângulos sólidos sobre a imagem: arraste para tapar algo, ou toque para colocar um retângulo e depois mova-o ou redimensione-o. Serve para um nome, uma matrícula, um ecrã ou um rosto que a deteção falhou. Escolha a cor na secção «Redact areas».
+Tapar desenha caixas opacas sobre a imagem: arraste para tapar algo, ou toque para colocar uma caixa e depois mova-a ou redimensione-a. Serve para um nome, uma matrícula, um ecrã ou um rosto que a deteção falhou. Escolha a cor da caixa na secção «Tapar áreas».
 
-Enquanto edita, os retângulos ficam por cima e ainda podem ser movidos; o original não é alterado. A imagem que transfere ou coloca numa colagem leva-os pintados nos píxeis, pelo que nada por baixo deles pode ser recuperado desse ficheiro. Um ficheiro de cópia de segurança do Universal Images é diferente: guarda o original com os retângulos ainda móveis, por isso partilhe apenas a imagem transferida.
+Enquanto edita, as caixas ficam por cima e ainda podem ser movidas; o original não é alterado. A imagem que transfere ou coloca numa colagem leva-as pintadas nos píxeis, pelo que nada por baixo delas pode ser recuperado desse ficheiro. Um ficheiro de cópia de segurança do Universal Images é diferente: guarda o original com as caixas ainda móveis, por isso partilhe apenas a imagem transferida.
 
 ## Colagens
 
@@ -186,14 +186,14 @@ O Universal Images pode mostrar-lhe os metadados de uma fotografia, destacando a
 
 Esse mapa é desenhado a partir de contornos de países incluídos na aplicação, por isso mostrá-lo não revela a ninguém onde a fotografia foi tirada. Se quiser mais pormenor, há um botão para aproximar até ao distrito e à localidade mais próxima. Premi-lo carrega um ficheiro de limites para esse país. Na versão web da aplicação, isso significa transferi-lo a partir do site do Universal Images. O pedido indica o país mas não contém coordenadas, e só acontece quando prime o botão. A aplicação nunca procura um endereço de rua.
 
-## Remover metadados
+## Apagar metadados
 
 Há duas formas de obter uma cópia limpa:
 
-- **Remover metadados**, no painel de metadados, retira os metadados de ficheiros JPEG, PNG e WebP sem voltar a comprimir a imagem, por isso a qualidade da imagem fica intacta. A informação de cor necessária para mostrar a imagem corretamente é mantida.
+- **Apagar os metadados**, no painel de metadados, apaga os metadados de ficheiros JPEG, PNG e WebP sem voltar a comprimir a imagem, por isso a qualidade da imagem fica intacta. A informação de cor necessária para mostrar a imagem corretamente é mantida.
 - **Qualquer exportação** a partir da aplicação é uma imagem criada de novo. Redimensionar, converter, recortar ou simplesmente transferir através da aplicação produz um ficheiro que não contém os dados EXIF do original, incluindo a localização.
 
-Há uma exceção a ter em conta: a cópia de segurança Guardar no computador mantém propositadamente a sua imagem original para que possa continuar a editá-la mais tarde. Se o original tinha dados de localização, a cópia de segurança também os tem. Se isso for importante, remova primeiro os metadados.`,
+Há uma exceção a ter em conta: a cópia de segurança Guardar no computador mantém propositadamente a sua imagem original para que possa continuar a editá-la mais tarde. Se o original tinha dados de localização, a cópia de segurança também os tem. Se isso for importante, apague primeiro os metadados.`,
   },
   {
     id: 'what-leaves-your-device',
@@ -204,7 +204,7 @@ Há uma exceção a ter em conta: a cópia de segurança Guardar no computador m
 
 ## Fica no seu dispositivo
 
-- **As suas imagens.** Abrir, recortar, redimensionar, converter, remover metadados, criar colagens, remover fundos e desfocar rostos acontece tudo no seu dispositivo. As suas imagens não são carregadas para serem processadas.
+- **As suas imagens.** Abrir, recortar, redimensionar, converter, apagar metadados, criar colagens, remover fundos e desfocar rostos acontece tudo no seu dispositivo. As suas imagens não são carregadas para serem processadas.
 - **Transferências e cópias de segurança.** Transferir guarda o resultado no seu dispositivo. Guardar no computador cria um ficheiro de cópia de segurança que fica consigo.
 
 ## Transferências que não são carregamentos

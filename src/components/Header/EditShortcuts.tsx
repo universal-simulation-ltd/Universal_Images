@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useImageStore } from '../../stores/imageStore'
+import { useT } from '../../i18n'
 
 // Quick edits for the middle of the navbar while an image is open — the SDK's
 // `centre` slot, which replaces the "100% Open Source (FREE)" claim. The claim
@@ -29,6 +30,7 @@ import { useImageStore } from '../../stores/imageStore'
 // a count badge on the corner when faces are blurred. The orange pressed state
 // was already carrying "this is on" at both sizes.
 export default function EditShortcuts() {
+  const t = useT()
   const images = useImageStore((s) => s.images)
   const selectedId = useImageStore((s) => s.selectedId)
   const bgOriginal = useImageStore((s) => s.bgOriginal)
@@ -85,16 +87,16 @@ export default function EditShortcuts() {
     <div className="flex items-center gap-1">
       <Shortcut
         icon="🪄"
-        label={removingBg ? 'Removing…' : bgRemoved ? 'Restore bg' : 'Remove bg'}
-        title={bgRemoved ? 'Put the original background back' : 'Remove the background (runs on your device)'}
+        label={removingBg ? t('shortcuts.removing') : bgRemoved ? t('shortcuts.restore_bg') : t('shortcuts.remove_bg')}
+        title={bgRemoved ? t('shortcuts.restore_bg_tip') : t('shortcuts.remove_bg_tip')}
         active={bgRemoved}
         busy={removingBg}
         onClick={onBackground}
       />
       <Shortcut
         icon="🙈"
-        label={detectingFaces ? 'Detecting…' : facesBlurred ? `Faces · ${blurredCount}` : 'Blur faces'}
-        title={facesBlurred ? 'Faces blurred — open the panel to choose which' : 'Find faces and blur them (runs on your device)'}
+        label={detectingFaces ? t('shortcuts.detecting') : facesBlurred ? t('shortcuts.faces_count', { n: t.num(blurredCount) }) : t('shortcuts.blur_faces')}
+        title={facesBlurred ? t('shortcuts.faces_on_tip') : t('shortcuts.faces_off_tip')}
         active={facesBlurred}
         busy={detectingFaces}
         // The count is the one piece of the label that is data rather than a
@@ -104,8 +106,8 @@ export default function EditShortcuts() {
       />
       <Shortcut
         icon="⬛"
-        label={redacting ? 'Done' : redactCount > 0 ? `Boxes · ${redactCount}` : 'Redact'}
-        title={redacting ? 'Stop drawing boxes' : 'Cover part of the picture with solid boxes'}
+        label={redacting ? t('common.done') : redactCount > 0 ? t('shortcuts.boxes_count', { n: t.num(redactCount) }) : t('shortcuts.redact')}
+        title={redacting ? t('shortcuts.redact_on_tip') : t('shortcuts.redact_off_tip')}
         active={redacting}
         busy={false}
         badge={!redacting && redactCount > 0 ? redactCount : null}
@@ -132,6 +134,7 @@ function Shortcut({
   badge?: number | null
   onClick: () => void
 }) {
+  const t = useT()
   return (
     <button
       type="button"
@@ -139,7 +142,7 @@ function Shortcut({
       disabled={busy}
       // `title` explains, `aria-label` states — and below `lg` the aria-label is
       // the ONLY place the state is written down, so it is not optional here.
-      title={`${label} — ${title}`}
+      title={t('shortcuts.with_tip', { label, tip: title })}
       aria-label={label}
       aria-pressed={active}
       aria-busy={busy}

@@ -22,7 +22,7 @@ Vetores são ideais para logotipos, ícones, diagramas e texto. Não servem para
 
 ## Como o Universal Images lida com elas
 
-O Universal Images trabalha com imagens raster. Quando você adiciona um SVG, o app o desenha uma vez em pixels para que ele possa ser recortado, redimensionado e convertido como qualquer outra imagem. O resultado é uma imagem raster, então escolha o tamanho de que precisa antes de exportar. Se você precisa de um logotipo em vários tamanhos, guarde o SVG original e exporte cada tamanho a partir dele, em vez de ampliar uma exportação pequena.
+O Universal Images trabalha com imagens raster. Quando você adiciona um SVG, o app o desenha uma vez em pixels para que ele possa ser cortado, redimensionado e convertido como qualquer outra imagem. O resultado é uma imagem raster, então escolha o tamanho de que precisa antes de exportar. Se você precisa de um logotipo em vários tamanhos, guarde o SVG original e exporte cada tamanho a partir dele, em vez de ampliar uma exportação pequena.
 
 ## Uma regra útil
 
@@ -90,7 +90,7 @@ Para telas e para a web, pense no espaço que a imagem vai ocupar. Uma imagem ex
 
 ## Proporção
 
-A proporção é o formato da imagem: a largura em relação à altura, como 16:9 ou 1:1. Se você muda a largura e a altura em quantidades diferentes, a imagem fica achatada ou esticada. O Universal Images mantém a proporção travada, a menos que você escolha o contrário, e as predefinições para redes sociais recortam a imagem no formato de cada plataforma em vez de distorcê-la.`,
+A proporção é o formato da imagem: a largura em relação à altura, como 16:9 ou 1:1. Se você muda a largura e a altura em quantidades diferentes, a imagem fica achatada ou esticada. O Universal Images mantém a proporção travada, a menos que você escolha o contrário, e as predefinições para redes sociais cortam a imagem no formato de cada plataforma em vez de distorcê-la.`,
   },
   {
     id: 'what-compression-does',
@@ -134,13 +134,13 @@ A relação não é uniforme. Descer do topo da escala muitas vezes economiza ba
 
 O app desenha a sua imagem em uma tela interna no tamanho que você escolher e depois a salva no formato e na qualidade que você definir. Quando reduz muito uma imagem, ele faz isso em várias etapas, pela metade de cada vez, em vez de tudo de uma só vez, o que evita as bordas serrilhadas e tremidas que uma única redução grande pode gerar.
 
-O recorte funciona da mesma forma: só a parte dentro do recorte é desenhada na nova imagem. As predefinições para redes sociais recortam e dimensionam a imagem no formato de cada plataforma, e você pode arrastar para escolher o que fica no enquadramento.
+O corte funciona da mesma forma: só a parte dentro do corte é desenhada na nova imagem. As predefinições para redes sociais cortam e dimensionam a imagem no formato de cada plataforma, e você pode arrastar para escolher o que fica no enquadramento.
 
 A exportação em lote aplica o formato e o tamanho escolhidos a todas as imagens que você adicionou e baixa todas juntas em um único arquivo ZIP.
 
 ## Remoção de fundo
 
-Remover fundo usa um modelo de IA que separa o objeto principal do fundo. O modelo roda no seu dispositivo. Na primeira vez que você o usa, o app pode precisar baixar o modelo, que é grande e depois fica guardado no seu dispositivo para que os próximos usos sejam mais rápidos. Esse download é o próprio modelo, o mesmo para todo mundo; a sua imagem não é enviada para lugar nenhum.
+Remover o fundo usa um modelo de IA que separa o objeto principal do fundo. O modelo roda no seu dispositivo. Na primeira vez que você o usa, o app pode precisar baixar o modelo, que é grande e depois fica guardado no seu dispositivo para que os próximos usos sejam mais rápidos. Esse download é o próprio modelo, o mesmo para todo mundo; a sua imagem não é enviada para lugar nenhum.
 
 Funciona melhor com um objeto bem definido contra um fundo distinto. Cabelos finos, vidro e cenas carregadas podem confundi-lo, então confira as bordas antes de usar o resultado.
 
@@ -150,11 +150,11 @@ Desfocar rostos usa um pequeno modelo de detecção de rostos, que também roda 
 
 A detecção automática é uma ajuda, não uma garantia. Ela pode deixar passar rostos pequenos, distantes, virados ou parcialmente escondidos. Sempre revise o resultado antes de compartilhar e use uma intensidade forte: um desfoque leve ou pixels grandes e suaves podem deixar um rosto reconhecível.
 
-## Cobrir com retângulos
+## Cobrir com tarjas
 
-Ocultar desenha retângulos sólidos sobre a imagem: arraste para cobrir algo, ou toque para colocar um retângulo e depois mova ou redimensione. Serve para um nome, uma placa de carro, uma tela ou um rosto que a detecção não encontrou. Escolha a cor na seção "Redact areas".
+Tarjar desenha tarjas opacas sobre a imagem: arraste para cobrir algo, ou toque para colocar uma tarja e depois mova ou redimensione. Serve para um nome, uma placa de carro, uma tela ou um rosto que a detecção não encontrou. Escolha a cor da tarja na seção "Tarjar áreas".
 
-Enquanto você edita, os retângulos ficam por cima e ainda podem ser movidos; o original não muda. A imagem que você baixa ou coloca numa colagem leva os retângulos pintados nos pixels, então nada embaixo deles pode ser recuperado desse arquivo. Um arquivo de backup do Universal Images é diferente: ele guarda o original com os retângulos ainda móveis, então compartilhe só a imagem baixada.
+Enquanto você edita, as tarjas ficam por cima e ainda podem ser movidas; o original não muda. A imagem que você baixa ou coloca numa colagem leva as tarjas pintadas nos pixels, então nada embaixo delas pode ser recuperado desse arquivo. Um arquivo de backup do Universal Images é diferente: ele guarda o original com as tarjas ainda móveis, então compartilhe só a imagem baixada.
 
 ## Colagens
 
@@ -186,14 +186,14 @@ O Universal Images pode mostrar os metadados de uma foto, destacando as partes q
 
 Esse mapa é desenhado a partir de contornos de países que vêm com o app, então exibi-lo não informa a ninguém onde a foto foi tirada. Se quiser mais detalhes, há um botão para aproximar até o nível de condado e da cidade mais próxima. Tocar nele carrega um arquivo de limites daquele único país. Na versão web do app, isso significa baixá-lo do site do Universal Images. A solicitação informa o país, mas não leva nenhuma coordenada, e só acontece quando você toca no botão. O app nunca busca um endereço de rua.
 
-## Remover metadados
+## Apagar metadados
 
 Há duas formas de obter uma cópia limpa:
 
-- **Remover metadados**, no painel de metadados, remove os metadados de arquivos JPEG, PNG e WebP sem comprimir a imagem de novo, então a qualidade da imagem não é afetada. As informações de cor necessárias para exibir a imagem corretamente são mantidas.
-- **Qualquer exportação** feita no app é uma imagem criada do zero. Redimensionar, converter, recortar ou simplesmente baixar pelo app gera um arquivo que não carrega os dados EXIF do original, incluindo a localização.
+- **Apagar os metadados**, no painel de metadados, apaga os metadados de arquivos JPEG, PNG e WebP sem comprimir a imagem de novo, então a qualidade da imagem não é afetada. As informações de cor necessárias para exibir a imagem corretamente são mantidas.
+- **Qualquer exportação** feita no app é uma imagem criada do zero. Redimensionar, converter, cortar ou simplesmente baixar pelo app gera um arquivo que não carrega os dados EXIF do original, incluindo a localização.
 
-Uma exceção que você precisa conhecer: o backup Salvar na área de trabalho mantém de propósito a sua imagem original, para que você possa continuar editando depois. Se o original tinha dados de localização, o backup também tem. Remova os metadados antes, se isso for importante.`,
+Uma exceção que você precisa conhecer: o backup Salvar no computador mantém de propósito a sua imagem original, para que você possa continuar editando depois. Se o original tinha dados de localização, o backup também tem. Apague os metadados antes, se isso for importante.`,
   },
   {
     id: 'what-leaves-your-device',
@@ -204,8 +204,8 @@ Uma exceção que você precisa conhecer: o backup Salvar na área de trabalho m
 
 ## Fica no seu dispositivo
 
-- **Suas imagens.** Abrir, recortar, redimensionar, converter, remover metadados, criar colagens, remover fundos e desfocar rostos, tudo isso acontece no seu dispositivo. Suas imagens não são enviadas para processamento.
-- **Downloads e backups.** Baixar salva o resultado no seu dispositivo. Salvar na área de trabalho cria um arquivo de backup que você mesmo guarda.
+- **Suas imagens.** Abrir, cortar, redimensionar, converter, apagar metadados, criar colagens, remover fundos e desfocar rostos, tudo isso acontece no seu dispositivo. Suas imagens não são enviadas para processamento.
+- **Downloads e backups.** Baixar salva o resultado no seu dispositivo. Salvar no computador cria um arquivo de backup que você mesmo guarda.
 
 ## Downloads que não são uploads
 

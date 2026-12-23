@@ -1,6 +1,8 @@
 import type { OutputFormat, PresetSize, RedactBox, SourceCrop } from '../types/image'
 import { heicFromBytes } from './heicSniff'
 import { paintRedactions } from './redact'
+import { getT } from '../i18n/runtime'
+import { AppError } from './appError'
 
 const HEIC_EXT_RE = /\.(heic|heif)$/i
 const HEIC_MIME = new Set(['image/heic', 'image/heif', 'image/heic-sequence', 'image/heif-sequence'])
@@ -28,13 +30,11 @@ function isHeicByName(file: File) {
  * decoded" is then true, useless, and blames the picture.
  */
 async function head(file: File, n = 32): Promise<Uint8Array> {
-  if (file.size === 0) throw new Error(`${file.name} came through empty — try adding it again`)
+  if (file.size === 0) throw new AppError(getT()('errors.empty_file', { name: file.name }))
   try {
     return new Uint8Array(await file.slice(0, n).arrayBuffer())
   } catch {
-    throw new Error(
-      `${file.name} could not be read from this device — if it lives in the cloud, open it in your photos app first so it downloads`,
-    )
+    throw new AppError(getT()('errors.unreadable', { name: file.name }))
   }
 }
 
@@ -87,7 +87,7 @@ export async function decodeHeicIfNeeded(file: File): Promise<File> {
     // blames the file for something the library did — which is most of how the
     // heic2any breakage stayed invisible for as long as it did.
     const why = e instanceof Error ? e.message : String(e)
-    throw new Error(`This HEIC couldn’t be decoded — ${why}`)
+    throw new AppError(getT()('errors.heic', { why }))
   }
   const newName = file.name.replace(HEIC_EXT_RE, '.jpg')
   return new File([blob], newName.endsWith('.jpg') ? newName : `${newName}.jpg`, {
@@ -130,7 +130,7 @@ export async function rasterizeSvgIfNeeded(file: File): Promise<File> {
   const doc = new DOMParser().parseFromString(text, 'image/svg+xml')
   const svg = doc.documentElement
   if (doc.getElementsByTagName('parsererror').length > 0 || svg.tagName.toLowerCase() !== 'svg') {
-    throw new Error(`Could not parse SVG ${file.name}`)
+    throw new AppError(getT()('errors.svg_parse', { name: file.name }))
   }
 
   const viewBox = (svg.getAttribute('viewBox') ?? '').split(/[\s,]+/).map(Number).filter((n) => !Number.isNaN(n))
@@ -158,7 +158,7 @@ export async function rasterizeSvgIfNeeded(file: File): Promise<File> {
     const img = await new Promise<HTMLImageElement>((resolve, reject) => {
       const i = new Image()
       i.onload = () => resolve(i)
-      i.onerror = () => reject(new Error(`Could not render SVG ${file.name}`))
+      i.onerror = () => reject(new AppError(getT()('errors.svg_render', { name: file.name })))
       i.src = svgUrl
     })
     const canvas = document.createElement('canvas')
@@ -171,7 +171,7 @@ export async function rasterizeSvgIfNeeded(file: File): Promise<File> {
     const blob = await new Promise<Blob>((resolve, reject) => {
       // toBlob throws/returns null on a tainted canvas — an SVG that pulls in an
       // external image. Surface it so the file is skipped with a clear reason.
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error(`Could not rasterise SVG ${file.name}`))), 'image/png')
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new AppError(getT()('errors.svg_raster', { name: file.name })))), 'image/png')
     })
     const newName = file.name.replace(SVG_EXT_RE, '.png')
     return new File([blob], newName.endsWith('.png') ? newName : `${newName}.png`, {
@@ -200,7 +200,7 @@ export async function loadImage(file: File): Promise<{ image: HTMLImageElement; 
     }
     image.onerror = () => {
       URL.revokeObjectURL(objectUrl)
-      reject(new Error(`Could not decode ${usableFile.name}`))
+      reject(new AppError(getT()('errors.decode', { name: usableFile.name })))
     }
     image.src = objectUrl
   })
@@ -335,10 +335,7 @@ function stepDown(
     next.height = h
     const ctx = next.getContext('2d')
     if (!ctx) {
-      throw new Error(
-        `This browser wouldn’t give us a ${w} × ${h} canvas. ` +
-          'Try a smaller size: phones limit how big a picture they will draw.'
-      )
+      throw new AppError(getT()('errors.canvas', { w, h }))
     }
     ctx.imageSmoothingEnabled = true
     ctx.imageSmoothingQuality = 'high'
@@ -419,7 +416,7 @@ function encodeCanvas(
         canvas.width = 0
         canvas.height = 0
         if (blob) resolve(blob)
-        else reject(new Error('Encoding failed'))
+        else reject(new AppError(getT()('errors.encoding')))
       },
       format,
       useQuality
@@ -856,7 +853,5 @@ function supportsEncode(mime: string): Promise<boolean> {
 }
 
 export function formatBytes(n: number): string {
-  if (n < 1024) return `${n} B`
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`
-  return `${(n / (1024 * 1024)).toFixed(2)} MB`
+  return getT().bytes(n)
 }

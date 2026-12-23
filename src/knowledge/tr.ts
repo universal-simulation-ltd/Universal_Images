@@ -152,7 +152,7 @@ Otomatik algılama bir yardımdır, bir garanti değildir. Küçük, uzakta, ba�
 
 ## Kutularla örtme
 
-Karartma, resmin üzerine düz renkli kutular çizer: bir şeyi örtmek için sürükleyin ya da bir kutu bırakmak için dokunun, sonra kutuyu taşıyın veya boyutunu değiştirin. Bir isim, plaka, ekran ya da algılamanın kaçırdığı bir yüz için kullanabilirsiniz. Rengi "Redact areas" bölümünden seçin.
+Karart, resmin üzerine düz renkli kutular çizer: bir şeyi örtmek için sürükleyin ya da bir kutu bırakmak için dokunun, sonra kutuyu taşıyın veya boyutunu değiştirin. Bir isim, plaka, ekran ya da algılamanın kaçırdığı bir yüz için kullanabilirsiniz. Kutu rengini "Alanları karart" bölümünden seçin.
 
 Düzenlerken kutular üstte durur ve hâlâ taşınabilir; orijinaliniz değişmez. İndirdiğiniz ya da kolaja koyduğunuz resimde kutular piksellere işlenmiştir, bu yüzden altlarında kalan hiçbir şey o dosyadan geri getirilemez. Universal Images yedek dosyası farklıdır: orijinali, kutular hâlâ taşınabilir hâlde saklar; bu yüzden yalnızca indirilen resmi paylaşın.
 
@@ -186,14 +186,14 @@ Universal Images bir fotoğrafın meta verilerini size gösterebilir ve bir kiş
 
 Bu harita uygulamayla birlikte gelen ülke sınırlarından çizilir; bu nedenle haritayı göstermek fotoğrafın nerede çekildiğini kimseye söylemez. Daha fazla ayrıntı istiyorsanız il ve en yakın kasabaya yakınlaştırmak için bir düğme vardır. Bu düğmeye basmak o tek ülke için bir sınır dosyası yükler. Uygulamanın web sürümünde bu, dosyanın Universal Images web sitesinden indirilmesi anlamına gelir. İstek ülkenin adını içerir ancak hiçbir koordinat taşımaz ve yalnızca düğmeye bastığınızda gerçekleşir. Uygulama hiçbir zaman bir sokak adresi aramaz.
 
-## Meta verileri kaldırmak
+## Meta verileri silmek
 
 Temiz bir kopya elde etmenin iki yolu vardır:
 
-- Meta veri panelindeki **Meta verileri temizle**, resmi yeniden sıkıştırmadan JPEG, PNG ve WebP dosyalarındaki meta verileri kaldırır; böylece görüntü kalitesine dokunulmaz. Resmin doğru görüntülenmesi için gereken renk bilgileri korunur.
+- Meta veri panelindeki **Meta verileri sil**, resmi yeniden sıkıştırmadan JPEG, PNG ve WebP dosyalarındaki meta verileri siler; böylece görüntü kalitesine dokunulmaz. Resmin doğru görüntülenmesi için gereken renk bilgileri korunur.
 - Uygulamadan yapılan **her dışa aktarma** yeni oluşturulmuş bir görüntüdür. Uygulama üzerinden yeniden boyutlandırma, dönüştürme, kırpma ya da yalnızca indirme, konumu dahil orijinalin EXIF verilerini taşımayan bir dosya üretir.
 
-Bilmeniz gereken bir istisna var: Masaüstüne kaydet yedeği, daha sonra düzenlemeye devam edebilmeniz için orijinal görüntünüzü bilerek saklar. Orijinalde konum verisi varsa yedekte de vardır. Bu sizin için önemliyse önce meta verileri temizleyin.`,
+Bilmeniz gereken bir istisna var: Bilgisayara kaydet yedeği, daha sonra düzenlemeye devam edebilmeniz için orijinal görüntünüzü bilerek saklar. Orijinalde konum verisi varsa yedekte de vardır. Bu sizin için önemliyse önce meta verileri silin.`,
   },
   {
     id: 'what-leaves-your-device',
@@ -204,8 +204,8 @@ Bilmeniz gereken bir istisna var: Masaüstüne kaydet yedeği, daha sonra düzen
 
 ## Cihazınızda kalır
 
-- **Görüntüleriniz.** Açma, kırpma, yeniden boyutlandırma, dönüştürme, meta verileri temizleme, kolaj yapma, arka planları kaldırma ve yüzleri bulanıklaştırma işlemlerinin tümü cihazınızda gerçekleşir. Resimleriniz işlenmek üzere yüklenmez.
-- **İndirmeler ve yedekler.** İndir, sonucu cihazınıza kaydeder. Masaüstüne kaydet, kendinizin sakladığı bir yedek dosyası oluşturur.
+- **Görüntüleriniz.** Açma, kırpma, yeniden boyutlandırma, dönüştürme, meta verileri silme, kolaj yapma, arka planları kaldırma ve yüzleri bulanıklaştırma işlemlerinin tümü cihazınızda gerçekleşir. Resimleriniz işlenmek üzere yüklenmez.
+- **İndirmeler ve yedekler.** İndir, sonucu cihazınıza kaydeder. Bilgisayara kaydet, kendinizin sakladığı bir yedek dosyası oluşturur.
 
 ## Yükleme olmayan indirmeler
 

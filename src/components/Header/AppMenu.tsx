@@ -7,6 +7,8 @@ import { AdvancedMenuItem, MENU, useCloseAppMenu, useFileDrop, type AboutAppConf
 import credits from '../../generated/credits.json'
 import { useImageStore } from '../../stores/imageStore'
 import { useThemeStore } from '../../stores/themeStore'
+import { useT } from '../../i18n'
+import { useNT } from '../../native/strings'
 
 // The per-app actions that slot into <UniversalAppsNavBar />'s `actions` prop —
 // ROWS ONLY, no trigger and no panel of its own. The SDK renders them inside the
@@ -92,6 +94,7 @@ const PALETTE: Record<'light' | 'dark', Palette> = {
 export const ABOUT: AboutAppConfig = {
   repo:    'https://github.com/universal-simulation-ltd/Universal_Images',
   proof:   'https://github.com/universal-simulation-ltd/Universal_Images/blob/main/PRIVACY.md',
+  licence: 'AGPL-3.0',
   subject: 'Your images',
   plural:  true,
   version: __APP_VERSION__,
@@ -100,6 +103,9 @@ export const ABOUT: AboutAppConfig = {
 }
 
 export default function AppMenu() {
+  const t = useT()
+  // The rows' own words are the phone app's ⋯ sheet's (native/appStrings.ts), so the two agree.
+  const nt = useNT()
   const images = useImageStore((s) => s.images)
   const setCollageOpen = useImageStore((s) => s.setCollageOpen)
   const addFiles = useImageStore((s) => s.addFiles)
@@ -129,7 +135,7 @@ export default function AppMenu() {
     <>
       <input {...picker.inputProps} hidden />
 
-      <SectionHeader label="File" open={fileOpen} onToggle={() => setFileOpen((v) => !v)} palette={p} />
+      <SectionHeader label={t('app.file_menu')} open={fileOpen} onToggle={() => setFileOpen((v) => !v)} palette={p} />
       {fileOpen && (
         <div style={{ borderTop: `1px solid ${p.divider}`, background: p.sectionBg }}>
           <MenuRow
@@ -138,7 +144,7 @@ export default function AppMenu() {
             palette={p}
             tint={p.tints.add}
             onClick={picker.open}
-            label={hasImages ? 'Add more images…' : 'Open images…'}
+            label={hasImages ? nt('app.add_images') : nt('app.open_images')}
           />
 
           {hasImages && (
@@ -148,8 +154,8 @@ export default function AppMenu() {
               palette={p}
               tint={p.tints.add}
               onClick={() => { closeMenu(); setCollageOpen(true) }}
-              label="Make a collage…"
-              sub="Photos side by side, one above the other, or in a grid"
+              label={nt('app.collage')}
+              sub={nt('app.collage_sub')}
             />
           )}
         </div>
@@ -160,11 +166,11 @@ export default function AppMenu() {
           icon="🗑"
           palette={p}
           tint={p.tints.danger}
-          onClick={() => { if (confirm('Remove all images?')) clearAll() }}
-          label="Clear all images"
+          onClick={() => { if (confirm(nt('app.clear_confirm'))) clearAll() }}
+          label={nt('app.clear_all')}
           trailing={
             <span style={{ fontSize: 11, color: p.count, fontVariantNumeric: 'tabular-nums' }}>
-              {images.length}
+              {t.num(images.length)}
             </span>
           }
         />
@@ -183,6 +189,8 @@ export default function AppMenu() {
 // was found: "is there anything in this photo?" is a question worth being able
 // to ask, and a clean answer is a useful one.
 export function MetadataRow() {
+  const t = useT()
+  const nt = useNT()
   const selectedId = useImageStore((s) => s.selectedId)
   const metadataMap = useImageStore((s) => s.metadata)
   const setMetadataOpen = useImageStore((s) => s.setMetadataOpen)
@@ -192,11 +200,11 @@ export function MetadataRow() {
   return (
     <AdvancedMenuItem
       theme={theme}
-      icon={<span aria-hidden title={identifying ? 'Can identify you' : undefined}>{identifying ? '⚠' : '🏷'}</span>}
-      label="Metadata"
+      icon={<span aria-hidden title={identifying ? t('common.can_identify') : undefined}>{identifying ? '⚠' : '🏷'}</span>}
+      label={t('common.metadata')}
       info={selectedMeta
-        ? 'See where and when this photo was taken, then scrub it'
-        : 'Check what this photo reveals about you'}
+        ? nt('app.metadata_found')
+        : nt('app.metadata_check')}
       onSelect={() => setMetadataOpen(true)}
     />
   )

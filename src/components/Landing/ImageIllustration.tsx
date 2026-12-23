@@ -1,3 +1,4 @@
+import { useT } from '../../i18n'
 import { useRef } from 'react'
 import { useIllustrationClock } from '@unisim/sdk'
 
@@ -34,6 +35,7 @@ const SWEEP_MS = 5000
  * with the thing they came to click. It settles on frame 0 and stays there.
  */
 export default function ImageIllustration() {
+  const t = useT()
   const ref = useRef<HTMLDivElement>(null)
   useIllustrationClock(ref, { sweepMs: SWEEP_MS })
 
@@ -131,7 +133,7 @@ export default function ImageIllustration() {
         <g className="img-badge" style={{ transformOrigin: '344px 171px' }}>
           <rect x="300" y="150" width="88" height="42" rx="21" strokeWidth="2" style={{ fill: 'var(--ii-badge-bg)', stroke: 'var(--ii-badge-edge)' }} />
           <text x="344" y="178" textAnchor="middle" fontSize="20" fontWeight="700" fontFamily="ui-sans-serif, system-ui" style={{ fill: 'var(--ii-badge-ink)' }}>
-            −87%
+            {t.pct(87, '−')}
           </text>
         </g>
 
@@ -139,10 +141,10 @@ export default function ImageIllustration() {
             them: crossfading two lines of text on top of each other is unreadable
             for the whole overlap. */}
         <text className="img-dim-before" x="250" y="402" textAnchor="middle" fontSize="17" fontFamily="ui-sans-serif, system-ui" style={{ fill: 'var(--ii-muted)' }}>
-          1920 × 1280 · 4.8 MB
+          1920 × 1280 · {t('common.bytes_mb', { n: t.dec(4.8, 1) })}
         </text>
         <text className="img-dim-after" x="250" y="402" textAnchor="middle" fontSize="17" fontWeight="600" fontFamily="ui-sans-serif, system-ui" style={{ fill: 'var(--ii-ink)' }}>
-          800 × 533 · 612 KB
+          800 × 533 · {t('common.bytes_kb', { n: t.num(612) })}
         </text>
 
         {/* The cursor arrives at the bottom-right handle, then holds it: its

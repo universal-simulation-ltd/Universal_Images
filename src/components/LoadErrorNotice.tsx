@@ -1,4 +1,5 @@
 import { useImageStore } from '../stores/imageStore'
+import { useT } from '../i18n'
 
 /**
  * The files the last drop could not open. Before this, a file that failed to
@@ -10,6 +11,7 @@ import { useImageStore } from '../stores/imageStore'
  * file would need dismissing N times before the images that DID open appear.
  */
 export default function LoadErrorNotice() {
+  const t = useT()
   const errors = useImageStore((s) => s.loadErrors)
   const dismiss = useImageStore((s) => s.dismissLoadErrors)
   if (errors.length === 0) return null
@@ -24,14 +26,14 @@ export default function LoadErrorNotice() {
         <div className="min-w-0 flex-1">
           <p className="font-medium">
             {errors.length === 1
-              ? `Couldn't open ${errors[0]!.name}`
-              : `Couldn't open ${errors.length} files`}
+              ? t('errors.open_named', { name: errors[0]!.name })
+              : t.plural('errors.open_many', errors.length)}
           </p>
           {errors.length > 1 && (
             <ul className="mt-1 space-y-0.5 text-amber-800 dark:text-amber-300">
               {errors.map((e) => (
                 <li key={e.name} className="truncate" title={e.reason}>
-                  {e.name} — {e.reason}
+                  {t('errors.reason', { name: e.name, reason: e.reason })}
                 </li>
               ))}
             </ul>
@@ -43,7 +45,7 @@ export default function LoadErrorNotice() {
         <button
           type="button"
           onClick={dismiss}
-          aria-label="Dismiss"
+          aria-label={t('common.dismiss')}
           className="shrink-0 rounded px-1.5 text-amber-700 hover:bg-amber-100 hover:text-amber-900 dark:text-amber-300 dark:hover:bg-amber-900/40 dark:hover:text-amber-100 transition-colors"
         >
           {/* SVG, not `✕`: U+2715 has no glyph in iOS's system font and draws

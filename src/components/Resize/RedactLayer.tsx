@@ -3,6 +3,7 @@ import type { RedactBox, SourceCrop } from '../../types/image'
 import { MIN_REDACT, clampBox, isPaleFill, tapRedactBox } from '../../lib/redact'
 import { buttonClass } from '@unisim/sdk'
 import { CheckIcon, Key, web } from '../Key'
+import { useT } from '../../i18n'
 
 /**
  * Source pixels → pane pixels: `screen = left + source * s`, per axis because
@@ -100,6 +101,7 @@ export function RedactEditor({
   onSelect,
   onDone
 }: EditorProps) {
+  const t = useT()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const view = viewFor(region, rect)
   const whole: SourceCrop = { x: 0, y: 0, width: imageWidth, height: imageHeight }
@@ -313,8 +315,8 @@ export function RedactEditor({
             type="button"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => onRemove(selected.id)}
-            title="Remove this box (Delete)"
-            aria-label="Remove this box"
+            title={t('redact.remove_box_tip')}
+            aria-label={t('redact.remove_box')}
             className="absolute w-7 h-7 rounded-full bg-white text-slate-700 hover:bg-slate-100 shadow-md ring-1 ring-slate-300 flex items-center justify-center"
             style={{ left: selRect.left + selRect.width - 14, top: Math.max(4, selRect.top - 34) }}
           >
@@ -330,15 +332,15 @@ export function RedactEditor({
         type="button"
         onPointerDown={(e) => e.stopPropagation()}
         onClick={onDone}
-        title="Stop drawing boxes (Esc)"
+        title={t('redact.stop_tip')}
         className={web(`${buttonClass('primary', 'sm')} absolute top-3 left-1/2 -translate-x-1/2 shadow-md`, 'absolute top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 bg-orange-700 hover:bg-orange-800 text-white text-[11px] font-semibold px-3 py-1.5 rounded-full shadow-md')}
       >
         <Key phone={<CheckIcon className="w-3.5 h-3.5" strokeWidth="2.5" />}><CheckIcon /></Key>
-        Done
+        {t('common.done')}
       </button>
       <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 max-w-[calc(100%-24px)]">
         <div className="bg-slate-900/80 text-white text-[11px] px-3 py-1.5 rounded-full text-center">
-          Drag to cover something · tap to drop a box · drag a box to move it
+          {t('redact.canvas_hint')}
         </div>
       </div>
     </div>

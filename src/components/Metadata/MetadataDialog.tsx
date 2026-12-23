@@ -7,6 +7,8 @@ import { DIALOG_BODY, DIALOG_FOOTER, DIALOG_HEADER, DIALOG_OVERLAY, DIALOG_PANEL
 import LocationMap from './LocationMap'
 import { useDialog } from '../../lib/useDialog'
 import { PHONE } from '../../native/shell'
+import { useT } from '../../i18n'
+import { errorText } from '../../lib/appError'
 
 // A metadata row. On the website the Key box behind the list paints the fill
 // (a row's own square fill would poke out of the box's rounded corners).
@@ -21,6 +23,7 @@ interface Props {
 }
 
 export default function MetadataDialog({ onClose }: Props) {
+  const t = useT()
   const images = useImageStore((s) => s.images)
   const selectedId = useImageStore((s) => s.selectedId)
   const metadataMap = useImageStore((s) => s.metadata)
@@ -57,8 +60,7 @@ export default function MetadataDialog({ onClose }: Props) {
     try {
       setResult(await scrubMetadata())
     } catch (err) {
-      console.error(err)
-      setError((err as Error).message || 'Could not strip the metadata')
+      setError(errorText(err, t('metadata.failed')))
     }
   }
 
@@ -91,14 +93,11 @@ export default function MetadataDialog({ onClose }: Props) {
               >
                 i
               </span>
-              What is metadata?
+              {t('metadata.what')}
             </button>
             {infoOpen && (
               <p id={infoId} className="mt-2 text-xs text-slate-600 leading-relaxed bg-slate-50 rounded-lg px-3 py-2.5 dark:text-slate-300 dark:bg-slate-800/60">
-                Your camera writes a hidden note into every photo: where you were,
-                the moment you pressed the shutter, and which phone or camera took
-                it. It stays in the file when you send or post it. Stripping it
-                removes the note and leaves the picture exactly as it is.
+                {t('metadata.what_body')}
               </p>
             )}
           </div>
@@ -109,35 +108,32 @@ export default function MetadataDialog({ onClose }: Props) {
 
           {scrubbed && (
             <div className="rounded-lg bg-emerald-50 text-emerald-700 px-4 py-3 text-sm font-medium mb-3 dark:bg-emerald-950/40 dark:text-emerald-300">
-              Metadata removed — {result!.removedBytes.toLocaleString()} bytes dropped.
+              {t.plural('metadata.removed', result!.removedBytes)}
               <span className="block text-[11px] font-normal text-emerald-600 mt-0.5 dark:text-emerald-400">
-                The picture itself wasn’t re-compressed, so there’s no quality loss.
+                {t('metadata.removed_note')}
               </span>
             </div>
           )}
 
           {unsupported && (
             <div className="rounded-lg bg-amber-50 text-amber-800 px-4 py-3 text-sm mb-3 dark:bg-amber-950/40 dark:text-amber-200">
-              Metadata can’t be stripped in place from this file type.
+              {t('metadata.unsupported')}
               <span className="block text-[11px] mt-0.5">
-                Every image you export from Universal Images is re-encoded, which drops
-                metadata anyway — so a downloaded copy will be clean.
+                {t('metadata.unsupported_note')}
               </span>
             </div>
           )}
 
           {selected.converted && (
             <p className="text-xs text-slate-600 bg-slate-50 rounded-lg px-3 py-2.5 mb-3 dark:text-slate-300 dark:bg-slate-800/60">
-              This file was converted when you added it, so the copy Universal Images
-              holds has already lost the original’s metadata. What’s below is what the
-              file you dropped in was carrying.
+              {t('metadata.converted')}
             </p>
           )}
 
           {!meta && !scrubbed && (
             // Nothing in frame (Boxes D · frame, empty) on the website.
             <div className={web('u-box u-box--frame u-box--empty text-slate-600 px-4 py-6 text-sm dark:text-slate-300', 'rounded-lg bg-slate-50 text-slate-600 px-4 py-3 text-sm dark:bg-slate-800/60 dark:text-slate-300')}>
-              No metadata found in this image. Nothing to strip.
+              {t('metadata.nothing')}
             </div>
           )}
 
@@ -145,8 +141,7 @@ export default function MetadataDialog({ onClose }: Props) {
             <>
               {meta.identifyingCount > 0 && !scrubbed && (
                 <div className="rounded-lg bg-amber-50 text-amber-800 px-3 py-2 text-xs mb-3 dark:bg-amber-950/40 dark:text-amber-200">
-                  {meta.identifyingCount} of these {meta.identifyingCount === 1 ? 'field' : 'fields'}{' '}
-                  could identify you, your location or your device.
+                  {t.plural('metadata.identifying', meta.identifyingCount)}
                 </div>
               )}
 
@@ -154,23 +149,23 @@ export default function MetadataDialog({ onClose }: Props) {
                   box on the website (BRANDING.md → Boxes, C), its tab naming
                   the record and its standards. The phone keeps its own list. */}
               <div className={web('u-box u-box--key mt-4 p-0 pt-3 bg-white dark:bg-slate-900', '')}>
-              {!PHONE && <span className="u-box__key">Metadata · EXIF, IPTC, XMP</span>}
+              {!PHONE && <span className="u-box__key">{t('common.metadata')} · EXIF, IPTC, XMP</span>}
               <dl className={web('divide-y divide-slate-100 dark:divide-slate-800', 'divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden dark:divide-slate-800 dark:border-slate-700')}>
                 {meta.fields.map((f) => (
                   <div key={f.key} className={FIELD_ROW}>
                     <dt className="text-[11px] uppercase tracking-wide text-slate-400 font-medium flex items-center gap-1.5">
-                      {f.label}
+                      {t(f.label)}
                       {f.identifying && (
-                        <span className="text-amber-600 normal-case tracking-normal dark:text-amber-400" title="Can identify you">
+                        <span className="text-amber-600 normal-case tracking-normal dark:text-amber-400" title={t('common.can_identify')}>
                           ⚠
                         </span>
                       )}
                     </dt>
-                    <dd className="text-sm text-slate-800 break-words tabular-nums dark:text-slate-100">{f.value}</dd>
+                    <dd className="text-sm text-slate-800 break-words tabular-nums dark:text-slate-100">{f.date ? f.date.toLocaleString(t.locale) : f.value}</dd>
                     {f.key === 'gps' && meta.gps && (
                       <dd className="mt-0.5">
                         <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                          Accurate to within a few metres — usually a home, school or workplace.
+                          {t('metadata.accuracy')}
                         </span>
                         {/* The map is drawn offline; the button is the only way
                             these coordinates reach anywhere else, and it takes
@@ -180,7 +175,7 @@ export default function MetadataDialog({ onClose }: Props) {
                           onClick={() => onCopyCoordinates(meta.gps!)}
                           className="ml-1 text-[11px] text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline underline-offset-2"
                         >
-                          {copied ? 'Copied' : 'Copy'}
+                          {copied ? t('metadata.copied') : t('metadata.copy')}
                         </button>
                         <LocationMap
                           latitude={meta.gps.latitude}
@@ -193,26 +188,25 @@ export default function MetadataDialog({ onClose }: Props) {
                 {meta.hasThumbnail && (
                   <div className={FIELD_ROW}>
                     <dt className="text-[11px] uppercase tracking-wide text-slate-400 font-medium flex items-center gap-1.5">
-                      Embedded thumbnail
-                      <span className="text-amber-600 normal-case tracking-normal dark:text-amber-400" title="Can identify you">
+                      {t('metadata.thumbnail')}
+                      <span className="text-amber-600 normal-case tracking-normal dark:text-amber-400" title={t('common.can_identify')}>
                         ⚠
                       </span>
                     </dt>
                     <dd className="text-[11px] text-slate-500 dark:text-slate-400">
-                      A small preview saved alongside the photo. It’s made before edits, so it can
-                      still show what was cropped or retouched out.
+                      {t('metadata.thumbnail_note')}
                     </dd>
                   </div>
                 )}
                 {meta.otherCount > 0 && (
                   <div className={FIELD_ROW}>
                     <dt className="text-[11px] uppercase tracking-wide text-slate-400 font-medium">
-                      Other tags
+                      {t('metadata.other')}
                     </dt>
                     <dd className="text-sm text-slate-800 dark:text-slate-100">
-                      {meta.otherCount} further technical {meta.otherCount === 1 ? 'tag' : 'tags'}
+                      {t.plural('metadata.other_count', meta.otherCount)}
                       <span className="block text-[11px] text-slate-500 dark:text-slate-400">
-                        Exposure, white balance, maker notes and similar — removed too.
+                        {t('metadata.other_note')}
                       </span>
                     </dd>
                   </div>
@@ -232,7 +226,7 @@ export default function MetadataDialog({ onClose }: Props) {
             disabled={scrubbing}
             className={web(buttonClass(), 'px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded text-sm font-medium text-slate-700 disabled:opacity-50 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200')}
           >
-            {scrubbed ? 'Done' : 'Close'}
+            {scrubbed ? t('common.done') : t('common.close')}
           </button>
           {meta && !scrubbed && (
             <button
@@ -240,7 +234,7 @@ export default function MetadataDialog({ onClose }: Props) {
               disabled={scrubbing}
               className={web(buttonClass('primary'), 'px-4 py-2 bg-orange-700 hover:bg-orange-800 text-white rounded text-sm font-medium disabled:opacity-50')}
             >
-              {scrubbing ? 'Stripping…' : 'Scrub metadata'}
+              {scrubbing ? t('metadata.scrubbing') : t('metadata.scrub')}
             </button>
           )}
     </>
@@ -251,7 +245,7 @@ export default function MetadataDialog({ onClose }: Props) {
   if (PHONE) {
     return (
       <PhonePage
-        title="Metadata"
+        title={t('common.metadata')}
         onBack={onClose}
         canGoBack={!scrubbing}
         footer={<div className="flex items-center justify-end gap-2">{actions}</div>}
@@ -274,7 +268,7 @@ export default function MetadataDialog({ onClose }: Props) {
           <div className="min-w-0">
             <h2 id={dialog.titleId} className="text-lg font-semibold text-slate-900 flex items-center gap-2 dark:text-slate-100">
               <span aria-hidden="true">🏷</span>
-              Metadata
+              {t('common.metadata')}
             </h2>
             <p className="text-xs text-slate-500 truncate dark:text-slate-400" title={selected.name}>
               {selected.name}
@@ -283,7 +277,7 @@ export default function MetadataDialog({ onClose }: Props) {
           {!scrubbing && (
             <button
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t('common.close')}
               className="shrink-0 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-2xl leading-none w-8 h-8 flex items-center justify-center"
             >
               ×

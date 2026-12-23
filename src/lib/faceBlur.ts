@@ -1,5 +1,7 @@
 import type { FaceDetector } from '@mediapipe/tasks-vision'
 import { loadImage } from './imageResize'
+import { getT } from '../i18n/runtime'
+import { AppError } from './appError'
 
 /**
  * Local, private **face redaction** — detect faces and blur/pixelate them,
@@ -242,7 +244,7 @@ export async function renderRedactedFile(
     }
     const canvas = renderRedacted(image, boxes, strength, style, mask)
     const blob = await new Promise<Blob>((resolve, reject) => {
-      canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not render redacted image'))), 'image/png')
+      canvas.toBlob((b) => (b ? resolve(b) : reject(new AppError(getT()('errors.redacted')))), 'image/png')
     })
     return { blob, width: canvas.width, height: canvas.height }
   } finally {

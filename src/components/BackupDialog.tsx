@@ -6,6 +6,8 @@ import { DIALOG_BODY, DIALOG_HEADER, DIALOG_OVERLAY, DIALOG_PANEL } from '../lib
 import { downloadBackup, importBackup } from '../lib/imageBackup'
 import { useDialog } from '../lib/useDialog'
 import { PHONE } from '../native/shell'
+import { useT } from '../i18n'
+import { errorText } from '../lib/appError'
 import { DownloadIcon, Key, UploadIcon, web } from './Key'
 
 // "Back up this image" — a backup FILE the person keeps (the original plus the
@@ -18,6 +20,7 @@ import { DownloadIcon, Key, UploadIcon, web } from './Key'
 // lost one. The file does the same job — getting an image back on another
 // device — with no account and nothing uploaded.
 export default function BackupDialog() {
+  const t = useT()
   const open = useImageStore((s) => s.backupOpen)
   const setOpen = useImageStore((s) => s.setBackupOpen)
   const hasImage = useImageStore((s) => !!s.images.find((i) => i.id === s.selectedId) && !!s.target)
@@ -43,7 +46,7 @@ export default function BackupDialog() {
     try {
       await downloadBackup()
     } catch (err) {
-      setImportErr((err as Error).message)
+      setImportErr(errorText(err, t('errors.encoding')))
     }
   }
 
@@ -56,10 +59,10 @@ export default function BackupDialog() {
     setImportBusy(true)
     try {
       await importBackup(file)
-      setImportMsg('✓ Backup restored — your image is loaded.')
+      setImportMsg(t('backup.restored'))
       window.setTimeout(() => setImportMsg(null), 2600)
     } catch (err) {
-      setImportErr((err as Error).message)
+      setImportErr(errorText(err, t('backup.unopenable')))
     } finally {
       setImportBusy(false)
     }
@@ -74,23 +77,22 @@ export default function BackupDialog() {
           {/* On this device: free local resize + Download the result. */}
           <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800/50">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">On this device</span>
-              <Chip size="sm">Free</Chip>
+              <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t('backup.device')}</span>
+              <Chip size="sm">{t('backup.free')}</Chip>
             </div>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Your images are resized entirely in this browser and never uploaded. Use Download to save the result to your device — free.
+              {t('backup.device_body')}
             </p>
           </div>
 
           {/* Save to desktop: a re-importable backup file the person keeps. */}
           <div className="rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
             <div className="flex items-center gap-2">
-              <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">Save to desktop</span>
-              <Chip size="sm">Re-import later</Chip>
+              <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t('backup.desktop')}</span>
+              <Chip size="sm">{t('backup.reimport')}</Chip>
             </div>
             <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Download a backup of your original image plus your crop and size settings. Import it any time — on any device — to carry on editing where you left off.
-              {' '}It holds your original image as you added it, so it can still carry the photo’s location and camera details — unlike Download. Scrub metadata first if you’ll share it.
+              {t('backup.desktop_body')} {t('backup.desktop_warning')}
             </p>
 
             <div className="mt-3 flex flex-wrap gap-2">
@@ -101,7 +103,7 @@ export default function BackupDialog() {
                 className={web(buttonClass('primary'), 'inline-flex items-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-black disabled:opacity-50 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-white')}
               >
                 <Key phone={<DownloadIcon className="h-4 w-4" />}><DownloadIcon /></Key>
-                Download backup
+                {t('backup.download')}
               </button>
               <button
                 type="button"
@@ -110,7 +112,7 @@ export default function BackupDialog() {
                 className={web(buttonClass(), 'inline-flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-600 dark:text-slate-200 dark:hover:border-slate-500 dark:hover:bg-slate-800')}
               >
                 <Key phone={<UploadIcon className="h-4 w-4" />}><UploadIcon /></Key>
-                {importBusy ? 'Importing…' : 'Import a backup'}
+                {importBusy ? t('backup.importing') : t('backup.import')}
               </button>
               <input
                 ref={fileInputRef}
@@ -120,7 +122,7 @@ export default function BackupDialog() {
                 className="hidden"
               />
             </div>
-            {!hasImage && <p className="mt-2 text-xs text-slate-400">Select an image to back it up — or import a backup to restore one.</p>}
+            {!hasImage && <p className="mt-2 text-xs text-slate-400">{t('backup.select')}</p>}
             {importMsg && <p className="mt-2 text-sm text-emerald-600 dark:text-emerald-400">{importMsg}</p>}
             {importErr && <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">{importErr}</p>}
           </div>
@@ -132,7 +134,7 @@ export default function BackupDialog() {
   // left edge), not a dialog over the editor: see src/native/.
   if (PHONE) {
     return (
-      <PhonePage title="Back up this image" onBack={close}>
+      <PhonePage title={t('backup.title')} onBack={close}>
         {body}
       </PhonePage>
     )
@@ -145,8 +147,8 @@ export default function BackupDialog() {
     >
       <div {...dialog.panelProps} className={`${DIALOG_PANEL} max-w-lg rounded-2xl bg-white shadow-xl outline-none sm:max-h-[88dvh] dark:bg-slate-900 dark:ring-1 dark:ring-slate-800`}>
         <div className={`${DIALOG_HEADER} flex items-center justify-between border-b border-slate-200 px-5 py-4 dark:border-slate-800`}>
-          <h2 id={dialog.titleId} className="text-base font-bold text-slate-900 dark:text-slate-100">Back up this image</h2>
-          <button onClick={close} aria-label="Close" className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200">
+          <h2 id={dialog.titleId} className="text-base font-bold text-slate-900 dark:text-slate-100">{t('backup.title')}</h2>
+          <button onClick={close} aria-label={t('common.close')} className="rounded-md p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200">
             <svg viewBox="0 0 20 20" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" strokeLinecap="round" /></svg>
           </button>
         </div>

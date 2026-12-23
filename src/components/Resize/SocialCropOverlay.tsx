@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from 'react'
 import type { RedactBox, SourceCrop, SourceImage } from '../../types/image'
 import { RedactBoxesView } from './RedactLayer'
+import { useT } from '../../i18n'
 
 interface Props {
   image: SourceImage
@@ -17,6 +18,7 @@ interface Props {
  * aspect ratio); the user drags it to reframe what goes into the export.
  */
 export default function SocialCropOverlay({ image, crop, onMove, redactBoxes = [] }: Props) {
+  const t = useT()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 })
   const dragRef = useRef<{
@@ -138,7 +140,7 @@ export default function SocialCropOverlay({ image, crop, onMove, redactBoxes = [
           top: Math.max(drawnTop + 6, rectTop + 6)
         }}
       >
-        Drag to reframe · {Math.round(crop.width)} × {Math.round(crop.height)} px
+        {t('crop.reframe', { w: Math.round(crop.width), h: Math.round(crop.height) })}
       </div>
     </div>
   )

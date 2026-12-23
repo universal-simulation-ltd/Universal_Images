@@ -5,6 +5,7 @@ import { removeSwipe, selectSwipe, useListSelect } from '../../native/listGestur
 import { PHONE } from '../../native/shell'
 import { useNT } from '../../native/strings'
 import { offerUndo } from '../../native/undo'
+import { useT } from '../../i18n'
 import { web } from '../Key'
 
 // Each thumbnail is a tile you tap to open that image in the editor, so it
@@ -39,7 +40,8 @@ export default function ImageGrid({ mobileExpanded = false, onBack }: Props) {
   const selectImage = useImageStore((s) => s.selectImage)
   const removeImage = useImageStore((s) => s.removeImage)
   const setCollageOpen = useImageStore((s) => s.setCollageOpen)
-  const t = useNT()
+  const t = useT()
+  const nt = useNT()
   // The phone app's grid gestures (BRANDING.md ▸ "A deletable row swipes"):
   // swipe a picture left to take it out (with Undo, edits and all), right to
   // select it; hold to select. Only on the phone's grid page.
@@ -60,10 +62,10 @@ export default function ImageGrid({ mobileExpanded = false, onBack }: Props) {
     <button
       type="button"
       onClick={() => { setCollageOpen(true); onBack?.() }}
-      title="Put these photos together in one image"
+      title={t('grid.collage_tip')}
       className={web(`${buttonClass('soft', 'sm')} normal-case tracking-normal -my-1.5`, 'normal-case tracking-normal text-xs font-semibold text-orange-700 hover:text-orange-800 px-2 py-1 -my-1 rounded-md hover:bg-orange-50 dark:text-orange-400 dark:hover:text-orange-300 dark:hover:bg-orange-500/10 transition-colors')}
     >
-      🧩 Collage
+      🧩 {t('common.collage')}
     </button>
   )
 
@@ -113,13 +115,13 @@ export default function ImageGrid({ mobileExpanded = false, onBack }: Props) {
                       <SelectCheckbox
                         checked={ticked}
                         onChange={() => pick.sel.toggle(img.id)}
-                        label={t('app.swipe_select_named', { name: img.name })}
+                        label={nt('app.swipe_select_named', { name: img.name })}
                       />
                     </span>
                   ) : (
                   <button
                     type="button"
-                    aria-label={`Remove ${img.name}`}
+                    aria-label={t('grid.remove_named', { name: img.name })}
                     onClick={(e) => { e.stopPropagation(); removeImage(img.id) }}
                     className="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-slate-900/70 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 hover:bg-rose-600 transition-all cursor-pointer"
                   >
@@ -145,8 +147,8 @@ export default function ImageGrid({ mobileExpanded = false, onBack }: Props) {
                 >
                   <SwipeRow
                     id={img.id}
-                    left={selectSwipe(t, img.name, () => pick.start(img.id))}
-                    right={removeSwipe(t, img.name, () => swipeOut(img.id, img.name))}
+                    left={selectSwipe(nt, img.name, () => pick.start(img.id))}
+                    right={removeSwipe(nt, img.name, () => swipeOut(img.id, img.name))}
                     disabled={pick.selecting}
                     actionWidth={76}
                     className="rounded-xl"
@@ -164,21 +166,21 @@ export default function ImageGrid({ mobileExpanded = false, onBack }: Props) {
     // (Done is the page's Back). See src/native/.
     if (PHONE) {
       return (
-        <PhonePage title={`${images.length} image${images.length === 1 ? '' : 's'}`} onBack={() => onBack?.()}>
+        <PhonePage title={t.plural('common.images', images.length)} onBack={() => onBack?.()}>
           {pick.selecting ? (
             // The suite's select-several bar: Remove selected (the pictures
             // leave the app, the photos on the phone stay), Clear, and Done.
             <SelectionBar
               sel={pick.sel}
               action="remove"
-              noun={{ one: t('app.noun_one'), other: t('app.noun_other') }}
+              noun={{ one: nt('app.noun_one'), other: nt('app.noun_other') }}
               onDelete={(ids) => {
                 for (const id of ids) removeImage(id)
                 pick.leave()
               }}
               extra={
                 <Button size="sm" onClick={pick.leave} data-select-done>
-                  {t('app.select_done')}
+                  {nt('app.select_done')}
                 </Button>
               }
               className="flex-wrap px-3 pt-3"
@@ -196,7 +198,7 @@ export default function ImageGrid({ mobileExpanded = false, onBack }: Props) {
         {/* Header */}
         <div className="px-4 py-2.5 border-b border-slate-100 bg-white sticky top-0 z-10 flex items-center justify-between dark:border-slate-800 dark:bg-slate-900">
           <span className="text-[11px] uppercase tracking-wide text-slate-400 font-medium">
-            {images.length} image{images.length === 1 ? '' : 's'}
+            {t.plural('common.images', images.length)}
           </span>
           <span className="ml-auto mr-1">{collageButton}</span>
           {onBack && (
@@ -205,7 +207,7 @@ export default function ImageGrid({ mobileExpanded = false, onBack }: Props) {
               onClick={onBack}
               className={web(`${buttonClass('soft', 'sm')} -my-1.5`, 'text-xs font-semibold text-orange-700 hover:text-orange-800 px-2 py-1 rounded-md hover:bg-orange-50 dark:text-orange-400 dark:hover:text-orange-300 dark:hover:bg-orange-500/10 transition-colors')}
             >
-              Done
+              {t('common.done')}
             </button>
           )}
         </div>
@@ -222,7 +224,7 @@ export default function ImageGrid({ mobileExpanded = false, onBack }: Props) {
   return (
     <div className="border-r border-slate-200 bg-white w-44 shrink-0 overflow-y-auto dark:border-slate-800 dark:bg-slate-900">
       <div className="px-3 py-2 text-[11px] uppercase tracking-wide text-slate-400 font-medium border-b border-slate-100 sticky top-0 bg-white z-10 flex items-center justify-between gap-1 dark:border-slate-800 dark:bg-slate-900">
-        <span>{images.length} image{images.length === 1 ? '' : 's'}</span>
+        <span>{t.plural('common.images', images.length)}</span>
         {collageButton}
       </div>
       <ul className="p-2 space-y-2">
@@ -258,7 +260,7 @@ export default function ImageGrid({ mobileExpanded = false, onBack }: Props) {
               </button>
               <button
                 type="button"
-                aria-label={`Remove ${img.name}`}
+                aria-label={t('grid.remove_named', { name: img.name })}
                 onClick={(e) => { e.stopPropagation(); removeImage(img.id) }}
                 className="absolute top-1 right-1 w-6 h-6 rounded-full bg-slate-900/70 text-white text-xs flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 [@media(hover:none)]:opacity-100 hover:bg-rose-600 transition-all cursor-pointer"
               >

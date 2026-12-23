@@ -15,10 +15,15 @@
 // `src/lib/geo.ts` for why that is the only version of the feature that can
 // exist here, and what it costs (a country and a dot, never a street).
 
+import type { MessageKey } from '../i18n/runtime.ts'
+
 export interface MetadataField {
   key: string
-  label: string
+  /** The field's name, as a key of src/i18n: the panel shows it in the app's language. */
+  label: MessageKey
   value: string
+  /** Set when the value is a date, so the panel can write it the language's way. */
+  date?: Date
   /** True when the field points at a person, a place or a specific device. */
   identifying?: boolean
 }
@@ -56,31 +61,31 @@ export interface ScrubResult {
 // ── Reading ────────────────────────────────────────────────────────────────
 
 /** Tags surfaced as their own row, in reading order. */
-const SIMPLE_FIELDS: { tag: string; label: string; identifying?: boolean }[] = [
-  { tag: 'DateTimeOriginal', label: 'Date taken', identifying: true },
-  { tag: 'CreateDate', label: 'Date created', identifying: true },
-  { tag: 'ModifyDate', label: 'Date modified', identifying: true },
-  { tag: 'LensModel', label: 'Lens' },
-  { tag: 'SerialNumber', label: 'Camera serial number', identifying: true },
-  { tag: 'BodySerialNumber', label: 'Camera serial number', identifying: true },
-  { tag: 'LensSerialNumber', label: 'Lens serial number', identifying: true },
-  { tag: 'Software', label: 'Software', identifying: true },
-  { tag: 'HostComputer', label: 'Computer', identifying: true },
-  { tag: 'Artist', label: 'Artist', identifying: true },
-  { tag: 'Copyright', label: 'Copyright', identifying: true },
-  { tag: 'OwnerName', label: 'Owner', identifying: true },
-  { tag: 'CameraOwnerName', label: 'Camera owner', identifying: true },
-  { tag: 'creator', label: 'Creator (XMP)', identifying: true },
-  { tag: 'byline', label: 'By-line (IPTC)', identifying: true },
-  { tag: 'credit', label: 'Credit (IPTC)', identifying: true },
-  { tag: 'city', label: 'City (IPTC)', identifying: true },
-  { tag: 'country', label: 'Country (IPTC)', identifying: true },
-  { tag: 'Author', label: 'Author', identifying: true },
-  { tag: 'ImageDescription', label: 'Description' },
-  { tag: 'Description', label: 'Description' },
-  { tag: 'UserComment', label: 'Comment' },
-  { tag: 'Comment', label: 'Comment' },
-  { tag: 'Orientation', label: 'Orientation' },
+const SIMPLE_FIELDS: { tag: string; label: MessageKey; identifying?: boolean }[] = [
+  { tag: 'DateTimeOriginal', label: 'fields.date_taken', identifying: true },
+  { tag: 'CreateDate', label: 'fields.date_created', identifying: true },
+  { tag: 'ModifyDate', label: 'fields.date_modified', identifying: true },
+  { tag: 'LensModel', label: 'fields.lens' },
+  { tag: 'SerialNumber', label: 'fields.camera_serial', identifying: true },
+  { tag: 'BodySerialNumber', label: 'fields.camera_serial', identifying: true },
+  { tag: 'LensSerialNumber', label: 'fields.lens_serial', identifying: true },
+  { tag: 'Software', label: 'fields.software', identifying: true },
+  { tag: 'HostComputer', label: 'fields.computer', identifying: true },
+  { tag: 'Artist', label: 'fields.artist', identifying: true },
+  { tag: 'Copyright', label: 'fields.copyright', identifying: true },
+  { tag: 'OwnerName', label: 'fields.owner', identifying: true },
+  { tag: 'CameraOwnerName', label: 'fields.camera_owner', identifying: true },
+  { tag: 'creator', label: 'fields.creator', identifying: true },
+  { tag: 'byline', label: 'fields.byline', identifying: true },
+  { tag: 'credit', label: 'fields.credit', identifying: true },
+  { tag: 'city', label: 'fields.city', identifying: true },
+  { tag: 'country', label: 'fields.country', identifying: true },
+  { tag: 'Author', label: 'fields.author', identifying: true },
+  { tag: 'ImageDescription', label: 'fields.description' },
+  { tag: 'Description', label: 'fields.description' },
+  { tag: 'UserComment', label: 'fields.comment' },
+  { tag: 'Comment', label: 'fields.comment' },
+  { tag: 'Orientation', label: 'fields.orientation' },
 ]
 
 /**
@@ -166,7 +171,7 @@ export async function readImageMetadata(file: File): Promise<ImageMetadata> {
   if (gps) {
     fields.push({
       key: 'gps',
-      label: 'Location',
+      label: 'fields.location',
       value: `${gps.latitude.toFixed(6)}, ${gps.longitude.toFixed(6)}`,
       identifying: true,
     })
@@ -177,7 +182,7 @@ export async function readImageMetadata(file: File): Promise<ImageMetadata> {
   const model = toText(parsed?.Model)
   if (make || model) {
     const both = make && model && model.startsWith(make) ? model : [make, model].filter(Boolean).join(' ')
-    fields.push({ key: 'camera', label: 'Camera', value: both, identifying: true })
+    fields.push({ key: 'camera', label: 'fields.camera', value: both, identifying: true })
   }
 
   for (const spec of SIMPLE_FIELDS) {
@@ -187,7 +192,14 @@ export async function readImageMetadata(file: File): Promise<ImageMetadata> {
     // BodySerialNumber); show the first one that has a value.
     if (seenLabels.has(spec.label)) continue
     seenLabels.add(spec.label)
-    fields.push({ key: spec.tag, label: spec.label, value, identifying: spec.identifying })
+    const raw = parsed?.[spec.tag]
+    fields.push({
+      key: spec.tag,
+      label: spec.label,
+      value,
+      date: raw instanceof Date ? raw : undefined,
+      identifying: spec.identifying,
+    })
   }
 
   const otherCount = parsed

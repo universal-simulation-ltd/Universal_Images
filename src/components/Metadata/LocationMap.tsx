@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useT, type Translator } from '../../i18n'
+import { countryName } from '../../i18n/countryNames'
 import { locatePoint, refineLocation, type LocatedPoint, type LonLat } from '../../lib/geo'
 
 // The locator map under the Location row of the metadata panel.
@@ -84,6 +86,7 @@ interface Frame {
 }
 
 export default function LocationMap({ latitude, longitude }: Props) {
+  const t = useT()
   const [located, setLocated] = useState<LocatedPoint | null>(null)
   const [failed, setFailed] = useState(false)
   const [zooming, setZooming] = useState(false)
@@ -155,8 +158,8 @@ export default function LocationMap({ latitude, longitude }: Props) {
               role="img"
               aria-label={
                 located?.country
-                  ? `Map showing the photo's location in ${placeName(located)}`
-                  : "Map showing the photo's location"
+                  ? t('map.aria_place', { place: placeName(located, t) })
+                  : t('map.aria')
               }
             >
               {/* Neighbouring land, so the shape is placeable. */}
@@ -201,7 +204,7 @@ export default function LocationMap({ latitude, longitude }: Props) {
 
         {!frame && (
           <div className="absolute inset-0 flex items-center justify-center text-[11px] text-slate-400">
-            Reading the map…
+            {t('map.reading')}
           </div>
         )}
       </div>
@@ -210,13 +213,16 @@ export default function LocationMap({ latitude, longitude }: Props) {
         <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
           <span className="text-slate-700 font-medium dark:text-slate-200">
             {located.isWorld
-              ? 'Not inside any country — at sea, or not a real place.'
+              ? t('map.at_sea')
               : located.approximate && located.offshoreKm >= OFFSHORE_KM
-                ? `About ${Math.round(located.offshoreKm)} km off the coast of ${located.country}.`
-                : placeName(located)}
+                ? t('map.offshore', {
+                    km: t.num(Math.round(located.offshoreKm)),
+                    country: countryName(located.country ?? '', t.locale),
+                  })
+                : placeName(located, t)}
           </span>
           {tooSmallToDraw && (
-            <span className="block">Too small to draw at this scale — the dot is the place.</span>
+            <span className="block">{t('map.too_small')}</span>
           )}
           {/* The country map is drawn from bundled data and costs nothing. The
               zoomed-in county layer is one same-origin fetch, so the claim has
@@ -227,13 +233,13 @@ export default function LocationMap({ latitude, longitude }: Props) {
             // GeoNames is CC BY 4.0 — this credit is a condition of using the
             // place names, not decoration. It goes wherever they are shown.
             <span className="block">
-              Place names from GeoNames (CC BY 4.0); boundaries from Natural Earth.
+              {t('map.credit')}
             </span>
           )}
           <span className="block">
             {located.region
-              ? 'Your coordinates never left this tab. The county outlines came from this app’s own server, which reveals the country and nothing finer.'
-              : 'Drawn from boundaries stored in the app. Nothing was looked up, so nothing was sent.'}
+              ? t('map.note_region')
+              : t('map.note_country')}
           </span>
         </p>
       )}
@@ -249,20 +255,18 @@ export default function LocationMap({ latitude, longitude }: Props) {
             disabled={zooming}
             className="text-[11px] font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 underline underline-offset-2 disabled:text-slate-400 disabled:no-underline"
           >
-            {zooming ? 'Zooming in…' : 'Zoom in to county and town'}
+            {zooming ? t('map.zooming') : t('map.zoom')}
           </button>
           {/* Says the cost before it is paid, not after. */}
           <span className="block text-[11px] text-slate-500 dark:text-slate-400">
-            Asks this app’s own server for {located.country}’s county outlines — which
-            tells it the country, and nothing else. Your coordinates are not sent.
+            {t('map.zoom_note', { country: countryName(located.country ?? '', t.locale) })}
           </span>
         </div>
       )}
 
       {zoomFailed && (
         <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-1.5">
-          Couldn’t fetch the county outlines — you may be offline. The map above is
-          drawn from the app’s own data and is unaffected.
+          {t('map.zoom_failed')}
         </p>
       )}
     </div>
@@ -282,13 +286,13 @@ export default function LocationMap({ latitude, longitude }: Props) {
  * knows a settlement's centre, not its edges, so beyond `IN_THE_PLACE_KM` the
  * name alone would be a confident lie.
  */
-function placeName(located: LocatedPoint): string {
+function placeName(located: LocatedPoint, t: Translator): string {
   const place =
     located.place &&
     (located.place.km <= IN_THE_PLACE_KM
       ? located.place.name
-      : `${located.place.km.toFixed(1)} km from ${located.place.name}`)
-  return [place, located.region, located.country].filter(Boolean).join(', ')
+      : t('map.km_from', { km: t.dec(located.place.km, 1), place: located.place.name }))
+  return [place, located.region, located.country && countryName(located.country, t.locale)].filter(Boolean).join(', ')
 }
 
 /**

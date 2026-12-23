@@ -1,0 +1,8 @@
+/* The app name is a brand name and reads the same in every language. This file
+   exists so iOS knows the app speaks this language: without it the web view
+   reports English on a phone set to anything else, and the App Store lists the
+   app as English only. */
+"CFBundleDisplayName" = "Universal Images";
+"NSCameraUsageDescription" = "Universal Images uses the camera when you choose to take a photo to edit. Editing happens on your device and nothing is uploaded.";
+/* Add-only access: saving an exported picture. */
+"NSPhotoLibraryAddUsageDescription" = "Universal Images saves the pictures you export to your photo library when you choose to.";

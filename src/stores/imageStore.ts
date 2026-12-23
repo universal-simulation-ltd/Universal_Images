@@ -12,6 +12,8 @@ import { removeImageBackground, deriveNobgName, type BgProgress } from '../lib/b
 import { detectFaces as runFaceDetection, renderRedactedFile, deriveBlurredName, type FaceBox, type FaceBlurStyle } from '../lib/faceBlur'
 import { readImageMetadata, scrubImageMetadata, type ImageMetadata, type ScrubResult } from '../lib/metadata'
 import { DEFAULT_REDACT_FILL, MIN_REDACT, clampBox, scaleRedactions } from '../lib/redact'
+import { AppError } from '../lib/appError'
+import { getT } from '../i18n/runtime'
 
 function makeId() {
   return Math.random().toString(36).slice(2, 10)
@@ -443,14 +445,15 @@ function looksLikeImage(file: File) {
  * name back out and tidy what is left.
  */
 function reasonWithoutFilename(err: unknown, name: string) {
-  const raw = (err as Error)?.message || ''
+  // Only our own errors are in the person's language; a library's is not.
+  const raw = err instanceof AppError ? err.message : ''
   const trimmed = raw
     .split(name)
     .join('')
     .replace(/\s+/g, ' ')
-    .replace(/^[\s—–-]+|[\s—–-]+$/g, '')
+    .replace(/^[\s—–:-]+|[\s—–:-]+$/g, '')
     .trim()
-  return trimmed || 'Could not be decoded'
+  return trimmed || getT()('errors.not_decoded')
 }
 
 export const useImageStore = create<ImageStore>((set, get) => ({
@@ -571,7 +574,7 @@ export const useImageStore = create<ImageStore>((set, get) => ({
     if (files.length === 0) {
       if (all.length > 0) {
         set({
-          loadErrors: all.map((f) => ({ name: f.name, reason: 'Not an image file' }))
+          loadErrors: all.map((f) => ({ name: f.name, reason: getT()('errors.not_image') }))
         })
       }
       return
@@ -887,7 +890,7 @@ export const useImageStore = create<ImageStore>((set, get) => ({
         // Nothing stands out from the background — a flat colour. Leave the
         // user's crop alone rather than replacing it with an arbitrary rectangle.
         if (!bounds) {
-          set({ autoCropNote: 'Nothing to trim — no blank border found.' })
+          set({ autoCropNote: getT()('crop.auto_nothing') })
           return
         }
 
@@ -896,7 +899,7 @@ export const useImageStore = create<ImageStore>((set, get) => ({
         // they have none): there was no border to trim in this mode. Say so
         // rather than re-setting the same rectangle.
         if (sameRect(c, crop ?? full)) {
-          set({ autoCropNote: 'Nothing to trim — no blank border found.' })
+          set({ autoCropNote: getT()('crop.auto_nothing') })
           return
         }
         set({
@@ -909,7 +912,7 @@ export const useImageStore = create<ImageStore>((set, get) => ({
       }
     } catch (err) {
       console.error('Autocrop failed', err)
-      set({ autoCropNote: 'Autocrop could not read this image.' })
+      set({ autoCropNote: getT()('crop.auto_failed') })
     } finally {
       set({ autoCropping: false })
     }

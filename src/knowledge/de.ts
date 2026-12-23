@@ -144,17 +144,17 @@ Hintergrund entfernen nutzt ein KI-Modell, das das Motiv von seinem Hintergrund 
 
 Am besten funktioniert es bei einem klaren Motiv vor einem deutlich abgesetzten Hintergrund. Feine Haare, Glas und unruhige Szenen können es verwirren. Prüfen Sie deshalb die Kanten, bevor Sie das Ergebnis verwenden.
 
-## Gesichter unkenntlich machen
+## Gesichter verwischen
 
-Gesichter unkenntlich machen nutzt ein kleines Modell zur Gesichtserkennung, das ebenfalls auf Ihrem Gerät läuft, um Gesichter zu finden und sie dann weichzuzeichnen oder zu verpixeln. Sie können einzelne Gesichter ein- oder ausschalten und die Stärke ändern.
+Gesichter verwischen nutzt ein kleines Modell zur Gesichtserkennung, das ebenfalls auf Ihrem Gerät läuft, um Gesichter zu finden und sie dann zu verwischen oder zu verpixeln. Sie können einzelne Gesichter ein- oder ausschalten und die Stärke ändern.
 
 Die automatische Erkennung ist eine Hilfe, keine Garantie. Sie kann Gesichter übersehen, die klein, weit entfernt, abgewandt oder teilweise verdeckt sind. Sehen Sie sich das Ergebnis vor dem Teilen immer an, und verwenden Sie eine starke Einstellung: Eine leichte Unschärfe oder große, weiche Pixel können ein Gesicht erkennbar lassen.
 
-## Bereiche mit Balken abdecken
+## Bereiche mit Kästen abdecken
 
-Schwärzen legt deckende Balken über das Bild: Ziehen Sie über eine Stelle, um sie abzudecken, oder tippen Sie, um einen Balken abzulegen, den Sie dann verschieben oder in der Größe ändern. Das eignet sich für einen Namen, ein Kennzeichen, einen Bildschirm oder ein Gesicht, das die Erkennung übersehen hat. Die Farbe wählen Sie im Abschnitt „Redact areas“.
+Schwärzen legt deckende Kästen über das Bild: Ziehen Sie über eine Stelle, um sie abzudecken, oder tippen Sie, um einen Kasten abzulegen, den Sie dann verschieben oder in der Größe ändern. Das eignet sich für einen Namen, ein Kennzeichen, einen Bildschirm oder ein Gesicht, das die Erkennung übersehen hat. Die Kastenfarbe wählen Sie im Abschnitt „Bereiche schwärzen“.
 
-Während Sie bearbeiten, liegen die Balken obenauf und lassen sich noch verschieben; Ihr Original bleibt unverändert. Im heruntergeladenen Bild und in Collagen sind sie fest in die Pixel eingezeichnet, sodass sich darunter nichts wiederherstellen lässt. Eine Sicherungsdatei von Universal Images ist anders: Sie enthält das Original mit noch verschiebbaren Balken. Teilen Sie daher nur das heruntergeladene Bild.
+Während Sie bearbeiten, liegen die Kästen obenauf und lassen sich noch verschieben; Ihr Original bleibt unverändert. Im heruntergeladenen Bild und in Collagen sind sie fest in die Pixel eingezeichnet, sodass sich darunter nichts wiederherstellen lässt. Eine Sicherungsdatei von Universal Images ist anders: Sie enthält das Original mit noch verschiebbaren Kästen. Teilen Sie daher nur das heruntergeladene Bild.
 
 ## Collagen
 
@@ -162,7 +162,7 @@ Das Collagen-Werkzeug ordnet mehrere Fotos nebeneinander, übereinander oder in 
 
 ## Offline arbeiten
 
-Skalieren, Zuschneiden, Umwandeln und das Lesen von Metadaten funktionieren ganz ohne Verbindung. Hintergrund entfernen und Gesichter unkenntlich machen brauchen nur für den ersten Download ihrer Modelle eine Verbindung.`,
+Skalieren, Zuschneiden, Umwandeln und das Lesen von Metadaten funktionieren ganz ohne Verbindung. Hintergrund entfernen und Gesichter verwischen brauchen nur für den ersten Download ihrer Modelle eine Verbindung.`,
   },
   {
     id: 'photo-metadata-and-location',
@@ -193,7 +193,7 @@ Es gibt zwei Wege zu einer bereinigten Kopie:
 - **Metadaten entfernen** im Metadaten-Bereich entfernt die Metadaten aus JPEG-, PNG- und WebP-Dateien, ohne das Bild neu zu komprimieren, die Bildqualität bleibt also unberührt. Farbinformationen, die für die korrekte Darstellung des Bildes nötig sind, bleiben erhalten.
 - **Jeder Export** aus der App ist ein neu erstelltes Bild. Skalieren, Umwandeln, Zuschneiden oder einfach das Herunterladen über die App ergibt eine Datei, die die EXIF-Daten des Originals nicht enthält, auch nicht den Standort.
 
-Eine Ausnahme sollten Sie kennen: Die Sicherung über Auf dem Desktop speichern behält absichtlich Ihr Originalbild, damit Sie später weiterbearbeiten können. Hatte das Original Standortdaten, hat die Sicherung sie auch. Entfernen Sie zuerst die Metadaten, wenn Ihnen das wichtig ist.`,
+Eine Ausnahme sollten Sie kennen: Die Sicherung „Auf dem Computer“ behält absichtlich Ihr Originalbild, damit Sie später weiterbearbeiten können. Hatte das Original Standortdaten, hat die Sicherung sie auch. Entfernen Sie zuerst die Metadaten, wenn Ihnen das wichtig ist.`,
   },
   {
     id: 'what-leaves-your-device',
@@ -204,12 +204,12 @@ Eine Ausnahme sollten Sie kennen: Die Sicherung über Auf dem Desktop speichern 
 
 ## Bleibt auf Ihrem Gerät
 
-- **Ihre Bilder.** Öffnen, Zuschneiden, Skalieren, Umwandeln, Metadaten entfernen, Collagen erstellen, Hintergründe entfernen und Gesichter unkenntlich machen geschieht alles auf Ihrem Gerät. Ihre Bilder werden nicht zur Verarbeitung hochgeladen.
-- **Downloads und Sicherungen.** Herunterladen speichert das Ergebnis auf Ihrem Gerät. Auf dem Desktop speichern erstellt eine Sicherungsdatei, die Sie selbst aufbewahren.
+- **Ihre Bilder.** Öffnen, Zuschneiden, Skalieren, Umwandeln, Metadaten entfernen, Collagen erstellen, Hintergründe entfernen und Gesichter verwischen geschieht alles auf Ihrem Gerät. Ihre Bilder werden nicht zur Verarbeitung hochgeladen.
+- **Downloads und Sicherungen.** Herunterladen speichert das Ergebnis auf Ihrem Gerät. „Auf dem Computer“ erstellt eine Sicherungsdatei, die Sie selbst aufbewahren.
 
 ## Downloads, die keine Uploads sind
 
-Wenn Sie Hintergrund entfernen oder Gesichter unkenntlich machen zum ersten Mal verwenden, lädt die App das nötige KI-Modell unter Umständen aus einem Content Delivery Network herunter. Das Modell ist eine feste Datei, für alle dieselbe. Diese Server sehen, wie bei jedem Download, eine gewöhnliche Anfrage von Ihrer Verbindung, erhalten aber nicht Ihr Bild. Das Bild wird vom Modell auf Ihrem Gerät verarbeitet.
+Wenn Sie Hintergrund entfernen oder Gesichter verwischen zum ersten Mal verwenden, lädt die App das nötige KI-Modell unter Umständen aus einem Content Delivery Network herunter. Das Modell ist eine feste Datei, für alle dieselbe. Diese Server sehen, wie bei jedem Download, eine gewöhnliche Anfrage von Ihrer Verbindung, erhalten aber nicht Ihr Bild. Das Bild wird vom Modell auf Ihrem Gerät verarbeitet.
 
 Wenn Sie die Standortkarte bis auf Regionsebene heranzoomen, lädt die Webversion der App die Grenzdatei eines Landes von der Website von Universal Images herunter. Diese Anfrage nennt das Land, nicht die Koordinaten des Fotos.
 

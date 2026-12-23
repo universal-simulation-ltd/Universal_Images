@@ -74,7 +74,7 @@ ok(
   'the state text ("Removing…", "Restore bg", "Faces · N") survives as aria-label',
 )
 ok(
-  /title=\{`\$\{label\} — \$\{title\}`\}/.test(shortcuts),
+  /title=\{t\('shortcuts\.with_tip', \{ label, tip: title \}\)\}/.test(shortcuts),
   'the title carries the state AND the explanation',
 )
 ok(

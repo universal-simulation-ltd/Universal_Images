@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { RedactBox, SourceCrop, SourceImage } from '../../types/image'
 import { RedactBoxesView } from './RedactLayer'
+import { useT } from '../../i18n'
 
 interface Props {
   image: SourceImage
@@ -125,6 +126,7 @@ function lockedResize(mode: Handle, r: SourceCrop, pt: { x: number; y: number },
  * re-exports the same region. Esc clears the crop.
  */
 export default function CropOverlay({ image, crop, onChange, committed, onCommittedChange, resultRect, redactBoxes = [] }: Props) {
+  const t = useT()
   const wrapperRef = useRef<HTMLDivElement>(null)
   const [box, setBox] = useState<{ w: number; h: number }>({ w: 0, h: 0 })
   // `started` guards the draw gesture: a fresh draw doesn't emit a crop until
@@ -405,7 +407,7 @@ export default function CropOverlay({ image, crop, onChange, committed, onCommit
             <div
               key={h}
               data-handle={h}
-              title={subtle ? 'Drag to adjust the crop' : undefined}
+              title={subtle ? t('crop.adjust_tip') : undefined}
               className={[
                 'absolute w-3 h-3 -ml-1.5 -mt-1.5 rounded-sm bg-white shadow',
                 subtle ? 'ring-1 ring-orange-700/70' : 'ring-1 ring-slate-500'
@@ -473,8 +475,8 @@ export default function CropOverlay({ image, crop, onChange, committed, onCommit
             onPointerDown={(e) => e.stopPropagation()}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') e.preventDefault() }}
             onClick={() => { if (crop!.width >= MIN && crop!.height >= MIN) setCommitted(true) }}
-            title="Apply crop (Enter)"
-            aria-label="Apply crop"
+            title={t('crop.apply_tip')}
+            aria-label={t('crop.apply')}
             className="absolute w-7 h-7 rounded-full bg-orange-700 text-white hover:bg-orange-800 shadow-md ring-1 ring-orange-700/40 flex items-center justify-center"
             style={{ left: editRect.left + editRect.width - 48, top: editRect.top - 14 }}
           >
@@ -488,8 +490,8 @@ export default function CropOverlay({ image, crop, onChange, committed, onCommit
             onPointerDown={(e) => e.stopPropagation()}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') e.preventDefault() }}
             onClick={() => onChange(null)}
-            title="Remove crop (Esc)"
-            aria-label="Remove crop"
+            title={t('crop.remove_tip')}
+            aria-label={t('crop.remove')}
             className="absolute w-7 h-7 rounded-full bg-white text-slate-700 hover:bg-slate-100 shadow-md ring-1 ring-slate-300 flex items-center justify-center text-sm"
             style={{ left: editRect.left + editRect.width - 14, top: editRect.top - 14 }}
           >
@@ -570,8 +572,8 @@ export default function CropOverlay({ image, crop, onChange, committed, onCommit
             onPointerDown={(e) => e.stopPropagation()}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') e.preventDefault() }}
             onClick={acceptSub}
-            title="Apply crop (Enter)"
-            aria-label="Apply crop"
+            title={t('crop.apply_tip')}
+            aria-label={t('crop.apply')}
             className="absolute w-7 h-7 rounded-full bg-orange-700 text-white hover:bg-orange-800 shadow-md ring-1 ring-orange-700/40 flex items-center justify-center"
             style={{ left: subRect.left + subRect.width - 48, top: subRect.top - 14 }}
           >
@@ -585,8 +587,8 @@ export default function CropOverlay({ image, crop, onChange, committed, onCommit
             onPointerDown={(e) => e.stopPropagation()}
             onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') e.preventDefault() }}
             onClick={() => setSub(null)}
-            title="Discard this crop (Esc)"
-            aria-label="Discard this crop"
+            title={t('crop.discard_tip')}
+            aria-label={t('crop.discard')}
             className="absolute w-7 h-7 rounded-full bg-white text-slate-700 hover:bg-slate-100 shadow-md ring-1 ring-slate-300 flex items-center justify-center text-sm"
             style={{ left: subRect.left + subRect.width - 14, top: subRect.top - 14 }}
           >
@@ -614,17 +616,17 @@ export default function CropOverlay({ image, crop, onChange, committed, onCommit
             type="button"
             onPointerDown={(e) => e.stopPropagation()}
             onClick={() => setCommitted(false)}
-            title="Edit the crop against the whole photo"
+            title={t('crop.edit_tip')}
             className="absolute top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1.5 bg-slate-900/85 hover:bg-slate-900 text-white text-[11px] font-medium px-3 py-1.5 rounded-full shadow-md"
           >
             <svg viewBox="0 0 20 20" className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M13 4l3 3-8 8H5v-3z" />
             </svg>
-            Edit crop
+            {t('crop.edit')}
           </button>
           <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 hidden md:block">
             <div className="bg-slate-900/80 text-white text-[11px] px-3 py-1.5 rounded-full">
-              Drag a handle to adjust · drag inside to crop again · hold Shift to keep the ratio
+              {t('crop.handles_hint')}
             </div>
           </div>
         </>
@@ -633,7 +635,7 @@ export default function CropOverlay({ image, crop, onChange, committed, onCommit
       {!crop && (
         <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 hidden md:block">
           <div className="bg-slate-900/80 text-white text-[11px] px-3 py-1.5 rounded-full">
-            Drag to crop · hold Shift to keep the ratio
+            {t('crop.draw_hint')}
           </div>
         </div>
       )}

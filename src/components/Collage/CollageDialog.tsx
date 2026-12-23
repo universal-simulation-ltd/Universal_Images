@@ -22,6 +22,8 @@ import {
 import type { SourceImage } from '../../types/image'
 import { useDialog } from '../../lib/useDialog'
 import { PHONE } from '../../native/shell'
+import { getT, useT, type MessageKey } from '../../i18n'
+import { AppError, errorText } from '../../lib/appError'
 import { DownloadIcon, Key, PlusIcon, web } from '../Key'
 
 // Several of the open photos on one canvas — one left and one right, one above
@@ -46,10 +48,22 @@ const SIZES = [
   { px: 4096, label: '4096 px' },
 ]
 
-const BACKGROUNDS: { id: string; label: string; value: string | null }[] = [
-  { id: 'white', label: 'White', value: '#ffffff' },
-  { id: 'black', label: 'Black', value: '#000000' },
-  { id: 'none', label: 'Transparent', value: null },
+// Named by id: lib/collage.ts keeps English labels of its own, for its tests.
+const layoutKey = (l: CollageLayout) => `collage.${l.id}` as MessageKey
+const SHAPE_KEYS: Record<CollageShape, MessageKey> = {
+  'fit': 'collage.shape_fit',
+  '1:1': 'collage.shape_square',
+  '4:5': 'collage.shape_portrait',
+  '9:16': 'collage.shape_story',
+  '16:9': 'collage.shape_wide',
+  '3:2': 'collage.shape_landscape',
+  '2:3': 'collage.shape_tall',
+}
+
+const BACKGROUNDS: { id: string; label: MessageKey; value: string | null }[] = [
+  { id: 'white', label: 'common.white', value: '#ffffff' },
+  { id: 'black', label: 'common.black', value: '#000000' },
+  { id: 'none', label: 'common.transparent', value: null },
 ]
 
 // Preview decoding: a 12-megapixel photo redrawn on every pointer move is what
@@ -78,7 +92,7 @@ function loadDrawable(img: SourceImage): Promise<Loaded> {
       ctx.drawImage(el, 0, 0, c.width, c.height)
       resolve({ full, preview: { source: c, width: w, height: h } })
     }
-    el.onerror = () => reject(new Error(`Could not read ${img.name}`))
+    el.onerror = () => reject(new AppError(getT()('collage.unreadable', { name: img.name })))
     el.src = img.objectUrl
   })
 }
@@ -107,6 +121,7 @@ function stamp() {
 }
 
 export default function CollageDialog({ onClose }: { onClose: () => void }) {
+  const t = useT()
   const images = useImageStore((s) => s.images)
   const addFiles = useImageStore((s) => s.addFiles)
   const selectImage = useImageStore((s) => s.selectImage)
@@ -147,7 +162,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
       if (loaded[img.id]) continue
       loadDrawable(img)
         .then((d) => live && setLoaded((m) => ({ ...m, [img.id]: d })))
-        .catch((e) => live && setError((e as Error).message))
+        .catch((e) => live && setError(errorText(e, t('collage.unreadable', { name: img.name }))))
     }
     return () => { live = false }
     // `loaded` is deliberately not a dependency — it is what this fills in.
@@ -292,13 +307,13 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
     c.width = geometry.width
     c.height = geometry.height
     const ctx = c.getContext('2d')
-    if (!ctx) throw new Error('This device could not make an image that size — try a smaller one')
+    if (!ctx) throw new AppError(t('collage.too_big'))
     const full: Record<string, Drawable> = {}
     for (const [id, d] of Object.entries(loaded)) full[id] = { ...d.full, redact: redactionsFor(id) }
     drawCollage(ctx, { geometry, slots: active, images: full, background, radiusFrac: radius / 100 })
     const blob = await new Promise<Blob | null>((res) => c.toBlob(res, outFormat, 0.92))
     // A canvas past the device's limit returns null (or an empty file) rather than throwing.
-    if (!blob || blob.size === 0) throw new Error('This device could not make an image that size — try a smaller one')
+    if (!blob || blob.size === 0) throw new AppError(t('collage.too_big'))
     return blob
   }
 
@@ -312,7 +327,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
     try {
       downloadBlob(await render(), filename)
     } catch (e) {
-      setError((e as Error).message)
+      setError(errorText(e, t('errors.encoding')))
     } finally {
       setBusy(null)
     }
@@ -329,7 +344,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
       if (added?.name === filename) selectImage(added.id)
       onClose()
     } catch (e) {
-      setError((e as Error).message)
+      setError(errorText(e, t('errors.encoding')))
     } finally {
       setBusy(null)
     }
@@ -355,7 +370,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
               <canvas
                 ref={canvasRef}
                 role="img"
-                aria-label={`${layout.label} collage, ${filled} of ${layout.slots} spaces filled`}
+                aria-label={t('collage.canvas_label', { layout: t(layoutKey(layout)), filled: t.num(filled), total: t.num(layout.slots) })}
                 style={{ width: cssW, height: cssH, touchAction: 'none' }}
                 className={`${background === null ? 'checker-bg' : ''} rounded-md shadow-sm ring-1 ring-slate-200 dark:ring-slate-700 cursor-grab active:cursor-grabbing`}
                 onPointerDown={onPointerDown}
@@ -365,17 +380,17 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
               />
             </div>
             <p className="text-xs text-slate-500 dark:text-slate-400 text-center">
-              Tap a space, then a photo below to put it there. Drag inside a space to move the photo.
+              {t('collage.hint')}
             </p>
 
             <div>
               <div className="flex items-center justify-between mb-1.5">
                 <span className={label}>
-                  Photos · space {selected + 1} of {layout.slots}
+                  {t('collage.photos', { n: t.num(selected + 1), total: t.num(layout.slots) })}
                 </span>
                 <div className="flex gap-1">
-                  <button type="button" className={chip(false)} aria-label="Previous space" onClick={() => setSelected((selected + layout.slots - 1) % layout.slots)}>‹</button>
-                  <button type="button" className={chip(false)} aria-label="Next space" onClick={() => setSelected((selected + 1) % layout.slots)}>›</button>
+                  <button type="button" className={chip(false)} aria-label={t('collage.previous')} onClick={() => setSelected((selected + layout.slots - 1) % layout.slots)}>‹</button>
+                  <button type="button" className={chip(false)} aria-label={t('collage.next')} onClick={() => setSelected((selected + 1) % layout.slots)}>›</button>
                 </div>
               </div>
               <input {...picker.inputProps} hidden />
@@ -389,7 +404,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
                         type="button"
                         onClick={() => place(img.id)}
                         title={img.name}
-                        aria-label={`Put ${img.name} in space ${selected + 1}`}
+                        aria-label={t('collage.put', { name: img.name, n: t.num(selected + 1) })}
                         aria-pressed={here}
                         className={[
                           'relative block w-16 h-16 rounded-lg overflow-hidden border-2 transition-colors',
@@ -411,8 +426,8 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
                     type="button"
                     onClick={picker.open}
                     className="w-16 h-16 rounded-lg border-2 border-dashed border-slate-300 text-slate-400 hover:border-orange-400 hover:text-orange-600 dark:border-slate-600 text-xl"
-                    aria-label="Add more photos"
-                    title="Add more photos"
+                    aria-label={t('collage.add_photos')}
+                    title={t('collage.add_photos')}
                   >
                     +
                   </button>
@@ -422,7 +437,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
 
             {selImg && sel && (
               <div className="flex items-center gap-3">
-                <span className={label}>Zoom</span>
+                <span className={label}>{t('collage.zoom')}</span>
                 <input
                   type="range"
                   min={1}
@@ -430,14 +445,14 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
                   step={0.05}
                   value={sel.zoom}
                   onChange={(e) => updateSlot(selected, { zoom: Number(e.target.value) })}
-                  className="flex-1 accent-orange-600"
-                  aria-label={`Zoom in space ${selected + 1}`}
+                  className="min-w-0 flex-1 accent-orange-600"
+                  aria-label={t('collage.zoom_aria', { n: t.num(selected + 1) })}
                 />
                 <button type="button" className={chip(false)} onClick={() => updateSlot(selected, { zoom: 1, ox: 0.5, oy: 0.5 })}>
-                  Reset
+                  {t('common.reset')}
                 </button>
                 <button type="button" className={chip(false)} onClick={() => updateSlot(selected, emptySlot())}>
-                  Empty
+                  {t('collage.empty')}
                 </button>
               </div>
             )}
@@ -446,15 +461,15 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
           {/* Settings */}
           <div className="md:w-72 md:shrink-0 flex flex-col gap-4 mt-4 md:mt-0">
             <div>
-              <div className={`${label} mb-1.5`}>Layout</div>
+              <div className={`${label} mb-1.5`}>{t('collage.layout')}</div>
               <div className="grid grid-cols-4 gap-1.5">
                 {LAYOUTS.map((l) => (
                   <button
                     key={l.id}
                     type="button"
                     onClick={() => setLayoutId(l.id)}
-                    title={l.label}
-                    aria-label={l.label}
+                    title={t(layoutKey(l))}
+                    aria-label={t(layoutKey(l))}
                     aria-pressed={l.id === layoutId}
                     className={`${chip(l.id === layoutId)} !p-1.5 flex items-center justify-center`}
                   >
@@ -462,45 +477,45 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
                   </button>
                 ))}
               </div>
-              <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{layout.label}</div>
+              <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">{t(layoutKey(layout))}</div>
             </div>
 
             <div>
-              <div className={`${label} mb-1.5`}>Shape</div>
+              <div className={`${label} mb-1.5`}>{t('collage.shape')}</div>
               <div className="flex flex-wrap gap-1.5">
                 {SHAPES.filter((s) => s.id !== 'fit' || layout.strip).map((s) => (
                   <button key={s.id} type="button" className={chip(effectiveShape === s.id)} onClick={() => setShape(s.id)}>
-                    {s.label}
+                    {t(SHAPE_KEYS[s.id], { ratio: s.id })}
                   </button>
                 ))}
               </div>
               {effectiveShape === 'fit' && (
-                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">Each photo keeps its whole picture — nothing is cropped.</p>
+                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{t('collage.fit_hint')}</p>
               )}
             </div>
 
             <label className="block">
               <div className="flex justify-between">
-                <span className={label}>Spacing</span>
-                <span className="text-xs text-slate-500 tabular-nums">{gap === 0 ? 'None' : `${gap}%`}</span>
+                <span className={label}>{t('collage.spacing')}</span>
+                <span className="text-xs text-slate-500 tabular-nums">{gap === 0 ? t('common.none') : t.pct(gap)}</span>
               </div>
               <input type="range" min={0} max={8} step={0.5} value={gap} onChange={(e) => setGap(Number(e.target.value))} className="w-full accent-orange-600" />
             </label>
 
             <label className="block">
               <div className="flex justify-between">
-                <span className={label}>Rounded corners</span>
-                <span className="text-xs text-slate-500 tabular-nums">{radius === 0 ? 'None' : `${radius}%`}</span>
+                <span className={label}>{t('collage.corners')}</span>
+                <span className="text-xs text-slate-500 tabular-nums">{radius === 0 ? t('common.none') : t.pct(radius)}</span>
               </div>
               <input type="range" min={0} max={30} step={1} value={radius} onChange={(e) => setRadius(Number(e.target.value))} className="w-full accent-orange-600" />
             </label>
 
             <div>
-              <div className={`${label} mb-1.5`}>Background</div>
+              <div className={`${label} mb-1.5`}>{t('collage.background')}</div>
               <div className="flex flex-wrap items-center gap-1.5">
                 {BACKGROUNDS.map((b) => (
                   <button key={b.id} type="button" className={chip(bgId === b.id)} onClick={() => setBgId(b.id)}>
-                    {b.label}
+                    {t(b.label)}
                   </button>
                 ))}
                 <label className={`${chip(bgId === 'custom')} inline-flex items-center gap-1.5 cursor-pointer`}>
@@ -511,13 +526,13 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
                     onClick={() => setBgId('custom')}
                     className="h-4 w-5 cursor-pointer border-0 bg-transparent p-0"
                   />
-                  Colour
+                  {t('collage.colour')}
                 </label>
               </div>
             </div>
 
             <div>
-              <div className={`${label} mb-1.5`}>Size (long edge)</div>
+              <div className={`${label} mb-1.5`}>{t('collage.size')}</div>
               <div className="flex flex-wrap gap-1.5">
                 {SIZES.map((s) => (
                   <button key={s.px} type="button" className={chip(size === s.px)} onClick={() => setSize(s.px)}>
@@ -531,7 +546,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
             </div>
 
             <div>
-              <div className={`${label} mb-1.5`}>Format</div>
+              <div className={`${label} mb-1.5`}>{t('common.format')}</div>
               <div className="flex gap-1.5">
                 <button type="button" className={chip(outFormat === 'image/jpeg')} disabled={background === null} onClick={() => setFormat('image/jpeg')}>
                   JPEG
@@ -541,7 +556,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
                 </button>
               </div>
               {background === null && (
-                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">A transparent background saves as PNG — JPEG has no transparency.</p>
+                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{t('collage.png_hint')}</p>
               )}
             </div>
           </div>
@@ -554,20 +569,20 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
               <span className="text-red-600 dark:text-red-400">{error}</span>
             ) : empty > 0 ? (
               <span className="text-amber-700 dark:text-amber-300">
-                {empty} empty space{empty === 1 ? '' : 's'} — {empty === 1 ? 'it saves' : 'they save'} as background.
+                {t.plural('collage.empty_spaces', empty)}
               </span>
             ) : null}
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={onAdd}
               disabled={!!busy || filled === 0}
               className={web(`${buttonClass()} flex-1 justify-start sm:flex-none`, 'flex-1 sm:flex-none rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800')}
-              title="Add the collage to your images, to resize or convert it like any other"
+              title={t('collage.add_tip')}
             >
               <Key phone={null}><PlusIcon /></Key>
-              {busy === 'add' ? 'Adding…' : 'Add to images'}
+              {busy === 'add' ? t('collage.adding') : t('collage.add')}
             </button>
             <button
               type="button"
@@ -576,7 +591,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
               className={web(`${buttonClass('primary')} flex-1 justify-start sm:flex-none`, 'flex-1 sm:flex-none rounded-lg bg-orange-600 px-4 py-2 text-sm font-semibold text-white hover:bg-orange-700 disabled:opacity-50')}
             >
               <Key phone={null}><DownloadIcon /></Key>
-              {busy === 'save' ? 'Saving…' : 'Download'}
+              {busy === 'save' ? t('collage.saving') : t('collage.download')}
             </button>
           </div>
     </>
@@ -587,7 +602,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
   if (PHONE) {
     return (
       <PhonePage
-        title="Collage"
+        title={t('common.collage')}
         onBack={onClose}
         canGoBack={!busy}
         footer={<div className="flex flex-col gap-2">{actions}</div>}
@@ -608,12 +623,12 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
         <div className={`${DIALOG_HEADER} flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-3 dark:border-slate-800`}>
           <h2 id={dialog.titleId} className="text-lg font-semibold text-slate-900 flex items-center gap-2 dark:text-slate-100">
             <span aria-hidden="true">🧩</span>
-            Collage
+            {t('common.collage')}
           </h2>
           {!busy && (
             <button
               onClick={onClose}
-              aria-label="Close"
+              aria-label={t('common.close')}
               className="shrink-0 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-2xl leading-none w-8 h-8 flex items-center justify-center"
             >
               <svg viewBox="0 0 16 16" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">

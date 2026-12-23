@@ -80,7 +80,7 @@ export const SOURCES: Record<string, Source[]> = {
       year: 2024,
       href: 'https://www.rfc-editor.org/rfc/rfc9649.html',
       pdf: 'papers/rfc-9649-webp.pdf',
-      licence: 'IETF Trust — RFC, freely redistributable unmodified',
+      licence: 'IETF Trust: RFC, freely redistributable unmodified',
     },
     {
       kind: 'standard',
@@ -114,13 +114,13 @@ export const SOURCES: Record<string, Source[]> = {
     JPEG_WALLACE,
     {
       kind: 'standard',
-      title: 'DEFLATE Compressed Data Format Specification version 1.3 (RFC 1951) — PNG\'s lossless compression',
+      title: 'DEFLATE Compressed Data Format Specification version 1.3 (RFC 1951): PNG\'s lossless compression',
       authors: 'L. Peter Deutsch',
       publisher: 'IETF',
       year: 1996,
       href: 'https://www.rfc-editor.org/rfc/rfc1951.html',
       pdf: 'papers/rfc-1951-deflate.pdf',
-      licence: 'IETF Trust — RFC, freely redistributable unmodified',
+      licence: 'IETF Trust: RFC, freely redistributable unmodified',
     },
   ],
   'how-universal-images-works': [
@@ -142,13 +142,13 @@ export const SOURCES: Record<string, Source[]> = {
     },
     {
       kind: 'guidance',
-      title: 'MediaPipe BlazeFace Model Card (Short Range) — the face detector this app runs, and what it misses',
+      title: 'MediaPipe BlazeFace Model Card (Short Range): the face detector this app runs, and what it misses',
       authors: 'Valentin Bazarevsky, Yury Kartynnik, Artsiom Ablavatski',
       publisher: 'Google',
       year: 2021,
       href: 'https://storage.googleapis.com/mediapipe-assets/MediaPipe%20BlazeFace%20Model%20Card%20(Short%20Range).pdf',
       pdf: 'papers/mediapipe-blazeface-short-range-model-card.pdf',
-      licence: 'Apache License 2.0 — Google (model card documentation)',
+      licence: 'Apache License 2.0, Google (model card documentation)',
     },
     {
       kind: 'paper',
@@ -185,7 +185,7 @@ export const SOURCES: Record<string, Source[]> = {
     },
     {
       kind: 'guidance',
-      title: 'Natural Earth — 1:50m admin-0 countries and 1:10m admin-1 states and provinces (the map data the app ships)',
+      title: 'Natural Earth: 1:50m admin-0 countries and 1:10m admin-1 states and provinces (the map data the app ships)',
       publisher: 'Natural Earth',
       href: 'https://www.naturalearthdata.com/',
     },
