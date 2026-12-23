@@ -22,13 +22,13 @@ Los vectores son adecuados para logotipos, iconos, diagramas y texto. No lo son 
 
 ## Cómo las trata Universal Images
 
-Universal Images trabaja con imágenes rasterizadas. Cuando añade un SVG, la aplicación lo dibuja una vez en píxeles para poder recortarlo, redimensionarlo y convertirlo como cualquier otra imagen. El resultado es una imagen rasterizada, así que elija el tamaño que necesita antes de exportar. Si necesita un logotipo en varios tamaños, conserve el SVG original y exporte cada tamaño a partir de él, en lugar de ampliar una exportación pequeña.
+Universal Images trabaja con imágenes rasterizadas. Cuando añades un SVG, la aplicación lo dibuja una vez en píxeles para poder recortarlo, redimensionarlo y convertirlo como cualquier otra imagen. El resultado es una imagen rasterizada, así que elige el tamaño que necesitas antes de exportar. Si necesitas un logotipo en varios tamaños, conserva el SVG original y exporta cada tamaño a partir de él, en lugar de ampliar una exportación pequeña.
 
 ## Una regla útil
 
-- Reduzca el tamaño sin reparos. Reducir una imagen rasterizada suele dar buen resultado.
-- Evite ampliar las imágenes rasterizadas por encima de su tamaño original. La aplicación puede hacerlo, pero no puede añadir detalle real.
-- Si tiene un original vectorial, consérvelo. Es la copia maestra.`,
+- Reduce el tamaño sin reparos. Reducir una imagen rasterizada suele dar buen resultado.
+- Evita ampliar las imágenes rasterizadas por encima de su tamaño original. La aplicación puede hacerlo, pero no puede añadir detalle real.
+- Si tienes un original vectorial, consérvalo. Es la copia maestra.`,
   },
   {
     id: 'image-formats',
@@ -48,19 +48,19 @@ Universal Images trabaja con imágenes rasterizadas. Cuando añade un SVG, la ap
 
 ## Qué puede abrir y guardar Universal Images
 
-La aplicación abre JPEG, PNG, WebP, AVIF, HEIC, GIF y SVG. Guarda en JPEG, PNG, WebP o AVIF. AVIF solo se ofrece cuando el dispositivo que está usando puede crearlo.
+La aplicación abre JPEG, PNG, WebP, AVIF, HEIC, GIF y SVG. Guarda en JPEG, PNG, WebP o AVIF. AVIF solo se ofrece cuando el dispositivo que estás usando puede crearlo.
 
 Las fotos HEIC se convierten en un JPEG de alta calidad al abrirlas, para que el resto de la aplicación pueda trabajar con ellas. Un GIF animado se convierte en una sola imagen fija.
 
 ## ¿Cuál conviene elegir?
 
 - **Compartir una foto con cualquiera, en cualquier lugar:** JPEG.
-- **Una foto para su propio sitio web:** WebP, o AVIF si su sitio lo admite.
+- **Una foto para tu propio sitio web:** WebP, o AVIF si tu sitio lo admite.
 - **Un logotipo, una captura de pantalla o cualquier cosa con texto:** PNG.
 - **Un recorte con fondo transparente:** PNG o WebP. JPEG no puede guardar transparencia.
-- **Una foto de iPhone que alguien no puede abrir:** conviértala a JPEG.
+- **Una foto de iPhone que alguien no puede abrir:** conviértela a JPEG.
 
-La aplicación muestra una estimación del tamaño del archivo mientras cambia el formato y la calidad, así que merece la pena probar dos o tres opciones y compararlas.`,
+La aplicación muestra una estimación del tamaño del archivo mientras cambias el formato y la calidad, así que merece la pena probar dos o tres opciones y compararlas.`,
   },
   {
     id: 'pixels-resolution-dpi',
@@ -79,18 +79,18 @@ DPI, o PPI, significa puntos o píxeles por pulgada. Es una nota guardada en alg
 
 En una pantalla, el ajuste de DPI se ignora. Una pantalla simplemente muestra píxeles.
 
-## Cómo calcular el tamaño que necesita
+## Cómo calcular el tamaño que necesitas
 
-Para imprimir, una pauta habitual es de unos 300 píxeles por pulgada para fotos que se ven de cerca, y menos para cosas que se ven a distancia, como los carteles. Para calcular los píxeles que necesita, multiplique el tamaño de impresión en pulgadas por los píxeles por pulgada. Una pulgada equivale a 2,54 cm.
+Para imprimir, una pauta habitual es de unos 300 píxeles por pulgada para fotos que se ven de cerca, y menos para cosas que se ven a distancia, como los carteles. Para calcular los píxeles que necesitas, multiplica el tamaño de impresión en pulgadas por los píxeles por pulgada. Una pulgada equivale a 2,54 cm.
 
 1. Una foto de 6 por 4 pulgadas a 300 píxeles por pulgada necesita 1800 por 1200 píxeles.
 2. Una página A4 mide unas 8,3 por 11,7 pulgadas, así que a 300 píxeles por pulgada necesita aproximadamente 2480 por 3508 píxeles.
 
-Para pantallas y la web, piense en el espacio que ocupará la imagen. Una imagen que se muestra con 800 píxeles de ancho en una página web rara vez necesita más del doble para verse nítida en pantallas de alta densidad. Cualquier tamaño mayor solo hace que la página tarde más en cargarse.
+Para pantallas y la web, piensa en el espacio que ocupará la imagen. Una imagen que se muestra con 800 píxeles de ancho en una página web rara vez necesita más del doble para verse nítida en pantallas de alta densidad. Cualquier tamaño mayor solo hace que la página tarde más en cargarse.
 
 ## Relación de aspecto
 
-La relación de aspecto es la forma de la imagen: el ancho en comparación con el alto, como 16:9 o 1:1. Si cambia el ancho y el alto en proporciones distintas, la imagen se aplasta o se estira. Universal Images mantiene la relación bloqueada salvo que usted elija lo contrario, y sus ajustes predefinidos para redes sociales recortan la imagen a la forma de cada plataforma en lugar de deformarla.`,
+La relación de aspecto es la forma de la imagen: el ancho en comparación con el alto, como 16:9 o 1:1. Si cambias el ancho y el alto en proporciones distintas, la imagen se aplasta o se estira. Universal Images mantiene la relación bloqueada salvo que elijas lo contrario, y sus ajustes predefinidos para redes sociales recortan la imagen a la forma de cada plataforma en lugar de deformarla.`,
   },
   {
     id: 'what-compression-does',
@@ -109,7 +109,7 @@ La compresión con pérdida va más allá y descarta información que difícilme
 
 ## El control de calidad
 
-Cuando guarda en JPEG, WebP o AVIF, el control de calidad determina cuánto puede descartar el codificador. Una calidad más alta significa un archivo más grande que conserva más detalle. Una calidad más baja significa un archivo más pequeño y, llegado un punto, problemas visibles:
+Cuando guardas en JPEG, WebP o AVIF, el control de calidad determina cuánto puede descartar el codificador. Una calidad más alta significa un archivo más grande que conserva más detalle. Una calidad más baja significa un archivo más pequeño y, llegado un punto, problemas visibles:
 
 - cuadrados pixelados en zonas lisas, como el cielo
 - detalles finos emborronados, como el pelo o la hierba
@@ -119,46 +119,46 @@ La relación no es uniforme. Bajar desde lo más alto de la escala suele ahorrar
 
 ## Consejos prácticos
 
-- **Primero, cambie el tamaño.** Reducir las dimensiones en píxeles a lo que realmente necesita suele ahorrar mucho más que bajar la calidad.
-- **Fíjese en la estimación.** Universal Images actualiza el tamaño de archivo previsto mientras mueve el control. Mire la vista previa y busque el ajuste más bajo que le satisfaga.
-- **Evite guardar una y otra vez.** Cada guardado con pérdida descarta un poco más. Si necesita hacer más cambios, vuelva al original en lugar de volver a editar una copia ya comprimida.`,
+- **Primero, cambia el tamaño.** Reducir las dimensiones en píxeles a lo que realmente necesitas suele ahorrar mucho más que bajar la calidad.
+- **Fíjate en la estimación.** Universal Images actualiza el tamaño de archivo previsto mientras mueves el control. Mira la vista previa y busca el ajuste más bajo que te satisfaga.
+- **Evita guardar una y otra vez.** Cada guardado con pérdida descarta un poco más. Si necesitas hacer más cambios, vuelve al original en lugar de volver a editar una copia ya comprimida.`,
   },
   {
     id: 'how-universal-images-works',
     title: 'Cómo funciona Universal Images',
     summary: 'Dónde se hace el trabajo, qué hacen las herramientas de IA y cuáles son sus límites.',
     group: 'Cómo funciona',
-    body: `Universal Images hace todo el trabajo con las imágenes en su propio dispositivo. No hay ningún servidor de procesamiento. Cuando añade una imagen, la aplicación lee el archivo y todos los pasos posteriores se hacen en la propia aplicación.
+    body: `Universal Images hace todo el trabajo con las imágenes en tu propio dispositivo. No hay ningún servidor de procesamiento. Cuando añades una imagen, la aplicación lee el archivo y todos los pasos posteriores se hacen en la propia aplicación.
 
 ## Redimensionar y convertir
 
-La aplicación dibuja su imagen en un lienzo interno al tamaño que elija y después la guarda en el formato y la calidad que indique. Cuando reduce mucho una imagen, lo hace en varios pasos, reduciéndola a la mitad cada vez en lugar de hacerlo de una sola vez, lo que evita los bordes dentados y parpadeantes que puede producir una única reducción grande.
+La aplicación dibuja tu imagen en un lienzo interno al tamaño que elijas y después la guarda en el formato y la calidad que indiques. Cuando reduce mucho una imagen, lo hace en varios pasos, reduciéndola a la mitad cada vez en lugar de hacerlo de una sola vez, lo que evita los bordes dentados y parpadeantes que puede producir una única reducción grande.
 
-El recorte funciona de la misma manera: solo se dibuja en la nueva imagen la parte que queda dentro del recorte. Los ajustes predefinidos para redes sociales recortan y dimensionan la imagen según la forma de cada plataforma, y puede arrastrar para elegir qué queda dentro del encuadre.
+El recorte funciona de la misma manera: solo se dibuja en la nueva imagen la parte que queda dentro del recorte. Los ajustes predefinidos para redes sociales recortan y dimensionan la imagen según la forma de cada plataforma, y puedes arrastrar para elegir qué queda dentro del encuadre.
 
-La exportación por lotes aplica el formato y el tamaño elegidos a todas las imágenes que haya añadido y las descarga juntas en un solo archivo ZIP.
+La exportación por lotes aplica el formato y el tamaño elegidos a todas las imágenes que hayas añadido y las descarga juntas en un solo archivo ZIP.
 
 ## Quitar el fondo
 
-Quitar el fondo usa un modelo de IA que separa el sujeto de su fondo. El modelo se ejecuta en su dispositivo. La primera vez que lo use, es posible que la aplicación tenga que descargar el modelo, que es grande y que después se queda guardado en su dispositivo para que los usos posteriores sean más rápidos. Esa descarga es el propio modelo, el mismo para todo el mundo; su imagen no se envía a ningún sitio.
+Quitar el fondo usa un modelo de IA que separa el sujeto de su fondo. El modelo se ejecuta en tu dispositivo. La primera vez que lo uses, es posible que la aplicación tenga que descargar el modelo, que es grande y que después se queda guardado en tu dispositivo para que los usos posteriores sean más rápidos. Esa descarga es el propio modelo, el mismo para todo el mundo; tu imagen no se envía a ningún sitio.
 
-Funciona mejor con un sujeto claro sobre un fondo bien diferenciado. El pelo fino, el cristal y las escenas recargadas pueden confundirlo, así que revise los bordes antes de usar el resultado.
+Funciona mejor con un sujeto claro sobre un fondo bien diferenciado. El pelo fino, el cristal y las escenas recargadas pueden confundirlo, así que revisa los bordes antes de usar el resultado.
 
 ## Difuminar caras
 
-Difuminar caras usa un pequeño modelo de detección de caras, que también se ejecuta en su dispositivo, para encontrar las caras y después difuminarlas o pixelarlas. Puede activar o desactivar cada cara por separado y cambiar la intensidad.
+Difuminar caras usa un pequeño modelo de detección de caras, que también se ejecuta en tu dispositivo, para encontrar las caras y después difuminarlas o pixelarlas. Puedes activar o desactivar cada cara por separado y cambiar la intensidad.
 
-La detección automática es una ayuda, no una garantía. Puede pasar por alto caras pequeñas, lejanas, de espaldas o parcialmente ocultas. Revise siempre el resultado antes de compartirlo y use un ajuste fuerte: un difuminado ligero o unos píxeles grandes y suaves pueden dejar una cara reconocible.
+La detección automática es una ayuda, no una garantía. Puede pasar por alto caras pequeñas, lejanas, de espaldas o parcialmente ocultas. Revisa siempre el resultado antes de compartirlo y usa un ajuste fuerte: un difuminado ligero o unos píxeles grandes y suaves pueden dejar una cara reconocible.
 
 ## Tapar con recuadros
 
-Tapar dibuja recuadros opacos sobre la imagen: arrastre para tapar algo, o toque para colocar un recuadro y después muévalo o cambie su tamaño. Sirve para un nombre, una matrícula, una pantalla o una cara que la detección no encontró. Elija el color del recuadro en la sección «Tapar zonas».
+Tapar dibuja recuadros opacos sobre la imagen: arrastra para tapar algo, o toca para colocar un recuadro y después muévelo o cambia su tamaño. Sirve para un nombre, una matrícula, una pantalla o una cara que la detección no encontró. Elige el color del recuadro en la sección «Tapar zonas».
 
-Mientras edita, los recuadros quedan por encima y aún se pueden mover; el original no cambia. La imagen que descarga o pone en un collage los lleva pintados en sus píxeles, así que nada de lo que hay debajo se puede recuperar de ese archivo. Un archivo de copia de seguridad de Universal Images es distinto: conserva el original con los recuadros todavía movibles, así que comparta solo la imagen descargada.
+Mientras editas, los recuadros quedan por encima y aún se pueden mover; el original no cambia. La imagen que descargas o pones en un collage los lleva pintados en sus píxeles, así que nada de lo que hay debajo se puede recuperar de ese archivo. Un archivo de copia de seguridad de Universal Images es distinto: conserva el original con los recuadros todavía movibles, así que comparte solo la imagen descargada.
 
 ## Collages
 
-La herramienta de collage coloca varias fotos una al lado de otra, apiladas o en cuadrícula, con espaciado, esquinas y fondo ajustables. Puede descargar el collage o volver a añadirlo a sus imágenes para redimensionarlo o convertirlo.
+La herramienta de collage coloca varias fotos una al lado de otra, apiladas o en cuadrícula, con espaciado, esquinas y fondo ajustables. Puedes descargar el collage o volver a añadirlo a tus imágenes para redimensionarlo o convertirlo.
 
 ## Trabajar sin conexión
 
@@ -182,9 +182,9 @@ Gran parte de esto se conserva cuando una foto se envía por correo electrónico
 
 ## Ver lo que contiene una foto
 
-Universal Images puede mostrarle los metadatos de una foto y resaltar las partes que apuntan a una persona, un lugar o un dispositivo. Si la foto tiene coordenadas GPS, la aplicación dibuja un pequeño mapa que muestra el país y en qué parte de él se hizo la foto.
+Universal Images puede mostrarte los metadatos de una foto y resaltar las partes que apuntan a una persona, un lugar o un dispositivo. Si la foto tiene coordenadas GPS, la aplicación dibuja un pequeño mapa que muestra el país y en qué parte de él se hizo la foto.
 
-Ese mapa se dibuja a partir de contornos de países que vienen con la aplicación, así que mostrarlo no le dice a nadie dónde se hizo la foto. Si quiere más detalle, hay un botón para acercarse a la provincia o región y a la localidad más cercana. Al pulsarlo se carga un archivo de límites de ese país concreto. En la versión web de la aplicación, eso significa descargarlo del sitio web de Universal Images. La solicitud indica el país, pero no incluye ninguna coordenada, y solo se produce cuando pulsa el botón. La aplicación nunca busca una dirección postal.
+Ese mapa se dibuja a partir de contornos de países que vienen con la aplicación, así que mostrarlo no le dice a nadie dónde se hizo la foto. Si quieres más detalle, hay un botón para acercarse a la provincia o región y a la localidad más cercana. Al pulsarlo se carga un archivo de límites de ese país concreto. En la versión web de la aplicación, eso significa descargarlo del sitio web de Universal Images. La solicitud indica el país, pero no incluye ninguna coordenada, y solo se produce cuando pulsas el botón. La aplicación nunca busca una dirección postal.
 
 ## Borrar los metadatos
 
@@ -193,29 +193,29 @@ Hay dos formas de obtener una copia limpia:
 - **Borrar los metadatos**, en el panel de metadatos, borra los metadatos de los archivos JPEG, PNG y WebP sin volver a comprimir la imagen, así que la calidad no se ve afectada. Se conserva la información de color necesaria para mostrar la imagen correctamente.
 - **Cualquier exportación** desde la aplicación es una imagen creada de nuevo. Redimensionar, convertir, recortar o simplemente descargar a través de la aplicación produce un archivo que no lleva los datos EXIF del original, incluida su ubicación.
 
-Hay una excepción que conviene conocer: la copia de seguridad de Guardar en el ordenador conserva a propósito su imagen original para que pueda seguir editándola más adelante. Si el original tenía datos de ubicación, la copia de seguridad también los tiene. Borre antes los metadatos si eso le importa.`,
+Hay una excepción que conviene conocer: la copia de seguridad de Guardar en el ordenador conserva a propósito tu imagen original para que puedas seguir editándola más adelante. Si el original tenía datos de ubicación, la copia de seguridad también los tiene. Borra antes los metadatos si eso te importa.`,
   },
   {
     id: 'what-leaves-your-device',
-    title: 'Lo que sale de su dispositivo',
-    summary: 'Exactamente qué se queda en su dispositivo, y las pocas cosas que se envían a internet.',
+    title: 'Lo que sale de tu dispositivo',
+    summary: 'Exactamente qué se queda en tu dispositivo, y las pocas cosas que se envían a internet.',
     group: 'Privacidad y seguridad',
-    body: `Universal Images está diseñado para que sus imágenes se queden con usted. Esto es exactamente lo que ocurre.
+    body: `Universal Images está diseñado para que tus imágenes se queden contigo. Esto es exactamente lo que ocurre.
 
-## Se queda en su dispositivo
+## Se queda en tu dispositivo
 
-- **Sus imágenes.** Abrir, recortar, redimensionar, convertir, borrar metadatos, crear collages, quitar fondos y difuminar caras se hace todo en su dispositivo. Sus imágenes no se suben para procesarlas.
-- **Descargas y copias de seguridad.** Descargar guarda el resultado en su dispositivo. Guardar en el ordenador crea un archivo de copia de seguridad que conserva usted mismo.
+- **Tus imágenes.** Abrir, recortar, redimensionar, convertir, borrar metadatos, crear collages, quitar fondos y difuminar caras se hace todo en tu dispositivo. Tus imágenes no se suben para procesarlas.
+- **Descargas y copias de seguridad.** Descargar guarda el resultado en tu dispositivo. Guardar en el ordenador crea un archivo de copia de seguridad que conservas tú mismo.
 
 ## Descargas que no son subidas
 
-La primera vez que use la eliminación de fondo o el difuminado de caras, es posible que la aplicación tenga que descargar el modelo de IA que necesita desde una red de distribución de contenidos. El modelo es un archivo fijo, el mismo para todo el mundo. Esos servidores ven una solicitud normal desde su conexión, como en cualquier descarga, pero no reciben su imagen. La imagen la procesa el modelo en su dispositivo.
+La primera vez que uses la eliminación de fondo o el difuminado de caras, es posible que la aplicación tenga que descargar el modelo de IA que necesita desde una red de distribución de contenidos. El modelo es un archivo fijo, el mismo para todo el mundo. Esos servidores ven una solicitud normal desde tu conexión, como en cualquier descarga, pero no reciben tu imagen. La imagen la procesa el modelo en tu dispositivo.
 
-Si acerca el mapa de ubicación al nivel de provincia o región, la versión web de la aplicación descarga el archivo de límites de un país desde el sitio web de Universal Images. Esa solicitud indica el país, no las coordenadas de la foto.
+Si acercas el mapa de ubicación al nivel de provincia o región, la versión web de la aplicación descarga el archivo de límites de un país desde el sitio web de Universal Images. Esa solicitud indica el país, no las coordenadas de la foto.
 
 ## Lo que envían todas las aplicaciones Universal
 
-No hay una cuenta propia ni recuento de uso: la aplicación no nos dice cuándo la abre ni lo que hace en ella. Si ya ha iniciado sesión en UNI·SIM (en el teléfono, a través de otra de nuestras apps), la aplicación lo reconoce: sus ajustes comunes a todo el conjunto, como el esquema de colores y el idioma, le acompañan, y los ajustes de Ajustar esta app y el nombre con el que prefiere que le llamen se guardan en esa cuenta. La app del teléfono no tiene inicio de sesión propio; en el sitio web, Ajustar esta app ofrece un discreto inicio de sesión. Nada de lo que envía incluye nada sobre sus imágenes: ni sus nombres, ni sus tamaños, ni su contenido.
+No hay una cuenta propia ni recuento de uso: la aplicación no nos dice cuándo la abres ni lo que haces en ella. Si ya has iniciado sesión en UNI·SIM (en el teléfono, a través de otra de nuestras apps), la aplicación lo reconoce: tus ajustes comunes a todo el conjunto, como el esquema de colores y el idioma, te acompañan, y los ajustes de Ajustar esta app y el nombre con el que prefieres que te llamen se guardan en esa cuenta. La app del teléfono no tiene inicio de sesión propio; en el sitio web, Ajustar esta app ofrece un discreto inicio de sesión. Nada de lo que envía incluye nada sobre tus imágenes: ni sus nombres, ni sus tamaños, ni su contenido.
 
 La aplicación no incluye analítica, seguimiento ni publicidad de terceros.`,
   },

@@ -22,18 +22,18 @@ Vektoren eignen sich für Logos, Symbole, Diagramme und Text. Für Fotos eignen 
 
 ## Wie Universal Images damit umgeht
 
-Universal Images arbeitet mit Rasterbildern. Wenn Sie eine SVG-Datei hinzufügen, zeichnet die App sie einmal in Pixel um, damit sie sich wie jedes andere Bild zuschneiden, skalieren und umwandeln lässt. Das Ergebnis ist ein Rasterbild. Wählen Sie die benötigte Größe also vor dem Export. Wenn Sie ein Logo in mehreren Größen brauchen, behalten Sie die ursprüngliche SVG-Datei und exportieren Sie jede Größe daraus, statt einen kleinen Export zu vergrößern.
+Universal Images arbeitet mit Rasterbildern. Wenn du eine SVG-Datei hinzufügst, zeichnet die App sie einmal in Pixel um, damit sie sich wie jedes andere Bild zuschneiden, skalieren und umwandeln lässt. Das Ergebnis ist ein Rasterbild. Wähle die benötigte Größe also vor dem Export. Wenn du ein Logo in mehreren Größen brauchst, behalte die ursprüngliche SVG-Datei und exportiere jede Größe daraus, statt einen kleinen Export zu vergrößern.
 
 ## Eine nützliche Regel
 
-- Verkleinern Sie nach Belieben. Ein verkleinertes Rasterbild sieht meist gut aus.
-- Vergrößern Sie Rasterbilder möglichst nicht über ihre ursprüngliche Größe hinaus. Die App kann das zwar, echte Details kann sie aber nicht hinzufügen.
-- Wenn Sie ein Vektororiginal haben, behalten Sie es. Es ist die Vorlage für alles Weitere.`,
+- Verkleinere nach Belieben. Ein verkleinertes Rasterbild sieht meist gut aus.
+- Vergrößere Rasterbilder möglichst nicht über ihre ursprüngliche Größe hinaus. Die App kann das zwar, echte Details kann sie aber nicht hinzufügen.
+- Wenn du ein Vektororiginal hast, behalte es. Es ist die Vorlage für alles Weitere.`,
   },
   {
     id: 'image-formats',
     title: 'JPEG, PNG, WebP, AVIF und HEIC: Welches Format wofür?',
-    summary: 'Was jedes Format gut kann, und welches Sie beim Speichern wählen sollten.',
+    summary: 'Was jedes Format gut kann, und welches du beim Speichern wählen solltest.',
     group: 'Die Grundlagen',
     body: `Bildformate sind verschiedene Arten, Pixel in eine Datei zu packen. Jedes wägt anders ab zwischen Dateigröße, Qualität, Transparenz und wie breit es unterstützt wird.
 
@@ -48,19 +48,19 @@ Universal Images arbeitet mit Rasterbildern. Wenn Sie eine SVG-Datei hinzufügen
 
 ## Was Universal Images öffnen und speichern kann
 
-Die App öffnet JPEG, PNG, WebP, AVIF, HEIC, GIF und SVG. Sie speichert als JPEG, PNG, WebP oder AVIF. AVIF wird nur angeboten, wenn Ihr Gerät es erstellen kann.
+Die App öffnet JPEG, PNG, WebP, AVIF, HEIC, GIF und SVG. Sie speichert als JPEG, PNG, WebP oder AVIF. AVIF wird nur angeboten, wenn dein Gerät es erstellen kann.
 
 HEIC-Fotos werden beim Öffnen in ein JPEG hoher Qualität umgewandelt, damit der Rest der App mit ihnen arbeiten kann. Aus einem animierten GIF wird ein einzelnes Standbild.
 
-## Was sollten Sie wählen?
+## Was solltest du wählen?
 
-- **Ein Foto, das Sie mit irgendwem irgendwo teilen:** JPEG.
-- **Ein Foto für Ihre eigene Website:** WebP, oder AVIF, wenn Ihre Website es unterstützt.
+- **Ein Foto, das du mit irgendwem irgendwo teilst:** JPEG.
+- **Ein Foto für deine eigene Website:** WebP, oder AVIF, wenn deine Website es unterstützt.
 - **Ein Logo, ein Bildschirmfoto oder alles mit Text:** PNG.
 - **Ein Freisteller mit transparentem Hintergrund:** PNG oder WebP. JPEG kann keine Transparenz speichern.
 - **Ein iPhone-Foto, das jemand nicht öffnen kann:** in JPEG umwandeln.
 
-Die App zeigt eine Schätzung der Dateigröße an, während Sie Format und Qualität ändern. Es lohnt sich also, zwei oder drei Möglichkeiten auszuprobieren und zu vergleichen.`,
+Die App zeigt eine Schätzung der Dateigröße an, während du Format und Qualität änderst. Es lohnt sich also, zwei oder drei Möglichkeiten auszuprobieren und zu vergleichen.`,
   },
   {
     id: 'pixels-resolution-dpi',
@@ -71,7 +71,7 @@ Die App zeigt eine Schätzung der Dateigröße an, während Sie Format und Quali
 
 ## Entscheidend sind die Pixelmaße
 
-Die wichtigste Angabe zu einem digitalen Bild sind seine Pixelmaße: wie viele Pixel breit und wie viele hoch, zum Beispiel 1920 mal 1080. Diese Zahl sagt Ihnen, wie viele Details das Bild enthält. Universal Images zeigt Pixelmaße an und arbeitet damit.
+Die wichtigste Angabe zu einem digitalen Bild sind seine Pixelmaße: wie viele Pixel breit und wie viele hoch, zum Beispiel 1920 mal 1080. Diese Zahl sagt dir, wie viele Details das Bild enthält. Universal Images zeigt Pixelmaße an und arbeitet damit.
 
 ## DPI ist nur eine Anweisung für den Druck
 
@@ -81,16 +81,16 @@ Auf dem Bildschirm wird die DPI-Angabe ignoriert. Ein Bildschirm zeigt einfach P
 
 ## Die benötigte Größe berechnen
 
-Für den Druck gilt als gängige Richtlinie etwa 300 Pixel pro Zoll bei Fotos, die man aus der Nähe betrachtet, und weniger bei Dingen, die man aus der Entfernung sieht, etwa Plakaten. Um die nötigen Pixel zu berechnen, multiplizieren Sie die Druckgröße in Zoll mit den Pixeln pro Zoll. Ein Zoll sind 2,54 cm.
+Für den Druck gilt als gängige Richtlinie etwa 300 Pixel pro Zoll bei Fotos, die man aus der Nähe betrachtet, und weniger bei Dingen, die man aus der Entfernung sieht, etwa Plakaten. Um die nötigen Pixel zu berechnen, multipliziere die Druckgröße in Zoll mit den Pixeln pro Zoll. Ein Zoll sind 2,54 cm.
 
 1. Ein Foto von 6 mal 4 Zoll braucht bei 300 Pixeln pro Zoll 1800 mal 1200 Pixel.
 2. Eine A4-Seite misst etwa 8,3 mal 11,7 Zoll und braucht bei 300 Pixeln pro Zoll also ungefähr 2480 mal 3508 Pixel.
 
-Für Bildschirme und das Web überlegen Sie, wie viel Platz das Bild einnehmen wird. Ein Bild, das auf einer Webseite 800 Pixel breit angezeigt wird, braucht selten mehr als etwa das Doppelte, um auf Bildschirmen mit hoher Pixeldichte scharf zu bleiben. Alles darüber macht die Seite nur langsamer.
+Für Bildschirme und das Web überlege dir, wie viel Platz das Bild einnehmen wird. Ein Bild, das auf einer Webseite 800 Pixel breit angezeigt wird, braucht selten mehr als etwa das Doppelte, um auf Bildschirmen mit hoher Pixeldichte scharf zu bleiben. Alles darüber macht die Seite nur langsamer.
 
 ## Seitenverhältnis
 
-Das Seitenverhältnis ist die Form des Bildes: die Breite im Vergleich zur Höhe, etwa 16:9 oder 1:1. Wenn Sie Breite und Höhe unterschiedlich stark ändern, wird das Bild gestaucht oder gedehnt. Universal Images hält das Verhältnis fest, sofern Sie nichts anderes wählen, und seine Vorlagen für soziale Medien schneiden das Bild auf die Form der jeweiligen Plattform zu, statt es zu verzerren.`,
+Das Seitenverhältnis ist die Form des Bildes: die Breite im Vergleich zur Höhe, etwa 16:9 oder 1:1. Wenn du Breite und Höhe unterschiedlich stark änderst, wird das Bild gestaucht oder gedehnt. Universal Images hält das Verhältnis fest, sofern du nichts anderes wählst, und seine Vorlagen für soziale Medien schneiden das Bild auf die Form der jeweiligen Plattform zu, statt es zu verzerren.`,
   },
   {
     id: 'what-compression-does',
@@ -109,7 +109,7 @@ Verlustbehaftete Komprimierung geht weiter und wirft Informationen weg, die Mens
 
 ## Der Qualitätsregler
 
-Wenn Sie als JPEG, WebP oder AVIF speichern, legt der Qualitätsregler fest, wie viel der Encoder verwerfen darf. Höhere Qualität bedeutet eine größere Datei, in der mehr Details erhalten bleiben. Niedrigere Qualität bedeutet eine kleinere Datei und irgendwann sichtbare Probleme:
+Wenn du als JPEG, WebP oder AVIF speicherst, legt der Qualitätsregler fest, wie viel der Encoder verwerfen darf. Höhere Qualität bedeutet eine größere Datei, in der mehr Details erhalten bleiben. Niedrigere Qualität bedeutet eine kleinere Datei und irgendwann sichtbare Probleme:
 
 - klötzchenartige Quadrate in gleichmäßigen Flächen wie dem Himmel
 - verwaschene feine Details, etwa bei Haaren oder Gras
@@ -119,46 +119,46 @@ Der Zusammenhang ist nicht gleichmäßig. Ein Schritt nach unten ganz oben auf d
 
 ## Praktische Tipps
 
-- **Zuerst skalieren.** Die Pixelmaße auf das zu verkleinern, was Sie wirklich brauchen, spart meist weit mehr, als die Qualität zu senken.
-- **Achten Sie auf die Schätzung.** Universal Images aktualisiert die erwartete Dateigröße, während Sie den Regler bewegen. Sehen Sie sich die Vorschau an und suchen Sie dann die niedrigste Einstellung, mit der Sie zufrieden sind.
-- **Nicht immer wieder speichern.** Jedes verlustbehaftete Speichern verwirft ein wenig mehr. Wenn Sie weitere Änderungen vornehmen müssen, gehen Sie zurück zum Original, statt eine bereits komprimierte Kopie erneut zu bearbeiten.`,
+- **Zuerst skalieren.** Die Pixelmaße auf das zu verkleinern, was du wirklich brauchst, spart meist weit mehr, als die Qualität zu senken.
+- **Achte auf die Schätzung.** Universal Images aktualisiert die erwartete Dateigröße, während du den Regler bewegst. Sieh dir die Vorschau an und such dann die niedrigste Einstellung, mit der du zufrieden bist.
+- **Nicht immer wieder speichern.** Jedes verlustbehaftete Speichern verwirft ein wenig mehr. Wenn du weitere Änderungen vornehmen musst, geh zurück zum Original, statt eine bereits komprimierte Kopie erneut zu bearbeiten.`,
   },
   {
     id: 'how-universal-images-works',
     title: 'So funktioniert Universal Images',
     summary: 'Wo die Arbeit stattfindet, was die KI-Werkzeuge tun, und wo ihre Grenzen liegen.',
     group: 'So funktioniert es',
-    body: `Universal Images erledigt die gesamte Bildbearbeitung auf Ihrem eigenen Gerät. Es gibt keinen Server, der die Bilder verarbeitet. Wenn Sie ein Bild hinzufügen, liest die App die Datei, und jeder weitere Schritt geschieht in der App selbst.
+    body: `Universal Images erledigt die gesamte Bildbearbeitung auf deinem eigenen Gerät. Es gibt keinen Server, der die Bilder verarbeitet. Wenn du ein Bild hinzufügst, liest die App die Datei, und jeder weitere Schritt geschieht in der App selbst.
 
 ## Skalieren und umwandeln
 
-Die App zeichnet Ihr Bild in der gewählten Größe auf eine interne Leinwand und speichert es dann im gewählten Format und in der gewählten Qualität. Wenn sie ein Bild stark verkleinert, tut sie das in mehreren Halbierungsschritten statt auf einmal. So vermeidet sie die gezackten, flimmernden Kanten, die eine einzige große Verkleinerung erzeugen kann.
+Die App zeichnet dein Bild in der gewählten Größe auf eine interne Leinwand und speichert es dann im gewählten Format und in der gewählten Qualität. Wenn sie ein Bild stark verkleinert, tut sie das in mehreren Halbierungsschritten statt auf einmal. So vermeidet sie die gezackten, flimmernden Kanten, die eine einzige große Verkleinerung erzeugen kann.
 
-Zuschneiden funktioniert genauso: Nur der Teil innerhalb des Zuschnitts wird in das neue Bild gezeichnet. Die Vorlagen für soziale Medien schneiden das Bild zu und passen seine Größe an die Form der jeweiligen Plattform an, und Sie können es verschieben, um festzulegen, was im Bildausschnitt bleibt.
+Zuschneiden funktioniert genauso: Nur der Teil innerhalb des Zuschnitts wird in das neue Bild gezeichnet. Die Vorlagen für soziale Medien schneiden das Bild zu und passen seine Größe an die Form der jeweiligen Plattform an, und du kannst es verschieben, um festzulegen, was im Bildausschnitt bleibt.
 
-Der Stapelexport wendet Ihre gewählten Format- und Größeneinstellungen auf alle hinzugefügten Bilder an und lädt sie zusammen als eine ZIP-Datei herunter.
+Der Stapelexport wendet deine gewählten Format- und Größeneinstellungen auf alle hinzugefügten Bilder an und lädt sie zusammen als eine ZIP-Datei herunter.
 
 ## Hintergrund entfernen
 
-Hintergrund entfernen nutzt ein KI-Modell, das das Motiv von seinem Hintergrund trennt. Das Modell läuft auf Ihrem Gerät. Beim ersten Gebrauch muss die App das Modell unter Umständen herunterladen. Es ist groß und wird danach von Ihrem Gerät aufbewahrt, damit spätere Anwendungen schneller gehen. Dieser Download ist das Modell selbst, für alle dasselbe; Ihr Bild wird nirgendwohin gesendet.
+Hintergrund entfernen nutzt ein KI-Modell, das das Motiv von seinem Hintergrund trennt. Das Modell läuft auf deinem Gerät. Beim ersten Gebrauch muss die App das Modell unter Umständen herunterladen. Es ist groß und wird danach von deinem Gerät aufbewahrt, damit spätere Anwendungen schneller gehen. Dieser Download ist das Modell selbst, für alle dasselbe; dein Bild wird nirgendwohin gesendet.
 
-Am besten funktioniert es bei einem klaren Motiv vor einem deutlich abgesetzten Hintergrund. Feine Haare, Glas und unruhige Szenen können es verwirren. Prüfen Sie deshalb die Kanten, bevor Sie das Ergebnis verwenden.
+Am besten funktioniert es bei einem klaren Motiv vor einem deutlich abgesetzten Hintergrund. Feine Haare, Glas und unruhige Szenen können es verwirren. Prüfe deshalb die Kanten, bevor du das Ergebnis verwendest.
 
 ## Gesichter verwischen
 
-Gesichter verwischen nutzt ein kleines Modell zur Gesichtserkennung, das ebenfalls auf Ihrem Gerät läuft, um Gesichter zu finden und sie dann zu verwischen oder zu verpixeln. Sie können einzelne Gesichter ein- oder ausschalten und die Stärke ändern.
+Gesichter verwischen nutzt ein kleines Modell zur Gesichtserkennung, das ebenfalls auf deinem Gerät läuft, um Gesichter zu finden und sie dann zu verwischen oder zu verpixeln. Du kannst einzelne Gesichter ein- oder ausschalten und die Stärke ändern.
 
-Die automatische Erkennung ist eine Hilfe, keine Garantie. Sie kann Gesichter übersehen, die klein, weit entfernt, abgewandt oder teilweise verdeckt sind. Sehen Sie sich das Ergebnis vor dem Teilen immer an, und verwenden Sie eine starke Einstellung: Eine leichte Unschärfe oder große, weiche Pixel können ein Gesicht erkennbar lassen.
+Die automatische Erkennung ist eine Hilfe, keine Garantie. Sie kann Gesichter übersehen, die klein, weit entfernt, abgewandt oder teilweise verdeckt sind. Sieh dir das Ergebnis vor dem Teilen immer an, und verwende eine starke Einstellung: Eine leichte Unschärfe oder große, weiche Pixel können ein Gesicht erkennbar lassen.
 
 ## Bereiche mit Kästen abdecken
 
-Schwärzen legt deckende Kästen über das Bild: Ziehen Sie über eine Stelle, um sie abzudecken, oder tippen Sie, um einen Kasten abzulegen, den Sie dann verschieben oder in der Größe ändern. Das eignet sich für einen Namen, ein Kennzeichen, einen Bildschirm oder ein Gesicht, das die Erkennung übersehen hat. Die Kastenfarbe wählen Sie im Abschnitt „Bereiche schwärzen“.
+Schwärzen legt deckende Kästen über das Bild: Zieh über eine Stelle, um sie abzudecken, oder tippe, um einen Kasten abzulegen, den du dann verschiebst oder in der Größe änderst. Das eignet sich für einen Namen, ein Kennzeichen, einen Bildschirm oder ein Gesicht, das die Erkennung übersehen hat. Die Kastenfarbe wählst du im Abschnitt „Bereiche schwärzen“.
 
-Während Sie bearbeiten, liegen die Kästen obenauf und lassen sich noch verschieben; Ihr Original bleibt unverändert. Im heruntergeladenen Bild und in Collagen sind sie fest in die Pixel eingezeichnet, sodass sich darunter nichts wiederherstellen lässt. Eine Sicherungsdatei von Universal Images ist anders: Sie enthält das Original mit noch verschiebbaren Kästen. Teilen Sie daher nur das heruntergeladene Bild.
+Während du bearbeitest, liegen die Kästen obenauf und lassen sich noch verschieben; dein Original bleibt unverändert. Im heruntergeladenen Bild und in Collagen sind sie fest in die Pixel eingezeichnet, sodass sich darunter nichts wiederherstellen lässt. Eine Sicherungsdatei von Universal Images ist anders: Sie enthält das Original mit noch verschiebbaren Kästen. Teile daher nur das heruntergeladene Bild.
 
 ## Collagen
 
-Das Collagen-Werkzeug ordnet mehrere Fotos nebeneinander, übereinander oder in einem Raster an, mit einstellbaren Abständen, Ecken und Hintergrund. Sie können die Collage herunterladen oder sie wieder zu Ihren Bildern hinzufügen, um sie zu skalieren oder umzuwandeln.
+Das Collagen-Werkzeug ordnet mehrere Fotos nebeneinander, übereinander oder in einem Raster an, mit einstellbaren Abständen, Ecken und Hintergrund. Du kannst die Collage herunterladen oder sie wieder zu deinen Bildern hinzufügen, um sie zu skalieren oder umzuwandeln.
 
 ## Offline arbeiten
 
@@ -167,7 +167,7 @@ Skalieren, Zuschneiden, Umwandeln und das Lesen von Metadaten funktionieren ganz
   {
     id: 'photo-metadata-and-location',
     title: 'Foto-Metadaten und Standortdaten',
-    summary: 'Was ein Foto darüber verraten kann, wo und wann es aufgenommen wurde, und wie Sie das entfernen.',
+    summary: 'Was ein Foto darüber verraten kann, wo und wann es aufgenommen wurde, und wie du das entfernst.',
     group: 'Datenschutz und Sicherheit',
     body: `Die meisten Fotos enthalten mehr als nur das Bild. Kameras und Telefone schreiben zusätzliche Informationen in die Datei, die sogenannten Metadaten. Die verbreitetste Art heißt EXIF. Sie kann enthalten:
 
@@ -178,13 +178,13 @@ Skalieren, Zuschneiden, Umwandeln und das Lesen von Metadaten funktionieren ganz
 - **GPS-Koordinaten**, die zeigen, wo das Foto aufgenommen wurde, oft auf wenige Meter genau
 - ein kleines Vorschaubild, das das ursprüngliche Bild noch zeigen kann, nachdem das Hauptbild zugeschnitten oder bearbeitet wurde
 
-Vieles davon bleibt erhalten, wenn ein Foto per E-Mail oder als Datei verschickt wird. Manche Websites und Apps entfernen es beim Hochladen, viele aber nicht, und Sie können nicht immer erkennen, welche.
+Vieles davon bleibt erhalten, wenn ein Foto per E-Mail oder als Datei verschickt wird. Manche Websites und Apps entfernen es beim Hochladen, viele aber nicht, und du kannst nicht immer erkennen, welche.
 
 ## Sehen, was ein Foto enthält
 
-Universal Images kann Ihnen die Metadaten eines Fotos anzeigen und hebt die Teile hervor, die auf eine Person, einen Ort oder ein Gerät hinweisen. Enthält das Foto GPS-Koordinaten, zeichnet die App eine kleine Karte, die das Land zeigt und wo darin das Foto aufgenommen wurde.
+Universal Images kann dir die Metadaten eines Fotos anzeigen und hebt die Teile hervor, die auf eine Person, einen Ort oder ein Gerät hinweisen. Enthält das Foto GPS-Koordinaten, zeichnet die App eine kleine Karte, die das Land zeigt und wo darin das Foto aufgenommen wurde.
 
-Diese Karte wird aus Ländergrenzen gezeichnet, die mit der App mitgeliefert werden. Wenn sie angezeigt wird, erfährt also niemand, wo das Foto aufgenommen wurde. Wenn Sie mehr Details möchten, gibt es eine Schaltfläche, um auf die Region und den nächsten Ort heranzuzoomen. Ein Tippen darauf lädt eine Grenzdatei für dieses eine Land. In der Webversion der App bedeutet das, sie von der Website von Universal Images herunterzuladen. Die Anfrage nennt das Land, enthält aber keine Koordinaten, und sie geschieht nur, wenn Sie auf die Schaltfläche tippen. Die App schlägt nie eine Straßenadresse nach.
+Diese Karte wird aus Ländergrenzen gezeichnet, die mit der App mitgeliefert werden. Wenn sie angezeigt wird, erfährt also niemand, wo das Foto aufgenommen wurde. Wenn du mehr Details möchtest, gibt es eine Schaltfläche, um auf die Region und den nächsten Ort heranzuzoomen. Ein Tippen darauf lädt eine Grenzdatei für dieses eine Land. In der Webversion der App bedeutet das, sie von der Website von Universal Images herunterzuladen. Die Anfrage nennt das Land, enthält aber keine Koordinaten, und sie geschieht nur, wenn du auf die Schaltfläche tippst. Die App schlägt nie eine Straßenadresse nach.
 
 ## Metadaten entfernen
 
@@ -193,29 +193,29 @@ Es gibt zwei Wege zu einer bereinigten Kopie:
 - **Metadaten entfernen** im Metadaten-Bereich entfernt die Metadaten aus JPEG-, PNG- und WebP-Dateien, ohne das Bild neu zu komprimieren, die Bildqualität bleibt also unberührt. Farbinformationen, die für die korrekte Darstellung des Bildes nötig sind, bleiben erhalten.
 - **Jeder Export** aus der App ist ein neu erstelltes Bild. Skalieren, Umwandeln, Zuschneiden oder einfach das Herunterladen über die App ergibt eine Datei, die die EXIF-Daten des Originals nicht enthält, auch nicht den Standort.
 
-Eine Ausnahme sollten Sie kennen: Die Sicherung „Auf dem Computer“ behält absichtlich Ihr Originalbild, damit Sie später weiterbearbeiten können. Hatte das Original Standortdaten, hat die Sicherung sie auch. Entfernen Sie zuerst die Metadaten, wenn Ihnen das wichtig ist.`,
+Eine Ausnahme solltest du kennen: Die Sicherung „Auf dem Computer“ behält absichtlich dein Originalbild, damit du später weiterbearbeiten kannst. Hatte das Original Standortdaten, hat die Sicherung sie auch. Entferne zuerst die Metadaten, wenn dir das wichtig ist.`,
   },
   {
     id: 'what-leaves-your-device',
-    title: 'Was Ihr Gerät verlässt',
-    summary: 'Was genau auf Ihrem Gerät bleibt, und die wenigen Dinge, die online gehen.',
+    title: 'Was dein Gerät verlässt',
+    summary: 'Was genau auf deinem Gerät bleibt, und die wenigen Dinge, die online gehen.',
     group: 'Datenschutz und Sicherheit',
-    body: `Universal Images ist so gebaut, dass Ihre Bilder bei Ihnen bleiben. Hier steht genau, was passiert.
+    body: `Universal Images ist so gebaut, dass deine Bilder bei dir bleiben. Hier steht genau, was passiert.
 
-## Bleibt auf Ihrem Gerät
+## Bleibt auf deinem Gerät
 
-- **Ihre Bilder.** Öffnen, Zuschneiden, Skalieren, Umwandeln, Metadaten entfernen, Collagen erstellen, Hintergründe entfernen und Gesichter verwischen geschieht alles auf Ihrem Gerät. Ihre Bilder werden nicht zur Verarbeitung hochgeladen.
-- **Downloads und Sicherungen.** Herunterladen speichert das Ergebnis auf Ihrem Gerät. „Auf dem Computer“ erstellt eine Sicherungsdatei, die Sie selbst aufbewahren.
+- **Deine Bilder.** Öffnen, Zuschneiden, Skalieren, Umwandeln, Metadaten entfernen, Collagen erstellen, Hintergründe entfernen und Gesichter verwischen geschieht alles auf deinem Gerät. Deine Bilder werden nicht zur Verarbeitung hochgeladen.
+- **Downloads und Sicherungen.** Herunterladen speichert das Ergebnis auf deinem Gerät. „Auf dem Computer“ erstellt eine Sicherungsdatei, die du selbst aufbewahrst.
 
 ## Downloads, die keine Uploads sind
 
-Wenn Sie Hintergrund entfernen oder Gesichter verwischen zum ersten Mal verwenden, lädt die App das nötige KI-Modell unter Umständen aus einem Content Delivery Network herunter. Das Modell ist eine feste Datei, für alle dieselbe. Diese Server sehen, wie bei jedem Download, eine gewöhnliche Anfrage von Ihrer Verbindung, erhalten aber nicht Ihr Bild. Das Bild wird vom Modell auf Ihrem Gerät verarbeitet.
+Wenn du Hintergrund entfernen oder Gesichter verwischen zum ersten Mal verwendest, lädt die App das nötige KI-Modell unter Umständen aus einem Content Delivery Network herunter. Das Modell ist eine feste Datei, für alle dieselbe. Diese Server sehen, wie bei jedem Download, eine gewöhnliche Anfrage von deiner Verbindung, erhalten aber nicht dein Bild. Das Bild wird vom Modell auf deinem Gerät verarbeitet.
 
-Wenn Sie die Standortkarte bis auf Regionsebene heranzoomen, lädt die Webversion der App die Grenzdatei eines Landes von der Website von Universal Images herunter. Diese Anfrage nennt das Land, nicht die Koordinaten des Fotos.
+Wenn du die Standortkarte bis auf Regionsebene heranzoomst, lädt die Webversion der App die Grenzdatei eines Landes von der Website von Universal Images herunter. Diese Anfrage nennt das Land, nicht die Koordinaten des Fotos.
 
 ## Was jede Universal-App sendet
 
-Es gibt kein eigenes Konto und keine Nutzungszählung: Die App teilt uns weder mit, wann Sie sie öffnen, noch, was Sie darin tun. Sind Sie bereits bei UNI·SIM angemeldet (auf dem Telefon über eine andere unserer Apps), erkennt die App das: Ihre suiteweiten Einstellungen wie Farbschema und Sprache kommen mit, und die Einstellungen aus „Diese App anpassen“ sowie der Name, mit dem Sie angesprochen werden möchten, werden in diesem Konto gespeichert. Die Telefon-App hat keine eigene Anmeldung; auf der Website bietet „Diese App anpassen“ eine dezente Anmeldung an. Nichts, was sie sendet, enthält etwas über Ihre Bilder: weder ihre Namen noch ihre Größen oder Inhalte.
+Es gibt kein eigenes Konto und keine Nutzungszählung: Die App teilt uns weder mit, wann du sie öffnest, noch, was du darin tust. Bist du bereits bei UNI·SIM angemeldet (auf dem Telefon über eine andere unserer Apps), erkennt die App das: Deine suiteweiten Einstellungen wie Farbschema und Sprache kommen mit, und die Einstellungen aus „Diese App anpassen“ sowie der Name, mit dem du angesprochen werden möchtest, werden in diesem Konto gespeichert. Die Telefon-App hat keine eigene Anmeldung; auf der Website bietet „Diese App anpassen“ eine dezente Anmeldung an. Nichts, was sie sendet, enthält etwas über deine Bilder: weder ihre Namen noch ihre Größen oder Inhalte.
 
 Die App enthält keine Analyse-, Tracking- oder Werbedienste von Drittanbietern.`,
   },
