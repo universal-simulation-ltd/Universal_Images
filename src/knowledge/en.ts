@@ -190,7 +190,7 @@ That map is drawn from country outlines that come with the app, so showing it do
 
 There are two ways to get a clean copy:
 
-- **Strip metadata** in the metadata panel removes the metadata from JPEG, PNG and WebP files without re-compressing the picture, so the image quality is untouched. Colour information needed to display the picture correctly is kept.
+- **Scrub metadata** in the metadata panel removes the metadata from JPEG, PNG and WebP files without re-compressing the picture, so the image quality is untouched. Colour information needed to display the picture correctly is kept.
 - **Any export** from the app is a newly created image. Resizing, converting, cropping or simply downloading through the app produces a file that does not carry the original's EXIF data, including its location.
 
 One exception to know about: the Save to desktop backup deliberately keeps your original image so you can carry on editing later. If the original had location data, so does the backup. Strip the metadata first if that matters.`,
