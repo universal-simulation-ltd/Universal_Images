@@ -67,6 +67,10 @@ ok(
   /className="flex items-center gap-1"/.test(shortcuts),
   'the row is a plain flex at every width',
 )
+ok(
+  /u-tabs--dock[\s\S]{0,120}<EditShortcuts \/>/.test(read('src/App.tsx')),
+  'on the website at phone width they are in the dock, where the bar has no room for three',
+)
 // The label is the only thing that goes away on a phone, so everything the
 // label was saying has to be somewhere a screen reader can still reach it.
 ok(

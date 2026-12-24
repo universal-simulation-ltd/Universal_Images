@@ -119,7 +119,9 @@ export default function App() {
         productLogo={<ProductLogo />}
         productHomeHref={import.meta.env.BASE_URL}
         onHome={hasImages ? clearAll : undefined}
-        centre={hasImages ? <EditShortcuts /> : undefined}
+        // Below 768px the bar has no room for three buttons (the last one sat
+        // under Actions), so there they are in the dock at the foot.
+        centre={hasImages ? <div className="hidden md:block"><EditShortcuts /></div> : undefined}
         actions={<AppMenu />}
         // Tune this app ▸ Advanced ▸ Metadata (with an image selected) and the
         // knowledge base at Tune's foot (SDK 0.308.0; they were Actions ▸
@@ -185,9 +187,10 @@ export default function App() {
           above it). It used to be a small grid button in the filename row,
           the only way there. A second tap goes back to the editor. Hidden
           from 768px, where the list is the sidebar; the phone app keeps its
-          own button. */}
+          own button. The quick edits sit beside it, in the thumb's reach. */}
       {hasImages && !PHONE && (
         <div className="u-tabs u-tabs--dock md:hidden" role="group" aria-label={t('app.dock')}>
+          <EditShortcuts />
           <button
             type="button"
             className="u-tab"

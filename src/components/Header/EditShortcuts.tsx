@@ -16,12 +16,10 @@ import { useT } from '../../i18n'
 //
 // ⚠️ These used to be `hidden lg:flex`, which meant the iPhone app — where the
 // side panel is the whole screen and those two tools are furthest away — had no
-// shortcuts at all. They are on every width now, but they cannot simply drop
-// the breakpoint: at 390px the bar has roughly 160px of slack between the home
-// button and the Actions/profile cluster, and the two labelled buttons want
-// ~190px. So below `lg` the label is dropped and the button becomes a square
-// icon, which fits twice over. A third square (Redact, 2026-10-05) takes the
-// row to ~122px — still inside the 160.
+// shortcuts at all. They are on every width now; below `lg` the label is dropped
+// and the button is a square icon. On the website below 768px they are in the
+// dock at the foot, not the bar: three squares need 122px and the bar has about
+// 95 there, so the third sat under the Actions button (moved 2026-12-24).
 //
 // What the label was carrying has to survive that. It moves to `aria-label`
 // (so a screen reader still hears "Removing…" / "Restore bg" / "Faces · 3")

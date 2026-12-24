@@ -24,7 +24,7 @@ export default function LoadErrorNotice() {
       <div className="flex items-start gap-3">
         <span aria-hidden="true" className="mt-px">⚠</span>
         <div className="min-w-0 flex-1">
-          <p className="font-medium">
+          <p className="break-words font-medium">
             {errors.length === 1
               ? t('errors.open_named', { name: errors[0]!.name })
               : t.plural('errors.open_many', errors.length)}
@@ -32,7 +32,7 @@ export default function LoadErrorNotice() {
           {errors.length > 1 && (
             <ul className="mt-1 space-y-0.5 text-amber-800 dark:text-amber-300">
               {errors.map((e) => (
-                <li key={e.name} className="truncate" title={e.reason}>
+                <li key={e.name} className="break-words">
                   {t('errors.reason', { name: e.name, reason: e.reason })}
                 </li>
               ))}
