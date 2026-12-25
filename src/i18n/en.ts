@@ -36,6 +36,23 @@ const common = {
   transparent: 'Transparent',
 }
 
+const turn = {
+  title: 'Rotate and flip',
+  left: 'Rotate left',
+  right: 'Rotate right',
+  flip_h: 'Flip left to right',
+  flip_v: 'Flip top to bottom',
+  failed: 'Could not turn that picture: {message}',
+}
+
+const limit = {
+  title: 'File size limit',
+  off: 'No limit',
+  other: 'Other, in KB',
+  shrunk: 'Saved at {width} × {height} to fit.',
+  over: 'Can\'t get under {size}. This is as small as it goes.',
+}
+
 const app = {
   meta_title: 'Universal Images: resize and optimise, in your browser', // the tab's title
   meta_description: 'Universal Images: drag, resize and optimise images entirely in your browser. Free, open source, no uploads, no tracking.',
@@ -422,7 +439,7 @@ const errors = {
 }
 
 export const en = {
-  common, app, shortcuts, landing, grid, panel, crop, background, redact, faces,
+  common, turn, limit, app, shortcuts, landing, grid, panel, crop, background, redact, faces,
   social, output, collage, metadata, fields, map, backup, errors,
 }
 

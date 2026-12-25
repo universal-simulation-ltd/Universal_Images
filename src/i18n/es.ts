@@ -30,6 +30,21 @@ export const es: Messages = {
     orange: 'Naranja',
     transparent: 'Transparente',
   },
+  turn: {
+    title: 'Girar y voltear',
+    left: 'Girar a la izquierda',
+    right: 'Girar a la derecha',
+    flip_h: 'Voltear en horizontal',
+    flip_v: 'Voltear en vertical',
+    failed: 'No se pudo girar la imagen: {message}',
+  },
+  limit: {
+    title: 'Tamaño máximo',
+    off: 'Sin límite',
+    other: 'Otro, en KB',
+    shrunk: 'Se guarda a {width} × {height} para que quepa.',
+    over: 'No se puede bajar de {size}. No puede ser más pequeña.',
+  },
   app: {
     meta_title: 'Universal Images: cambia el tamaño y optimiza, en tu navegador',
     meta_description: 'Universal Images: arrastra imágenes, cambia su tamaño y optimízalas por completo en tu navegador. Gratis, de código abierto, sin subidas ni rastreo.',

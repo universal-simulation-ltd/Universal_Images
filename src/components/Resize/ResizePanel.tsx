@@ -15,6 +15,8 @@ import {
 } from '../../lib/imageResize'
 import { downloadBlob } from '../../lib/download'
 import { encodeBatch } from '../../lib/batchExport'
+import { encodeUnder, type Fitted } from '../../lib/fitSize'
+import type { TurnOp } from '../../lib/orient'
 import { groupedPresets } from '../../lib/socialPresets'
 import { PHONE } from '../../native/shell'
 import { DownloadIcon, Key, web } from '../Key'
@@ -36,6 +38,34 @@ import SocialCropOverlay from './SocialCropOverlay'
 import { RedactBoxesView, RedactEditor, viewFor } from './RedactLayer'
 import { REDACT_SWATCHES, redactSignature } from '../../lib/redact'
 import type { OutputFormat, PresetSize, RedactBox, ResizeTarget, SourceCrop, SourceImage } from '../../types/image'
+
+// What upload forms commonly ask for, in KB. 1 KB is 1,000 bytes here, so a
+// file made to fit is under the limit however the form counts.
+const LIMITS_KB = [100, 200, 500, 1000, 2000, 5000]
+
+// Each button's picture: an arrow round a corner, or two halves about a line.
+const TURNS: { op: TurnOp; label: MessageKey; path: string }[] = [
+  { op: 'left', label: 'turn.left', path: 'M4 9a8 8 0 1 1 1.5 8M4 4v5h5' },
+  { op: 'right', label: 'turn.right', path: 'M20 9a8 8 0 1 0-1.5 8M20 4v5h-5' },
+  { op: 'flipH', label: 'turn.flip_h', path: 'M12 3v18M8 8 3 17h5zM16 8l5 9h-5z' },
+  { op: 'flipV', label: 'turn.flip_v', path: 'M3 12h18M8 8l9-5v5zM8 16l9 5v-5z' }
+]
+
+/** The picture at these settings, kept under the file size limit if there is one. */
+async function encodeOutput(
+  image: HTMLImageElement,
+  cut: SourceCrop | null,
+  target: ResizeTarget,
+  width: number,
+  height: number,
+  bgFill: string | null,
+  redactions: RedactBox[]
+): Promise<Fitted> {
+  const encode = (w: number, h: number, quality: number) =>
+    processAndEncode(image, cut, w, h, target.format, quality, target.allowTransparency, bgFill, redactions)
+  if (!target.maxBytes) return { blob: await encode(width, height, target.quality), width, height, fits: true }
+  return encodeUnder({ encode, width, height, quality: target.quality, lossy: target.format !== 'image/png', maxBytes: target.maxBytes })
+}
 
 const FORMAT_LABEL: Record<OutputFormat, string> = {
   'image/jpeg': 'JPEG',
@@ -143,6 +173,10 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
     [images, selectedId]
   )
 
+  const turnImage = useImageStore((s) => s.turnImage)
+  const turning = useImageStore((s) => s.turning)
+
+  const [limitOpen, setLimitOpen] = useState(false)
   const [exporting, setExporting] = useState(false)
   const [batchExporting, setBatchExporting] = useState(false)
   // The images the last "Download all" could not save.
@@ -394,9 +428,9 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
     try {
       const { image, objectUrl } = await loadImage(selected.file)
       try {
-        const blob = await processAndEncode(image, effectiveCrop, target.width, target.height, target.format, target.quality, target.allowTransparency, bgFill, redactBoxes)
-        downloadBlob(blob, formatFilename(selected.name, target.width, target.height, target.format))
-        setLastResult({ bytes: blob.size, width: target.width, height: target.height })
+        const { blob, width, height } = await encodeOutput(image, effectiveCrop, target, target.width, target.height, bgFill, redactBoxes)
+        downloadBlob(blob, formatFilename(selected.name, width, height, target.format))
+        setLastResult({ bytes: blob.size, width, height })
       } finally {
         URL.revokeObjectURL(objectUrl)
       }
@@ -440,8 +474,8 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
           // it to that image in a batch, not to every image in the ZIP.
           const fillForImage = img.id === selected!.id ? bgFill : null
           // Each picture's own redaction boxes — never only the selected one's.
-          const blob = await processAndEncode(image, cropForImage, w, h, target.format, target.quality, target.allowTransparency, fillForImage, redactionsFor(img.id))
-          return { name: formatFilename(img.name, w, h, target.format), blob }
+          const out = await encodeOutput(image, cropForImage, target, w, h, fillForImage, redactionsFor(img.id))
+          return { name: formatFilename(img.name, out.width, out.height, target.format), blob: out.blob }
         } finally {
           URL.revokeObjectURL(objectUrl)
         }
@@ -849,6 +883,86 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   {t('panel.aspect', { ratio: t.dec(aspect, 3), pct: t.pct(Math.round(target.width / selected.width * 100)) })}
                 </div>
               </div>
+            )}
+          </div>
+
+          {/* Rotate and flip */}
+          <div>
+            <h2 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-2">{t('turn.title')}</h2>
+            <div className="grid grid-cols-4 gap-2">
+              {TURNS.map(({ op, label, path }) => (
+                <button
+                  key={op}
+                  type="button"
+                  disabled={turning || removingBg || detectingFaces}
+                  onClick={() => {
+                    turnImage(op).catch((err) => phoneAlert(t('turn.failed', { message: errorText(err, (err as Error).message) })))
+                  }}
+                  title={t(label)}
+                  aria-label={t(label)}
+                  className={web(`${buttonClass()} justify-center px-0`, 'h-10 rounded-lg border border-slate-200 flex items-center justify-center text-slate-700 hover:border-orange-400 dark:border-slate-700 dark:text-slate-200 disabled:opacity-60')}
+                >
+                  <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d={path} />
+                  </svg>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* File size limit, for upload forms. Collapsed by default. */}
+          <div>
+            <button
+              type="button"
+              onClick={() => setLimitOpen((v) => !v)}
+              aria-expanded={limitOpen}
+              aria-controls={`${foldId}-limit`}
+              className="w-full flex items-center justify-between gap-2 py-1 group"
+            >
+              <span className="text-xs font-semibold uppercase tracking-wide text-slate-500 group-hover:text-slate-700 dark:text-slate-400 dark:group-hover:text-slate-200">{t('limit.title')}</span>
+              <span className="flex items-center gap-1.5">
+                {!!target.maxBytes && <Chip size="sm" className="tabular-nums">{limitLabel(t, target.maxBytes / 1000)}</Chip>}
+                <span
+                  aria-hidden="true"
+                  className={['text-slate-400 group-hover:text-slate-600 dark:text-slate-500 dark:group-hover:text-slate-300 transition-transform', limitOpen ? 'rotate-90' : ''].join(' ')}
+                >
+                  ▶
+                </span>
+              </span>
+            </button>
+            {limitOpen && (
+              <div id={`${foldId}-limit`} className="mt-2">
+                <div className="u-chips flex flex-wrap">
+                  {[0, ...LIMITS_KB].map((kb) => (
+                    <ChipToggle
+                      key={kb}
+                      size="sm"
+                      selected={(target.maxBytes ?? 0) === kb * 1000}
+                      onClick={() => setTarget({ maxBytes: kb ? kb * 1000 : null })}
+                    >
+                      {kb ? limitLabel(t, kb) : t('limit.off')}
+                    </ChipToggle>
+                  ))}
+                </div>
+                <label className="block mt-2">
+                  <span className="block text-[11px] text-slate-500 mb-1 dark:text-slate-400">{t('limit.other')}</span>
+                  <input
+                    type="number"
+                    min={1}
+                    inputMode="numeric"
+                    value={target.maxBytes ? Math.round(target.maxBytes / 1000) : ''}
+                    onChange={(e) => setTarget({ maxBytes: Number(e.target.value) > 0 ? Math.round(Number(e.target.value)) * 1000 : null })}
+                    className="w-full px-2.5 py-1.5 rounded-md border border-slate-300 focus:border-orange-500 focus:ring-1 focus:ring-orange-500 outline-none text-sm dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100"
+                  />
+                </label>
+              </div>
+            )}
+            {!!target.maxBytes && estimate.state === 'ready' && estimate.forKey === estimateKey(selected, target) && (
+              !estimate.fits ? (
+                <p className="mt-1.5 text-[11px] text-amber-700 dark:text-amber-300" role="status">{t('limit.over', { size: limitLabel(t, target.maxBytes / 1000) })}</p>
+              ) : estimate.width !== Math.round(target.width) ? (
+                <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400" role="status">{t('limit.shrunk', { width: estimate.width, height: estimate.height })}</p>
+              ) : null
             )}
           </div>
 
@@ -1346,7 +1460,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                       <div className="text-[11px] font-medium text-slate-600 mb-1.5 dark:text-slate-300">
                         {t('faces.list')}<span className="text-slate-400">{t('faces.list_hint')}</span>
                       </div>
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="u-chips flex flex-wrap">
                         {faceBoxes.map((f, i) => (
                           <ChipToggle
                             key={f.id}
@@ -1587,12 +1701,12 @@ type Estimate =
   | { state: 'computing'; previewUrl: string | null }
   // `forKey` names the image and settings it was encoded for (`estimateKey`):
   // for one render after a change it is still the OLD target's figure.
-  | { state: 'ready'; bytes: number; previewUrl: string; forKey: string }
+  | { state: 'ready'; bytes: number; previewUrl: string; forKey: string; width: number; height: number; fits: boolean }
   | { state: 'error' }
 
 /** Which image and output settings an estimate was encoded for. */
 function estimateKey(image: SourceImage, target: ResizeTarget): string {
-  return `${image.objectUrl}|${target.width}x${target.height}|${target.format}|${target.quality}|${target.allowTransparency}`
+  return `${image.objectUrl}|${target.width}x${target.height}|${target.format}|${target.quality}|${target.allowTransparency}|${target.maxBytes ?? 0}`
 }
 
 /**
@@ -1640,6 +1754,7 @@ function useEncodedPreview(
   const tf = target?.format ?? 'image/jpeg'
   const tq = target?.quality ?? 1
   const ta = target?.allowTransparency ?? true
+  const tm = target?.maxBytes ?? 0
   const cx = socialCrop?.x ?? null
   const cy = socialCrop?.y ?? null
   const cw = socialCrop?.width ?? null
@@ -1698,23 +1813,13 @@ function useEncodedPreview(
           sourceRef.current = { url: selected.objectUrl, image, blobUrl: objectUrl }
           source = sourceRef.current
         }
-        const blob = await processAndEncode(
-          source.image,
-          socialCrop,
-          target.width,
-          target.height,
-          target.format,
-          target.quality,
-          target.allowTransparency,
-          bgFill,
-          redactions
-        )
+        const { blob, width, height, fits } = await encodeOutput(source.image, socialCrop, target, target.width, target.height, bgFill, redactions)
         if (cancelled) return
         const url = URL.createObjectURL(blob)
         if (previewUrlRef.current) URL.revokeObjectURL(previewUrlRef.current)
         previewUrlRef.current = url
         geomKeyRef.current = geomKey
-        setEstimate({ state: 'ready', bytes: blob.size, previewUrl: url, forKey: estimateKey(selected, target) })
+        setEstimate({ state: 'ready', bytes: blob.size, previewUrl: url, forKey: estimateKey(selected, target), width, height, fits })
       } catch (err) {
         if (!cancelled) {
           console.error('Encode preview failed', err)
@@ -1727,7 +1832,7 @@ function useEncodedPreview(
       window.clearTimeout(tid)
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [enabled, surl, tw, th, tf, tq, ta, cx, cy, cw, ch, bgFill, rsig])
+  }, [enabled, surl, tw, th, tf, tq, ta, tm, cx, cy, cw, ch, bgFill, rsig])
 
   useEffect(() => () => {
     dropSource()
@@ -1943,6 +2048,13 @@ function PreviewArea({
       )}
     </div>
   )
+}
+
+/** A limit in KB as it was asked for: "200 KB", "2 MB". */
+function limitLabel(t: Translator, kb: number): string {
+  return kb >= 1000 && kb % 100 === 0
+    ? t('common.bytes_mb', { n: t.dec(kb / 1000, kb % 1000 ? 1 : 0) })
+    : t('common.bytes_kb', { n: t.num(kb) })
 }
 
 /** "40% smaller", or "25% bigger" — never "-25% smaller". */

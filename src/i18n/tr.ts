@@ -30,6 +30,21 @@ export const tr: Messages = {
     orange: 'Turuncu',
     transparent: 'Saydam',
   },
+  turn: {
+    title: 'Döndür ve çevir',
+    left: 'Sola döndür',
+    right: 'Sağa döndür',
+    flip_h: 'Yatay çevir',
+    flip_v: 'Dikey çevir',
+    failed: 'Görsel döndürülemedi: {message}',
+  },
+  limit: {
+    title: 'Dosya boyutu sınırı',
+    off: 'Sınır yok',
+    other: 'Diğer, KB olarak',
+    shrunk: 'Sığması için {width} × {height} olarak kaydedilir.',
+    over: '{size} altına inilemiyor. En küçük hali bu.',
+  },
   app: {
     meta_title: 'Universal Images: tarayıcınızda boyutlandırın ve optimize edin',
     meta_description: 'Universal Images: resimleri sürükleyin, boyutlandırın ve optimize edin, tamamen tarayıcınızda. Ücretsiz, açık kaynak, yükleme yok, izleme yok.',

@@ -8,6 +8,8 @@ import {
   openingLadder,
   type AutoCropMode
 } from '../lib/imageResize'
+import { NO_TURN, addTurn, isUnturned, scaleRect, swapsSides, turnRect, type TurnOp } from '../lib/orient'
+import { renderTurned } from '../lib/turnImage'
 import { removeImageBackground, deriveNobgName, type BgProgress } from '../lib/backgroundRemoval'
 import { detectFaces as runFaceDetection, renderRedactedFile, deriveBlurredName, type FaceBox, type FaceBlurStyle } from '../lib/faceBlur'
 import { readImageMetadata, scrubImageMetadata, type ImageMetadata, type ScrubResult } from '../lib/metadata'
@@ -201,6 +203,12 @@ interface ImageStore {
    * can be honest about formats it can't rewrite.
    */
   scrubMetadata: () => Promise<ScrubResult | null>
+  /** Rotate or flip the selected image, with its crop and boxes. */
+  turnImage: (op: TurnOp) => Promise<void>
+  /** True while `turnImage` is redrawing. */
+  turning: boolean
+  /** What a turned picture's metadata was, to put back when it is turned back. */
+  turnedMetadata: Record<string, ImageMetadata | null>
   /** True while a scrub is running. */
   scrubbing: boolean
   /** Add one or more files; only successfully-decoded images are appended. */
@@ -535,6 +543,8 @@ export const useImageStore = create<ImageStore>((set, get) => ({
   metadata: {},
   metadataOpen: false,
   scrubbing: false,
+  turning: false,
+  turnedMetadata: {},
   setMetadataOpen: (metadataOpen) => set({ metadataOpen }),
 
   async scrubMetadata() {
@@ -555,7 +565,7 @@ export const useImageStore = create<ImageStore>((set, get) => ({
       set((s) => ({
         images: s.images.map((i) =>
           i.id === img.id
-            ? { ...i, file: result.file, bytes: result.file.size, objectUrl }
+            ? { ...i, file: result.file, bytes: result.file.size, objectUrl, turn: undefined }
             : i
         ),
         metadata: { ...s.metadata, [img.id]: null }
@@ -563,6 +573,84 @@ export const useImageStore = create<ImageStore>((set, get) => ({
       return result
     } finally {
       set({ scrubbing: false })
+    }
+  },
+
+  async turnImage(op) {
+    const cur = get()
+    const img = cur.images.find((i) => i.id === cur.selectedId)
+    if (!img || cur.turning || cur.removingBg || cur.detectingFaces) return
+    set({ turning: true })
+    faceBakeGeneration++
+    const made = new Map<string, SourceImage>()
+    try {
+      // The picture on screen and every undo copy held for it turn together.
+      for (const s of [img, cur.bgOriginal, cur.bgCutout, cur.faceOriginal]) {
+        if (!s || made.has(s.objectUrl)) continue
+        const base = s.turn?.base ?? s.file
+        const turn = addTurn(s.turn ?? NO_TURN, op)
+        const converted = s.turn ? s.turn.converted : s.converted
+        const { file, width, height } = await renderTurned(base, turn)
+        const back = isUnturned(turn)
+        made.set(s.objectUrl, {
+          ...s,
+          file,
+          width,
+          height,
+          objectUrl: URL.createObjectURL(file),
+          converted: back ? converted : true,
+          turn: back ? undefined : { base, ...turn, converted }
+        })
+      }
+      // The picture may have changed while this drew.
+      const now = get()
+      if (now.selectedId !== img.id || !now.images.includes(img)) {
+        for (const s of made.values()) URL.revokeObjectURL(s.objectUrl)
+        return
+      }
+      const next = made.get(img.objectUrl)!
+      const swap = <T extends SourceImage | null>(s: T): T => (s ? ((made.get(s.objectUrl) as T) ?? s) : s)
+      // The size the turn should give. A very big picture can come out smaller.
+      const k = next.width / (swapsSides(op) ? img.height : img.width)
+      const move = <R extends { x: number; y: number; width: number; height: number }>(r: R) =>
+        scaleRect(turnRect(r, op, img.width, img.height), k)
+      let { target } = now
+      if (target && swapsSides(op) && !now.socialCrop) {
+        target = { ...target, width: target.height, height: target.width }
+      }
+      const socialCrop = now.socialCrop && target
+        ? computeCenteredCoverCrop(next.width, next.height, target.width, target.height)
+        : null
+      // Metadata went with the redraw; it comes back with the original file.
+      const metadata = { ...now.metadata }
+      const turnedMetadata = { ...now.turnedMetadata }
+      if (next.turn) {
+        if (!img.turn && metadata[img.id] !== undefined) turnedMetadata[img.id] = metadata[img.id]!
+        metadata[img.id] = null
+      } else if (turnedMetadata[img.id] !== undefined) {
+        metadata[img.id] = turnedMetadata[img.id]!
+        delete turnedMetadata[img.id]
+      }
+      set({
+        images: now.images.map((i) => (i.id === img.id ? next : i)),
+        bgOriginal: swap(now.bgOriginal),
+        bgCutout: swap(now.bgCutout),
+        faceOriginal: swap(now.faceOriginal),
+        faceBoxes: now.faceBoxes?.map(move) ?? null,
+        redactBoxes: now.redactBoxes.map(move),
+        crop: now.crop ? move(now.crop) : null,
+        socialCrop,
+        target,
+        autoCropNote: null,
+        metadata,
+        turnedMetadata
+      })
+      for (const url of made.keys()) URL.revokeObjectURL(url)
+    } catch (err) {
+      for (const s of made.values()) URL.revokeObjectURL(s.objectUrl)
+      throw err
+    } finally {
+      set({ turning: false })
     }
   },
 
@@ -813,7 +901,7 @@ export const useImageStore = create<ImageStore>((set, get) => ({
     if (cur.bgCutout) URL.revokeObjectURL(cur.bgCutout.objectUrl)
     if (cur.faceOriginal) URL.revokeObjectURL(cur.faceOriginal.objectUrl)
     for (const e of Object.values(cur.edits)) revokeEditUrls(e)
-    set({ images: [], selectedId: null, target: null, crop: null, socialCrop: null, autoCropNote: null, convertMode: false, bgOriginal: null, bgCutout: null, bgFill: null, faceOriginal: null, faceBoxes: null, redactBoxes: [], redacting: false, selectedRedactId: null, edits: {}, metadata: {}, metadataOpen: false, collageOpen: false })
+    set({ images: [], selectedId: null, target: null, crop: null, socialCrop: null, autoCropNote: null, convertMode: false, bgOriginal: null, bgCutout: null, bgFill: null, faceOriginal: null, faceBoxes: null, redactBoxes: [], redacting: false, selectedRedactId: null, edits: {}, metadata: {}, turnedMetadata: {}, metadataOpen: false, collageOpen: false })
   },
 
   setTarget(partial) {

@@ -30,6 +30,21 @@ export const ptPT: Messages = {
     orange: 'Laranja',
     transparent: 'Transparente',
   },
+  turn: {
+    title: 'Rodar e inverter',
+    left: 'Rodar para a esquerda',
+    right: 'Rodar para a direita',
+    flip_h: 'Inverter na horizontal',
+    flip_v: 'Inverter na vertical',
+    failed: 'Não foi possível rodar a imagem: {message}',
+  },
+  limit: {
+    title: 'Limite de tamanho',
+    off: 'Sem limite',
+    other: 'Outro, em KB',
+    shrunk: 'Guardada a {width} × {height} para caber.',
+    over: 'Não é possível ficar abaixo de {size}. É o mais pequeno possível.',
+  },
   app: {
     meta_title: 'Universal Images: redimensionar e otimizar, no seu navegador',
     meta_description: 'Universal Images: arraste, redimensione e otimize imagens inteiramente no seu navegador. Gratuito, código aberto, sem envios, sem rastreio.',

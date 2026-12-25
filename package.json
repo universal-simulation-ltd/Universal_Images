@@ -29,6 +29,8 @@
     "test:geo": "node --experimental-strip-types scripts/geo.test.mjs",
     "test:heic-sniff": "node --experimental-strip-types scripts/heicSniff.test.mjs",
     "build:example": "node scripts/build-example-image.mjs",
+    "test:orient": "node --experimental-strip-types scripts/orient.test.mjs",
+    "test:fit-size": "node --experimental-strip-types scripts/fitSize.test.mjs",
     "test:collage": "node --experimental-strip-types scripts/collage.test.mjs",
     "test:address": "node scripts/address.test.mjs",
     "test:i18n": "node --experimental-strip-types scripts/i18n.test.mjs",

@@ -30,6 +30,21 @@ export const de: Messages = {
     orange: 'Orange',
     transparent: 'Transparent',
   },
+  turn: {
+    title: 'Drehen und spiegeln',
+    left: 'Nach links drehen',
+    right: 'Nach rechts drehen',
+    flip_h: 'Horizontal spiegeln',
+    flip_v: 'Vertikal spiegeln',
+    failed: 'Das Bild konnte nicht gedreht werden: {message}',
+  },
+  limit: {
+    title: 'Maximale Dateigröße',
+    off: 'Keine Grenze',
+    other: 'Andere, in KB',
+    shrunk: 'Wird mit {width} × {height} gespeichert, damit es passt.',
+    over: 'Unter {size} geht es nicht. Kleiner wird es nicht.',
+  },
   app: {
     meta_title: 'Universal Images: Bilder skalieren und optimieren, in deinem Browser',
     meta_description: 'Universal Images: Bilder hineinziehen, skalieren und optimieren, komplett in deinem Browser. Kostenlos, Open Source, kein Hochladen, kein Tracking.',

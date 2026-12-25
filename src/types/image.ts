@@ -17,6 +17,11 @@ export interface SourceImage {
    * original's EXIF, which the metadata panel needs to say out loud.
    */
   converted?: boolean
+  /**
+   * Set while the picture is rotated or flipped: the unturned file it is drawn
+   * from, and how. Turning back to where it started puts that file back.
+   */
+  turn?: { base: File; quarters: 0 | 1 | 2 | 3; flipped: boolean; converted?: boolean }
 }
 
 export interface ResizeTarget {
@@ -35,6 +40,8 @@ export interface ResizeTarget {
    * alpha channel. Defaults to true so transparency is preserved.
    */
   allowTransparency: boolean
+  /** Keep every saved file under this many bytes. Unset or null = no limit. */
+  maxBytes?: number | null
 }
 
 export type PresetSize = 'S' | 'M' | 'L'

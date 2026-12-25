@@ -30,6 +30,21 @@ export const fr: Messages = {
     orange: 'Orange',
     transparent: 'Transparent',
   },
+  turn: {
+    title: 'Pivoter et retourner',
+    left: 'Pivoter à gauche',
+    right: 'Pivoter à droite',
+    flip_h: 'Retourner horizontalement',
+    flip_v: 'Retourner verticalement',
+    failed: 'Impossible de pivoter cette image : {message}',
+  },
+  limit: {
+    title: 'Taille de fichier maximale',
+    off: 'Sans limite',
+    other: 'Autre, en Ko',
+    shrunk: 'Enregistrée en {width} × {height} pour tenir.',
+    over: 'Impossible de passer sous {size}. C\'est le plus petit possible.',
+  },
   app: {
     meta_title: 'Universal Images : redimensionner et optimiser, dans votre navigateur',
     meta_description: 'Universal Images : déposez, redimensionnez et optimisez vos images entièrement dans votre navigateur. Gratuit, open source, sans envoi, sans pistage.',

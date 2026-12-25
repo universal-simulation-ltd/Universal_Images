@@ -30,6 +30,21 @@ export const it: Messages = {
     orange: 'Arancione',
     transparent: 'Trasparente',
   },
+  turn: {
+    title: 'Ruota e capovolgi',
+    left: 'Ruota a sinistra',
+    right: 'Ruota a destra',
+    flip_h: 'Capovolgi in orizzontale',
+    flip_v: 'Capovolgi in verticale',
+    failed: 'Impossibile ruotare l\'immagine: {message}',
+  },
+  limit: {
+    title: 'Limite di dimensione',
+    off: 'Nessun limite',
+    other: 'Altro, in KB',
+    shrunk: 'Salvata a {width} × {height} per rientrare.',
+    over: 'Impossibile scendere sotto {size}. Più piccola di così non si può.',
+  },
   app: {
     meta_title: 'Universal Images: ridimensiona e ottimizza, nel tuo browser',
     meta_description: 'Universal Images: trascina, ridimensiona e ottimizza le immagini interamente nel tuo browser. Gratis, open source, nessun caricamento, nessun tracciamento.',
