@@ -1,5 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { BottomSheet, Chip, ChipToggle, buttonClass, phoneAlert, ValueChip } from '@unisim/sdk'
+import { BottomSheet, Chip, ChipToggle, SendToApp, buttonClass, phoneAlert, ValueChip } from '@unisim/sdk'
 import { useImageStore } from '../../stores/imageStore'
 import {
   computePresets,
@@ -442,44 +442,68 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
     }
   }
 
+  // Every picture as the batch export encodes it.
+  function encodeEvery(target: ResizeTarget) {
+    return encodeBatch(images, async (img) => {
+      const { image, objectUrl } = await loadImage(img.file)
+      try {
+        let w = target.width
+        let h = target.height
+        let cropForImage: SourceCrop | null = null
+        if (socialCrop) {
+          // Per-image centered cover crop at the preset aspect — the user's
+          // hand-positioned crop only applies to the currently-selected image.
+          cropForImage = img.id === selected!.id
+            ? socialCrop
+            : computeCenteredCoverCrop(img.width, img.height, target.width, target.height)
+        } else if (crop && img.id === selected!.id) {
+          // A free-form crop only applies to the image it was drawn on.
+          cropForImage = crop
+        } else if (target.aspectLocked) {
+          const longTarget = Math.max(target.width, target.height)
+          const longSrc = Math.max(img.width, img.height)
+          const ratio = Math.min(1, longTarget / longSrc)
+          w = Math.max(1, Math.round(img.width * ratio))
+          h = Math.max(1, Math.round(img.height * ratio))
+        }
+        // The bg fill is a property of the selected image's cut-out; only apply
+        // it to that image in a batch, not to every image in the ZIP.
+        const fillForImage = img.id === selected!.id ? bgFill : null
+        // Each picture's own redaction boxes — never only the selected one's.
+        const out = await encodeOutput(image, cropForImage, target, w, h, fillForImage, redactionsFor(img.id))
+        return { name: formatFilename(img.name, out.width, out.height, target.format), blob: out.blob }
+      } finally {
+        URL.revokeObjectURL(objectUrl)
+      }
+    })
+  }
+
+  // What "Open in Universal PDF" passes on: the pictures as they would download,
+  // every one of them when there are several, to become a page each.
+  async function filesForPdf(): Promise<File[]> {
+    if (!selected || !target) return []
+    const asFile = (name: string, blob: Blob) => new File([blob], name, { type: blob.type })
+    if (images.length > 1) {
+      const { files, skipped } = await encodeEvery(target)
+      setBatchSkipped(skipped)
+      return files.map((f) => asFile(f.name, f.blob))
+    }
+    const { image, objectUrl } = await loadImage(selected.file)
+    try {
+      const { blob, width, height } = await encodeOutput(image, effectiveCrop, target, target.width, target.height, bgFill, redactBoxes)
+      return [asFile(formatFilename(selected.name, width, height, target.format), blob)]
+    } finally {
+      URL.revokeObjectURL(objectUrl)
+    }
+  }
+
   async function exportAll() {
     if (batchExporting || !target) return
     setBatchExporting(true)
     setBatchSkipped([])
     try {
       const { default: JSZip } = await import('jszip')
-      const { files, skipped } = await encodeBatch(images, async (img) => {
-        const { image, objectUrl } = await loadImage(img.file)
-        try {
-          let w = target.width
-          let h = target.height
-          let cropForImage: SourceCrop | null = null
-          if (socialCrop) {
-            // Per-image centered cover crop at the preset aspect — the user's
-            // hand-positioned crop only applies to the currently-selected image.
-            cropForImage = img.id === selected!.id
-              ? socialCrop
-              : computeCenteredCoverCrop(img.width, img.height, target.width, target.height)
-          } else if (crop && img.id === selected!.id) {
-            // A free-form crop only applies to the image it was drawn on.
-            cropForImage = crop
-          } else if (target.aspectLocked) {
-            const longTarget = Math.max(target.width, target.height)
-            const longSrc = Math.max(img.width, img.height)
-            const ratio = Math.min(1, longTarget / longSrc)
-            w = Math.max(1, Math.round(img.width * ratio))
-            h = Math.max(1, Math.round(img.height * ratio))
-          }
-          // The bg fill is a property of the selected image's cut-out; only apply
-          // it to that image in a batch, not to every image in the ZIP.
-          const fillForImage = img.id === selected!.id ? bgFill : null
-          // Each picture's own redaction boxes — never only the selected one's.
-          const out = await encodeOutput(image, cropForImage, target, w, h, fillForImage, redactionsFor(img.id))
-          return { name: formatFilename(img.name, out.width, out.height, target.format), blob: out.blob }
-        } finally {
-          URL.revokeObjectURL(objectUrl)
-        }
-      })
+      const { files, skipped } = await encodeEvery(target)
       setBatchSkipped(skipped)
       if (files.length === 0) return
       const zip = new JSZip()
@@ -1659,6 +1683,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                 </div>
               )}
             </div>
+            {!PHONE && <SendToApp to="pdf" from="images" files={filesForPdf} />}
             {batchSkipped.length > 0 && (
               <BatchSkippedNotice names={batchSkipped} onDismiss={() => setBatchSkipped([])} />
             )}
