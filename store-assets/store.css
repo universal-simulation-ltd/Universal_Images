@@ -1,0 +1,8 @@
+/* Universal Images' own store design: layouts.mjs. */
+.ui-fg { position: relative; width: 1024px; height: 500px; overflow: hidden; color: #fff; font-family: 'Nunito', sans-serif; }
+.ui-fg svg { position: absolute; inset: 0; display: block; }
+.ui-text { position: absolute; left: 64px; top: 118px; }
+.ui-head { font-size: 98px; line-height: 0.98; font-weight: 900; letter-spacing: -0.03em; }
+.ui-sub { margin-top: 26px; font-size: 27px; line-height: 1.35; font-weight: 700; }
+.ui-name { position: absolute; left: 66px; top: 52px; font-size: 27px; font-weight: 800; }
+.ui-size { position: absolute; transform: translateX(-50%); font-size: 19px; font-weight: 800; padding: 3px 14px 4px; border-radius: 8px; background: #fff; color: #0c2233; white-space: nowrap; }

@@ -2,6 +2,9 @@
   "app": "Universal Images",
   "icon": "../ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
   "captures": "draw",
+  "layouts": "layouts.mjs",
+  "css": "store.css",
+  "featureGraphic": "crop",
   "devices": ["iphone", "ipad", "android"],
   "video": { "raw": ["01-start", "03-crop", "04-convert", "05-batch"], "hero": 1 },
   "screens": [

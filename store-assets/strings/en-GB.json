@@ -38,6 +38,8 @@
     "chips": ["No ads", "No tracking", "No account needed", "Open source"]
   },
   "feature-graphic": {
-    "tagline": ["Resize, crop and convert photos.", "On your phone."]
+    "headline": ["Keep the", "good bit."],
+    "sub": ["Crop, resize and convert photos.", "Location details removed when you save."],
+    "size": "1080 × 1350"
   }
 }
