@@ -38,8 +38,8 @@
     "chips": ["No ads", "No tracking", "No account needed", "Open source"]
   },
   "feature-graphic": {
-    "headline": ["Keep the", "good bit."],
-    "sub": ["Crop, resize and convert photos.", "Location details removed when you save."],
+    "headline": ["Simple image", "processing"],
+    "sub": ["Crop, resize, all the basics and socials.", "Metadata removed automatically."],
     "size": "1080 × 1350"
   }
 }
