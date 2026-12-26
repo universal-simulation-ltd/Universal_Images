@@ -82,6 +82,8 @@ export const tr: Messages = {
     headline: '{em}.',
     headline_em: 'sorunsuz çalışır',
     lead: 'Fotoğrafları doğrudan cihazınızda boyutlandırın, kırpın, dönüştürün ve küçültün. Bir tane ya da çok sayıda bırakın.',
+    lead_phone: 'Fotoğrafları doğrudan telefonunuzda boyutlandırın, kırpın, dönüştürün ve küçültün. Bir tane ya da çok sayıda seçin.',
+    choose_photos: 'Fotoğraf seçin',
     drop_label: 'Resimleri buraya bırakın ya da göz atmak için tıklayın',
     drop_here: 'Resimleri buraya bırakın',
     drop_open: 'Açmak için bırakın',

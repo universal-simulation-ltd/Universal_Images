@@ -82,6 +82,8 @@ export const ptPT: Messages = {
     headline: 'que {em}.',
     headline_em: 'simplesmente funcionam',
     lead: 'Redimensione, recorte, converta e reduza fotografias aqui mesmo no seu dispositivo. Largue uma ou várias.',
+    lead_phone: 'Redimensione, recorte, converta e reduza fotografias aqui mesmo no seu telemóvel. Escolha uma ou várias.',
+    choose_photos: 'Escolher fotografias',
     drop_label: 'Largue imagens aqui, ou clique para procurar',
     drop_here: 'Largue imagens aqui',
     drop_open: 'Largue para abrir',

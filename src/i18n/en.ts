@@ -92,6 +92,8 @@ const landing = {
   headline: 'That {em}.', // the second line; the first is "Universal Images,"
   headline_em: 'just work',
   lead: 'Resize, crop, convert and shrink photos right here on your device. Drop one or many.',
+  lead_phone: 'Resize, crop, convert and shrink photos right here on your phone. Choose one or many.',
+  choose_photos: 'Choose photos',
   drop_label: 'Drop images here, or click to browse',
   drop_here: 'Drop images here',
   drop_open: 'Drop to open',

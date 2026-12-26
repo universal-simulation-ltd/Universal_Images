@@ -82,6 +82,8 @@ export const it: Messages = {
     headline: 'che {em}.',
     headline_em: 'funzionano e basta',
     lead: 'Ridimensiona, ritaglia, converti e alleggerisci le foto direttamente sul tuo dispositivo. Rilasciane una o tante.',
+    lead_phone: 'Ridimensiona, ritaglia, converti e alleggerisci le foto direttamente sul tuo telefono. Scegline una o tante.',
+    choose_photos: 'Scegli le foto',
     drop_label: 'Rilascia qui le immagini, oppure fai clic per sfogliare',
     drop_here: 'Rilascia qui le immagini',
     drop_open: 'Rilascia per aprire',

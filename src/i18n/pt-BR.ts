@@ -82,6 +82,8 @@ export const ptBR: Messages = {
     headline: 'que {em}.',
     headline_em: 'simplesmente funcionam',
     lead: 'Redimensione, corte, converta e reduza fotos aqui mesmo no seu aparelho. Solte uma ou várias.',
+    lead_phone: 'Redimensione, corte, converta e reduza fotos aqui mesmo no seu celular. Escolha uma ou várias.',
+    choose_photos: 'Escolher fotos',
     drop_label: 'Solte imagens aqui ou clique para procurar',
     drop_here: 'Solte imagens aqui',
     drop_open: 'Solte para abrir',

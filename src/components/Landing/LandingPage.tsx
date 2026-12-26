@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { DropAnywhere, DropRing, buttonClass, phoneAlert, PrivacyNote, useFileDrop } from '@unisim/sdk'
 import DropWatermark from './DropWatermark'
 import { web } from '../Key'
+import { PHONE } from '../../native/shell'
 import { useImageStore } from '../../stores/imageStore'
 import ImageIllustration from './ImageIllustration'
 import { CONTAINER } from '../../lib/layout'
@@ -143,7 +144,7 @@ export default function LandingPage() {
                   "On your device" is the PrivacyNote's claim in short: that
                   note sits under the card, below the fold on most screens. */}
               <p className="mt-3 text-slate-600 max-w-md dark:text-slate-300">
-                {t('landing.lead')}
+                {t(PHONE ? 'landing.lead_phone' : 'landing.lead')}
               </p>
 
               {/* The front door is where images come in, with nothing in
@@ -197,7 +198,8 @@ export default function LandingPage() {
                         <path d="M21 15.5 16 11l-8 8" />
                       </svg>
                       <span className="text-[15px] font-bold text-slate-900 dark:text-slate-100">
-                        {picker.over ? t('landing.drop_open') : t('landing.drop_here')}
+                        {/* Nothing is dropped or clicked on a phone. */}
+                        {PHONE ? t('landing.choose_photos') : picker.over ? t('landing.drop_open') : t('landing.drop_here')}
                       </span>
                       {/* What it takes, on the circle itself — Compress and the
                           Converter both say so here, and until now this one
@@ -205,7 +207,7 @@ export default function LandingPage() {
                       <span className="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
                         JPEG · PNG · WebP · HEIC · GIF
                       </span>
-                      <span className="mt-1 text-[11px] text-slate-400">{t('landing.click_to_browse')}</span>
+                      {!PHONE && <span className="mt-1 text-[11px] text-slate-400">{t('landing.click_to_browse')}</span>}
                     </DropRing>
                   </div>
                   <input {...picker.inputProps} className="hidden" />

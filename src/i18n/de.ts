@@ -82,6 +82,8 @@ export const de: Messages = {
     headline: 'die {em}.',
     headline_em: 'einfach funktionieren',
     lead: 'Fotos direkt auf deinem Gerät skalieren, zuschneiden, umwandeln und verkleinern. Eins oder viele ablegen.',
+    lead_phone: 'Fotos direkt auf deinem Handy skalieren, zuschneiden, umwandeln und verkleinern. Wähle eins oder viele aus.',
+    choose_photos: 'Fotos auswählen',
     drop_label: 'Bilder hier ablegen oder klicken, um sie auszuwählen',
     drop_here: 'Bilder hier ablegen',
     drop_open: 'Zum Öffnen loslassen',

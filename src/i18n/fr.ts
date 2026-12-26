@@ -82,6 +82,8 @@ export const fr: Messages = {
     headline: 'elles {em}.',
     headline_em: 'marchent, tout simplement',
     lead: 'Redimensionnez, recadrez, convertissez et allégez vos photos directement sur votre appareil. Déposez-en une ou plusieurs.',
+    lead_phone: 'Redimensionnez, recadrez, convertissez et allégez vos photos directement sur votre téléphone. Choisissez-en une ou plusieurs.',
+    choose_photos: 'Choisir des photos',
     drop_label: 'Déposez des images ici, ou cliquez pour parcourir',
     drop_here: 'Déposez des images ici',
     drop_open: 'Déposez pour ouvrir',

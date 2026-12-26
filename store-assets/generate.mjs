@@ -133,7 +133,7 @@ async function render(browser, svg, w, h, type = 'jpeg') {
 
 // ── The screens ────────────────────────────────────────────────────────────
 async function add(page, files) {
-  await page.locator('input[type=file]').first().setInputFiles(files)
+  await page.locator('input[type=file]').first().setInputFiles(files, { timeout: 6000 })
   await page.getByText('SIZE', { exact: false }).first().waitFor({ timeout: 20000 }).catch(() => {})
   await page.waitForTimeout(1800)
 }
@@ -157,6 +157,9 @@ const SCREENS = {
     await page.waitForTimeout(300)
     await page.getByRole('button', { name: /Manual crop/ }).first().click()
     await page.waitForTimeout(1200)
+    // The crop handles are on the picture, at the top of the page.
+    await page.evaluate(() => document.querySelectorAll('*').forEach((e) => { if (e.scrollTop) e.scrollTop = 0 }))
+    await page.waitForTimeout(400)
   },
   // Converting: WebP at a chosen quality, with the estimated file size.
   async '04-convert'(page, { photos }) {
@@ -221,7 +224,17 @@ for (const dev of devices) {
       isMobile: true, hasTouch: true, colorScheme: 'light', locale: 'en-GB',
     })
     await serve(ctx)
+    // The PHONE app (src/native/), never the website's layout: Capacitor reads
+    // this at load and reports a native platform (as Workplace Assess's set).
+    await ctx.addInitScript(({ lang, platform }) => {
+      window.CapacitorCustomPlatform = { name: platform, plugins: {} }
+      try {
+        localStorage.setItem('universal:language:images', lang)
+        localStorage.setItem('unisim:welcome:2', 'done')
+      } catch { /* nothing to seed */ }
+    }, { lang: 'en-gb', platform: dev.key === 'android' ? 'android' : 'ios' })
     const page = await ctx.newPage()
+    page.setDefaultTimeout(6000)
     const errors = []
     page.on('pageerror', (e) => errors.push(String(e)))
     await page.goto(`${ORIGIN}/index.html`)
