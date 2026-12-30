@@ -21,7 +21,7 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
-const read = (p) => readFileSync(join(ROOT, p), 'utf8')
+const read = (p) => readFileSync(join(ROOT, p), 'utf8').replaceAll('\r\n', '\n')
 
 let pass = 0
 let fail = 0

@@ -98,7 +98,7 @@ export function scan(file, source) {
 }
 
 const SKIP = /^(i18n|knowledge|generated|data|types)\/|^native\/(strings|appStrings)\.ts$|\.d\.ts$/
-const files = readdirSync(ROOT, { recursive: true }).filter((f) => /\.tsx?$/.test(f) && !SKIP.test(f))
+const files = readdirSync(ROOT, { recursive: true }).map((f) => f.replaceAll('\\', '/')).filter((f) => /\.tsx?$/.test(f) && !SKIP.test(f))
 const found = files.flatMap((f) => scan(f, readFileSync(new URL(f, ROOT), 'utf8')))
 
 // The scanner itself: each of these must be caught, or a clean run means nothing.

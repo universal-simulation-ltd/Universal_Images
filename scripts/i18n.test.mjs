@@ -53,7 +53,7 @@ const appCount = compare('src/native/appStrings', APP_STRINGS.en, APP_STRINGS)
 
 // strings.ts imports the SDK, which node cannot load here, so its table is
 // lifted out of the source and read on its own.
-const chromeSource = readFileSync(new URL('../src/native/strings.ts', import.meta.url), 'utf8')
+const chromeSource = readFileSync(new URL('../src/native/strings.ts', import.meta.url), 'utf8').replaceAll('\r\n', '\n')
 const table = /const CHROME[^=]*= (\{[\s\S]*?\n\})\n/.exec(chromeSource)
 assert.ok(table, 'could not find CHROME in src/native/strings.ts')
 const CHROME = new Function(`return ${table[1]}`)()
@@ -63,7 +63,7 @@ const chromeCount = compare('src/native/strings', CHROME.en, CHROME)
 // Collage layouts are looked up by id, and plurals by their stem.
 const src = readdirSync(new URL('../src/', import.meta.url), { recursive: true })
   .filter((f) => /\.tsx?$/.test(f) && !/^i18n\/(en|de|es|fr|it|pt-|tr)/.test(f))
-  .map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8'))
+  .map((f) => readFileSync(new URL(`../src/${f}`, import.meta.url), 'utf8').replaceAll('\r\n', '\n'))
   .join('\n')
 const layouts = new Set([...src.matchAll(/\{ id: '(\w+)', label: '[^']+', slots:/g)].map((m) => `collage.${m[1]}`))
 for (const key of Object.keys(flat(en))) {
