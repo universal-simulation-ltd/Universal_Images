@@ -1,6 +1,6 @@
 const { app, BrowserWindow, shell } = require('electron')
 const path = require('node:path')
-const { installBrowserSignIn, installHubHandoff } = require('@unisim/sdk/electron')
+const { installBrowserSignIn, installHubHandoff, installUpdateCheck, rememberWindow, windowBounds } = require('@unisim/sdk/electron')
 
 // Set by `npm run electron:dev` to load the live Vite dev server. When unset
 // (the packaged app), we load the built bundle from disk over `file://`.
@@ -8,12 +8,14 @@ const DEV_SERVER_URL = process.env.ELECTRON_START_URL
 
 const ICON = path.join(__dirname, '..', 'dist', 'icon-512.png')
 
+const MIN = { width: 640, height: 480 }
+
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1280,
-    height: 860,
-    minWidth: 640,
-    minHeight: 480,
+    // Where the window was, at the size it was, or this size the first time.
+    ...windowBounds({ width: 1280, height: 860 }, MIN),
+    minWidth: MIN.width,
+    minHeight: MIN.height,
     backgroundColor: '#f8fafc',
     autoHideMenuBar: true,
     webPreferences: {
@@ -25,6 +27,8 @@ function createWindow() {
       nodeIntegration: false,
     },
   })
+
+  rememberWindow(win)
 
   if (DEV_SERVER_URL) {
     win.loadURL(DEV_SERVER_URL)
@@ -54,6 +58,9 @@ app.whenReady().then(() => {
   // presses Continue once and comes back greeted by name. `images` is how the
   // hub's /desktop-sign-in page names this app.
   installBrowserSignIn({ app: 'images' })
+  // "Version 1.2 is out", from the latest.json beside the installers. Silent
+  // until this app has a folder there; nothing downloads by itself.
+  installUpdateCheck({ folder: 'universal-images' })
   createWindow()
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow()

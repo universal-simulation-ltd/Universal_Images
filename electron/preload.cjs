@@ -18,6 +18,8 @@ const { contextBridge, ipcRenderer } = require('electron')
 contextBridge.exposeInMainWorld('unisimDesktop', {
   openHub: (url, session) => ipcRenderer.invoke('unisim:open-hub', { url, session }),
   clearHub: () => ipcRenderer.invoke('unisim:clear-hub'),
+  checkForUpdate: () => ipcRenderer.invoke('unisim:update-check'),
+  downloadUpdate: () => ipcRenderer.invoke('unisim:update-download'),
   signInWithBrowser: (opts) => ipcRenderer.invoke('unisim:browser-sign-in', opts),
   cancelSignInWithBrowser: () => ipcRenderer.invoke('unisim:browser-sign-in-cancel'),
   // One sign-in for every UNI·SIM desktop app on this computer (SDK 0.232.0):
