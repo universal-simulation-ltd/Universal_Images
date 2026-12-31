@@ -203,7 +203,7 @@ export default function LocationMap({ latitude, longitude }: Props) {
         )}
 
         {!frame && (
-          <div className="absolute inset-0 flex items-center justify-center text-[11px] text-slate-400">
+          <div className="absolute inset-0 flex items-center justify-center text-[11px] text-slate-500 dark:text-slate-400">
             {t('map.reading')}
           </div>
         )}

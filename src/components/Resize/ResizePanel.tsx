@@ -334,7 +334,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
 
   if (!selected || !target) {
     return (
-      <div className="flex-1 flex flex-col items-center justify-center gap-4 text-sm text-slate-400">
+      <div className="flex-1 flex flex-col items-center justify-center gap-4 text-sm text-slate-500 dark:text-slate-400">
         {onShowGrid && (
           <button
             type="button"
@@ -569,7 +569,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
   // rendered at the foot of this panel.
   const exportMenuItems = (
     <>
-                  <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-400">{t('common.format')}</p>
+                  <p className="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wide text-slate-500 dark:text-slate-400">{t('common.format')}</p>
                   <div className="px-3">
                     {/* AVIF only appears where the browser can actually encode it. */}
                     {/* WebP only where it can be encoded too — not Safari. */}
@@ -598,7 +598,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                       })}
                     </div>
                     {avifOk && target.format === 'image/avif' && (
-                      <p className="mt-2 text-[10px] text-slate-400 leading-snug">
+                      <p className="mt-2 text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
                         {t('output.avif_note')}
                       </p>
                     )}
@@ -606,7 +606,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                       <div className="mt-3 flex items-center justify-between gap-3">
                         <div>
                           <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300">{t('output.transparency')}</div>
-                          <p className="text-[10px] text-slate-400 leading-snug">
+                          <p className="text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
                             {t('output.transparency_hint')}
                           </p>
                         </div>
@@ -632,7 +632,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     {showQuality && (
                       <div className="mt-3">
                         <div className="flex items-center justify-between text-[11px] text-slate-500 mb-1 dark:text-slate-400">
-                          <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-400">{t('output.quality')}</span>
+                          <span className="font-semibold uppercase tracking-wide text-[10px] text-slate-500 dark:text-slate-400">{t('output.quality')}</span>
                           <span className="tabular-nums">{t.pct(Math.round(target.quality * 100))}</span>
                         </div>
                         <input
@@ -644,7 +644,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                           aria-label={t('output.quality')}
                           className="w-full accent-orange-600"
                         />
-                        <p className="mt-1 text-[10px] text-slate-400 leading-snug">
+                        <p className="mt-1 text-[10px] text-slate-500 dark:text-slate-400 leading-snug">
                           {t('output.quality_hint')}
                         </p>
                       </div>
@@ -813,7 +813,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
               <button
                 type="button"
                 onClick={resetTargetToSelected}
-                className="text-[11px] text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
+                className="-my-1.5 -mr-1.5 p-1.5 text-[11px] text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
               >
                 {t('common.reset')}
               </button>
@@ -838,7 +838,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     <div className={['text-xl font-semibold leading-none', isActive ? 'text-orange-700 dark:text-orange-400' : 'text-slate-700 dark:text-slate-200'].join(' ')}>
                       {p}
                     </div>
-                    <div className="text-[10px] text-slate-500 mt-1 leading-tight dark:text-slate-400">
+                    <div className="text-[10px] text-slate-600 mt-1 leading-tight dark:text-slate-400">
                       {dim.width}×{dim.height}
                     </div>
                   </button>
@@ -903,7 +903,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     />
                   </label>
                 </div>
-                <div className="mt-2 text-[11px] text-slate-400">
+                <div className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
                   {t('panel.aspect', { ratio: t.dec(aspect, 3), pct: t.pct(Math.round(target.width / selected.width * 100)) })}
                 </div>
               </div>
@@ -1037,7 +1037,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   >
                     <Key>✂</Key>
                     <span className="flex-1 text-left">{t('crop.manual')}</span>
-                    <span className="text-[10px] uppercase tracking-wide text-slate-400">{t('crop.or_drag')}</span>
+                    <span className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{t('crop.or_drag')}</span>
                   </button>
                 )}
 
@@ -1079,7 +1079,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                           className="flex flex-col items-center gap-0.5 px-2 py-2 rounded-md border border-slate-200 bg-white hover:border-orange-400 hover:bg-orange-50/40 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-orange-500 dark:hover:bg-orange-500/10 text-xs font-medium disabled:opacity-60 disabled:cursor-wait transition-colors"
                         >
                           <span>{label}</span>
-                          <span className="text-[9px] uppercase tracking-wide text-slate-400">{hint}</span>
+                          <span className="text-[9px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{hint}</span>
                         </button>
                       ))}
                     </div>
@@ -1093,7 +1093,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   </div>
                 )}
 
-                <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
+                <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
                   {t('crop.hint')}
                 </p>
               </div>
@@ -1144,7 +1144,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   >
                     <Key>🪄</Key>
                     <span className="flex-1 text-left">{removingBg ? t('background.removing') : t('background.remove')}</span>
-                    {!removingBg && <span className="text-[10px] uppercase tracking-wide text-slate-400">{t('background.ai')}</span>}
+                    {!removingBg && <span className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{t('background.ai')}</span>}
                   </button>
                 )}
 
@@ -1171,7 +1171,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                 )}
 
                 {!removingBg && !bgError && (
-                  <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
+                  <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
                     {bgRemoved
                       ? t('background.ready')
                       : t('background.hint')}
@@ -1244,7 +1244,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                       aria-hidden="true"
                     />
                   </div>
-                  <p className="mt-1.5 text-[11px] text-slate-400 leading-snug">
+                  <p className="mt-1.5 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
                     {hasAlpha
                       ? t('background.fill_hint')
                       : t('background.fill_hint_locked')}
@@ -1296,7 +1296,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
 
                 <div>
                   <div className="text-[11px] font-medium text-slate-600 mb-1.5 dark:text-slate-300">
-                    {t('redact.colour')}{selectedRedactId && <span className="text-slate-400">{t('redact.colour_selected')}</span>}
+                    {t('redact.colour')}{selectedRedactId && <span className="text-slate-500 dark:text-slate-400">{t('redact.colour_selected')}</span>}
                   </div>
                   <div className="flex items-center gap-2">
                     {REDACT_SWATCHES.map((sw) => {
@@ -1359,7 +1359,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   </button>
                 )}
 
-                <p className="text-[11px] text-slate-400 leading-snug">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
                   {t('redact.hint')}
                 </p>
               </div>
@@ -1399,7 +1399,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                   >
                     <Key>🙈</Key>
                     <span className="flex-1 text-left">{detectingFaces ? t('faces.detecting') : t('faces.detect')}</span>
-                    {!detectingFaces && <span className="text-[10px] uppercase tracking-wide text-slate-400">{t('background.ai')}</span>}
+                    {!detectingFaces && <span className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400">{t('background.ai')}</span>}
                   </button>
                 ) : faceBoxes.length === 0 ? (
                   // Nothing in frame (Boxes D · frame, empty) on the website.
@@ -1482,7 +1482,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     {/* Per-face toggles */}
                     <div>
                       <div className="text-[11px] font-medium text-slate-600 mb-1.5 dark:text-slate-300">
-                        {t('faces.list')}<span className="text-slate-400">{t('faces.list_hint')}</span>
+                        {t('faces.list')}<span className="text-slate-500 dark:text-slate-400">{t('faces.list_hint')}</span>
                       </div>
                       <div className="u-chips flex flex-wrap">
                         {faceBoxes.map((f, i) => (
@@ -1507,7 +1507,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                 )}
 
                 {!faceError && (
-                  <p className="mt-2 text-[11px] text-slate-400 leading-snug">
+                  <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
                     {detectingFaces
                       ? t('faces.first_use')
                       : t('faces.hint')}
@@ -1557,7 +1557,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                 {social.map((g) => (
                   <div key={g.group}>
                     {/* A brand name: in English, or Turkish capitals make it LİNKEDIN. */}
-                    <div lang="en" className="text-[10px] uppercase tracking-wide text-slate-400 mb-1">{g.group}</div>
+                    <div lang="en" className="text-[10px] uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1">{g.group}</div>
                     <div className="flex flex-wrap gap-1.5">
                       {g.items.map((p) => {
                         const isActive = !!socialCrop && target.width === p.width && target.height === p.height
@@ -1581,7 +1581,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                     </div>
                   </div>
                 ))}
-                <p className="text-[11px] text-slate-400 leading-snug">
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug">
                   {t('social.hint')}
                 </p>
               </div>
@@ -1625,7 +1625,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
                       : '-'}
                 </span>
               </div>
-              <div className="mt-0.5 flex items-center justify-between text-slate-400">
+              <div className="mt-0.5 flex items-center justify-between text-slate-500 dark:text-slate-400">
                 <span>{target.width}×{target.height} {target.format.replace('image/', '').toUpperCase()}</span>
                 {estimate.state === 'ready' && !openingNext && (
                   <span>{sizeChange(t, estimate.bytes, selected.bytes)}</span>
@@ -1687,7 +1687,7 @@ export default function ResizePanel({ onShowGrid }: ResizePanelProps) {
             {batchSkipped.length > 0 && (
               <BatchSkippedNotice names={batchSkipped} onDismiss={() => setBatchSkipped([])} />
             )}
-            <p className="text-[11px] text-slate-400 flex items-center gap-1.5">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
               <span aria-hidden="true">🔒</span>
               {t('output.stripped')}
             </p>

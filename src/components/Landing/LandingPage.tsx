@@ -207,7 +207,7 @@ export default function LandingPage() {
                       <span className="text-[11.5px] leading-relaxed text-slate-500 dark:text-slate-400">
                         JPEG · PNG · WebP · HEIC · GIF
                       </span>
-                      {!PHONE && <span className="mt-1 text-[11px] text-slate-400">{t('landing.click_to_browse')}</span>}
+                      {!PHONE && <span className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">{t('landing.click_to_browse')}</span>}
                     </DropRing>
                   </div>
                   <input {...picker.inputProps} className="hidden" />

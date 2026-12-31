@@ -153,7 +153,7 @@ export default function MetadataDialog({ onClose }: Props) {
               <dl className={web('divide-y divide-slate-100 dark:divide-slate-800', 'divide-y divide-slate-100 border border-slate-200 rounded-lg overflow-hidden dark:divide-slate-800 dark:border-slate-700')}>
                 {meta.fields.map((f) => (
                   <div key={f.key} className={FIELD_ROW}>
-                    <dt className="text-[11px] uppercase tracking-wide text-slate-400 font-medium flex items-center gap-1.5">
+                    <dt className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
                       {t(f.label)}
                       {f.identifying && (
                         <span className="text-amber-600 normal-case tracking-normal dark:text-amber-400" title={t('common.can_identify')}>
@@ -187,7 +187,7 @@ export default function MetadataDialog({ onClose }: Props) {
                 ))}
                 {meta.hasThumbnail && (
                   <div className={FIELD_ROW}>
-                    <dt className="text-[11px] uppercase tracking-wide text-slate-400 font-medium flex items-center gap-1.5">
+                    <dt className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400 font-medium flex items-center gap-1.5">
                       {t('metadata.thumbnail')}
                       <span className="text-amber-600 normal-case tracking-normal dark:text-amber-400" title={t('common.can_identify')}>
                         ⚠
@@ -200,7 +200,7 @@ export default function MetadataDialog({ onClose }: Props) {
                 )}
                 {meta.otherCount > 0 && (
                   <div className={FIELD_ROW}>
-                    <dt className="text-[11px] uppercase tracking-wide text-slate-400 font-medium">
+                    <dt className="text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400 font-medium">
                       {t('metadata.other')}
                     </dt>
                     <dd className="text-sm text-slate-800 dark:text-slate-100">

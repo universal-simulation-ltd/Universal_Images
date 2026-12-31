@@ -122,7 +122,7 @@ export default function BackupDialog() {
                 className="hidden"
               />
             </div>
-            {!hasImage && <p className="mt-2 text-xs text-slate-400">{t('backup.select')}</p>}
+            {!hasImage && <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">{t('backup.select')}</p>}
             {importMsg && <p className="mt-2 text-sm text-emerald-600 dark:text-emerald-400">{importMsg}</p>}
             {importErr && <p className="mt-2 text-sm text-rose-600 dark:text-rose-400">{importErr}</p>}
           </div>

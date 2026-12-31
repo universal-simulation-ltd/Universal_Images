@@ -360,7 +360,7 @@ export default function CollageDialog({ onClose }: { onClose: () => void }) {
         ? 'border-orange-400 bg-orange-50 text-orange-800 dark:border-orange-500/60 dark:bg-orange-500/15 dark:text-orange-200'
         : 'border-slate-200 text-slate-600 hover:border-orange-300 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:border-orange-500/60 dark:hover:text-white',
     ].join(' ')
-  const label = 'text-[11px] uppercase tracking-wide text-slate-400 font-medium'
+  const label = 'text-[11px] uppercase tracking-wide text-slate-500 dark:text-slate-400 font-medium'
 
   const body = (
         <div className={`${DIALOG_BODY} md:flex md:gap-5 px-5 py-4`}>
