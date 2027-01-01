@@ -7,7 +7,10 @@ import App from './App'
 import { I18nRoot } from './i18n'
 import { PHONE } from './native/shell'
 import { useImageStore } from './stores/imageStore'
+import { installAndroidBack } from './native/androidBack'
 import './index.css'
+
+installAndroidBack()
 
 console.log(`build: ${import.meta.env.VITE_BUILD_SHA}`)
 
