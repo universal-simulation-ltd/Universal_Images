@@ -1,11 +1,11 @@
 import { useEffect, useRef } from 'react'
-import { phoneListCopy, useLanguage, useUndo } from '@unisim/sdk'
+import { UndoChip, useUndo } from '@unisim/sdk'
 import { useNT } from './strings'
 
 // "Delete offers Undo" (BRANDING.md ▸ "A deletable row swipes: delete one way,
 // a second action the other"): a picture swiped out of the grid can be put
-// back for six seconds, with its edits. The countdown is the SDK phone kit's `useUndo`; this is the
-// toast that shows it.
+// back for six seconds, with its edits. The countdown is the SDK phone
+// kit's `useUndo`, the bar its `<UndoChip>` (swiped any way, it goes early).
 //
 // It lives with the phone chrome, not with the grid, because the grid can go
 // with the picture: taking the last one out closes the grid's page and opens
@@ -31,7 +31,6 @@ export function offerUndo(offer: UndoOffer): void {
 /** Mounted once, with the phone chrome. */
 export function UndoToast() {
   const t = useNT()
-  const { language } = useLanguage()
   const restored = useRef(new WeakSet<UndoOffer>())
   const undo = useUndo<UndoOffer>((offer) => {
     restored.current.add(offer)
@@ -55,23 +54,16 @@ export function UndoToast() {
   }, [undo.item])
   if (!undo.item) return null
   return (
-    <div
-      role="status"
-      data-undo-toast
-      // Above the home indicator (or a docked tray's --u-dock-space, which
-      // already counts it, should the app ever grow one). Over the grid's
-      // page: the phone kit stacks its layers from z-index 1200.
-      className="fixed left-1/2 z-[1500] flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-2xl bg-slate-900 px-4 py-2.5 text-[15px] text-white shadow-xl dark:bg-slate-100 dark:text-slate-950"
-      style={{ bottom: 'calc(1rem + max(var(--u-dock-space, 0px), env(safe-area-inset-bottom, 0px)))' }}
+    <UndoChip
+      of={undo.item}
+      onUndo={() => void undo.undo()}
+      onDismiss={undo.dismiss}
+      onHold={undo.hold}
+      // Over the grid's page, which stays open when a picture is taken out,
+      // and under any sheet over it (the kit stacks from 1200, two apart).
+      style={{ zIndex: 1201 }}
     >
-      <span className="min-w-0 truncate">{t('app.removed_named', { name: undo.item.name })}</span>
-      <button
-        type="button"
-        onClick={() => void undo.undo()}
-        className="shrink-0 min-h-[36px] px-1 font-semibold text-orange-400 dark:text-orange-700"
-      >
-        {phoneListCopy(language).undo}
-      </button>
-    </div>
+      {t('app.removed_named', { name: undo.item.name })}
+    </UndoChip>
   )
 }
